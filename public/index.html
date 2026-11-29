@@ -351,6 +351,10 @@ footer{position:relative; z-index:5; max-width:1120px; margin:0 auto; padding:0 
         <label for="authPassword2">Подтвердите пароль</label>
         <input type="password" id="authPassword2" class="auth-input" placeholder="Повторите пароль" autocomplete="new-password">
       </div>
+      <div class="auth-field" id="usernameField" style="display:none">
+  <label for="authUsername">Ваш Никнейм</label>
+  <input type="text" id="authUsername" class="auth-input" placeholder="Например: Физик_3000" minlength="3" maxlength="20">
+</div>
       <div class="auth-field">
         <label for="authPassword">Пароль</label>
         <input type="password" id="authPassword" class="auth-input" placeholder="Минимум 8 символов" required minlength="8" autocomplete="current-password">
@@ -755,6 +759,7 @@ const mainApp = document.getElementById('mainApp');
 const authForm = document.getElementById('authForm');
 const authMsg = document.getElementById('authMsg');
 const confirmField = document.getElementById('confirmField');
+const usernameField = document.getElementById('usernameField');
 const authSubmit = document.getElementById('authSubmit');
 const authPassword2 = document.getElementById('authPassword2');
 
@@ -771,9 +776,11 @@ document.querySelectorAll('[data-auth-tab]').forEach(tab => {
     document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t === tab));
     if(authMode === 'register'){
       confirmField.style.display = 'block';
+      usernameField.style.display = 'block';
       authSubmit.textContent = 'Зарегистрироваться';
     } else {
       confirmField.style.display = 'none';
+      usernameField.style.display = 'none';
       authSubmit.textContent = 'Войти';
     }
     hideAuthMsg();
@@ -797,10 +804,11 @@ authForm.addEventListener('submit', async (e) => {
   try {
     if(authMode === 'register'){
       const pw2 = authPassword2.value;
-      if(password !== pw2){
-        showAuthMsg('Пароли не совпадают.'); return;
-      }
-      await apiCall('POST', '/api/auth/register', { email, password });
+      const username = document.getElementById('authUsername').value.trim();
+      if(password !== pw2){ showAuthMsg('Пароли не совпадают.'); return; }
+      if(username.length < 3){ showAuthMsg('Никнейм минимум 3 символа.'); return; }
+      
+      await apiCall('POST', '/api/auth/register', { email, password, username });
     } else {
       await apiCall('POST', '/api/auth/login', { email, password });
     }
@@ -826,8 +834,8 @@ async function enterApp(user, progress){
   authScreen.classList.add('hidden');
   mainApp.classList.remove('hidden');
 
-  document.getElementById('headerEmail').textContent = user.email;
-  document.getElementById('headerAvatar').textContent = user.email.charAt(0).toUpperCase();
+  document.getElementById('headerEmail').textContent = user.username;
+  document.getElementById('headerAvatar').textContent = user.username.charAt(0).toUpperCase();
 
   buildNav();
   buildApp();
@@ -1274,26 +1282,25 @@ async function renderLeaderboard(){
       return;
     }
 
-    const rows = leaderboard.map((e, idx) => {
-      const title = getTitle(e.xp).current;
-      const pos = e.rank;
-      const posCls = pos === 1 ? 'gold' : pos === 2 ? 'silver' : pos === 3 ? 'bronze' : '';
+   const rows = leaderboard.map((e, idx) => {
+  const title = getTitle(e.xp).current;
+  const pos = e.rank;
+  const posCls = pos === 1 ? 'gold' : pos === 2 ? 'silver' : pos === 3 ? 'bronze' : '';
 
-      return `
-      <div class="lb-row ${e.isMe ? 'current-user' : ''}">
-        <div class="lb-pos ${posCls}">${pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos}</div>
-        <div class="lb-name">
-          <div class="lb-avatar">${e.name.charAt(0).toUpperCase()}</div>
-          <div style="min-width:0">
-            <div class="lb-name-text">${e.name} ${e.isMe ? '<span class="lb-you">ВЫ</span>' : ''}</div>
-            <div class="lb-name-email">${e.email}</div>
-          </div>
-        </div>
-        <div class="lb-title" style="color:${title.color}">${title.icon} ${title.name}</div>
-        <div class="lb-xp">${e.xp} XP</div>
-        <div style="font-size:11px;color:var(--muted);text-align:right">👤</div>
-      </div>`;
-    }).join('');
+  return `
+  <div class="lb-row ${e.isMe ? 'current-user' : ''}">
+    <div class="lb-pos ${posCls}">${pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos}</div>
+    <div class="lb-name">
+      <div class="lb-avatar">${e.username.charAt(0).toUpperCase()}</div>
+      <div style="min-width:0">
+        <div class="lb-name-text">${e.username} ${e.isMe ? '<span class="lb-you">ВЫ</span>' : ''}</div>
+      </div>
+    </div>
+    <div class="lb-title" style="color:${title.color}">${title.icon} ${title.name}</div>
+    <div class="lb-xp">${e.xp} XP</div>
+    <div style="font-size:11px;color:var(--muted);text-align:right">👤</div>
+  </div>`;
+}).join('');
 
     box.innerHTML = `
       <div style="margin-bottom:16px;padding:12px 16px;border-radius:11px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);font-size:13px">
