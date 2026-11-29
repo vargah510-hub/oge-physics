@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='85'>⚛️</text></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ОГЭ по физике — Академия Чародеев</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='85'>&#9883;</text></svg>">
 <style>
 :root{
   --bg:#070b14; --bg2:#0d1424; --card:#111a2e;
@@ -352,9 +352,9 @@ footer{position:relative; z-index:5; max-width:1120px; margin:0 auto; padding:0 
         <input type="password" id="authPassword2" class="auth-input" placeholder="Повторите пароль" autocomplete="new-password">
       </div>
       <div class="auth-field" id="usernameField" style="display:none">
-  <label for="authUsername">Ваш Никнейм</label>
-  <input type="text" id="authUsername" class="auth-input" placeholder="Например: Физик_3000" minlength="3" maxlength="20">
-</div>
+        <label for="authUsername">Ваш Никнейм</label>
+        <input type="text" id="authUsername" class="auth-input" placeholder="Например: Физик_3000" minlength="3" maxlength="20">
+      </div>
       <div class="auth-field">
         <label for="authPassword">Пароль</label>
         <input type="password" id="authPassword" class="auth-input" placeholder="Минимум 8 символов" required minlength="8" autocomplete="current-password">
@@ -733,7 +733,7 @@ function renderLine({series, xLabel='', yLabel='', title=''}){
 }
 
 /* =========================================================
-   API-КЛИЕНТ (связь с сервером)
+   API-КЛИЕНТ
 ========================================================= */
 async function apiCall(method, url, data) {
   const res = await fetch(url, {
@@ -822,7 +822,7 @@ authForm.addEventListener('submit', async (e) => {
 });
 
 async function enterApp(user, progress){
-  currentUser = { email: user.email, createdAt: user.createdAt };
+  currentUser = { email: user.email, createdAt: user.createdAt, username: user.username };
   state = progress || {};
   state.theory ||= {};
   state.answers ||= {};
@@ -865,6 +865,7 @@ document.getElementById('btnLogout').addEventListener('click', async () => {
   authMode = 'login';
   document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t.dataset.authTab === 'login'));
   confirmField.style.display = 'none';
+  usernameField.style.display = 'none';
   authSubmit.textContent = 'Войти';
   hideAuthMsg();
 });
@@ -1234,7 +1235,7 @@ function renderCabinet(){
 
   document.getElementById('cabinetBody').innerHTML = `
     <div class="cab-hero">
-      <div class="cab-avatar">${currentUser.email.charAt(0).toUpperCase()}</div>
+      <div class="cab-avatar">${currentUser.username.charAt(0).toUpperCase()}</div>
       <div class="cab-info">
         <div class="cab-email">${currentUser.email}</div>
         <div class="cab-title" style="color:${title.current.color}">${title.current.icon} ${title.current.name}</div>
@@ -1282,25 +1283,25 @@ async function renderLeaderboard(){
       return;
     }
 
-   const rows = leaderboard.map((e, idx) => {
-  const title = getTitle(e.xp).current;
-  const pos = e.rank;
-  const posCls = pos === 1 ? 'gold' : pos === 2 ? 'silver' : pos === 3 ? 'bronze' : '';
+    const rows = leaderboard.map((e, idx) => {
+      const title = getTitle(e.xp).current;
+      const pos = e.rank;
+      const posCls = pos === 1 ? 'gold' : pos === 2 ? 'silver' : pos === 3 ? 'bronze' : '';
 
-  return `
-  <div class="lb-row ${e.isMe ? 'current-user' : ''}">
-    <div class="lb-pos ${posCls}">${pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos}</div>
-    <div class="lb-name">
-      <div class="lb-avatar">${e.username.charAt(0).toUpperCase()}</div>
-      <div style="min-width:0">
-        <div class="lb-name-text">${e.username} ${e.isMe ? '<span class="lb-you">ВЫ</span>' : ''}</div>
-      </div>
-    </div>
-    <div class="lb-title" style="color:${title.color}">${title.icon} ${title.name}</div>
-    <div class="lb-xp">${e.xp} XP</div>
-    <div style="font-size:11px;color:var(--muted);text-align:right">👤</div>
-  </div>`;
-}).join('');
+      return `
+      <div class="lb-row ${e.isMe ? 'current-user' : ''}">
+        <div class="lb-pos ${posCls}">${pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos}</div>
+        <div class="lb-name">
+          <div class="lb-avatar">${e.username.charAt(0).toUpperCase()}</div>
+          <div style="min-width:0">
+            <div class="lb-name-text">${e.username} ${e.isMe ? '<span class="lb-you">ВЫ</span>' : ''}</div>
+          </div>
+        </div>
+        <div class="lb-title" style="color:${title.color}">${title.icon} ${title.name}</div>
+        <div class="lb-xp">${e.xp} XP</div>
+        <div style="font-size:11px;color:var(--muted);text-align:right">👤</div>
+      </div>`;
+    }).join('');
 
     box.innerHTML = `
       <div style="margin-bottom:16px;padding:12px 16px;border-radius:11px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);font-size:13px">
@@ -1454,7 +1455,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
     const me = await apiCall('GET', '/api/auth/me');
     await enterApp(me.user, me.progress);
   } catch {
-    // Не авторизован — показываем экран входа
+    // Не авторизован
   }
 })();
 </script>
