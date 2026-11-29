@@ -124,10 +124,14 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
 app.post('/api/auth/logout', (req, res) => { res.clearCookie('token'); res.json({ success: true }); });
 
 app.get('/api/auth/me', authRequired, (req, res) => {
-  const user = db.prepare('SELECT email, created_at FROM users WHERE id = ?').get(req.userId);
+  const user = db.prepare('SELECT email, username, created_at FROM users WHERE id = ?').get(req.userId);
   if (!user) { res.clearCookie('token'); return res.status(401).json({ error: 'Пользователь не найден' }); }
   const prog = db.prepare('SELECT data, xp FROM progress WHERE user_id = ?').get(req.userId);
-  res.json({ user: { email: user.email, createdAt: user.created_at }, progress: prog ? JSON.parse(prog.data) : {}, xp: prog ? prog.xp : 0 });
+  res.json({ 
+    user: { email: user.email, username: user.username, createdAt: user.created_at }, 
+    progress: prog ? JSON.parse(prog.data) : {}, 
+    xp: prog ? prog.xp : 0 
+  });
 });
 
 app.post('/api/progress', authRequired, apiLimiter, (req, res) => {
