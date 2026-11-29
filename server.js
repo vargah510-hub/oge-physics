@@ -24,6 +24,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT UNIQUE NOT NULL COLLATE NOCASE,
+    username TEXT UNIQUE NOT NULL COLLATE NOCASE,
     password_hash TEXT NOT NULL,
     created_at INTEGER NOT NULL
   );
@@ -82,20 +83,25 @@ function maskEmail(email) {
 
 app.post('/api/auth/register', authLimiter, async (req, res) => {
   try {
-    const { email, password } = req.body || {};
+    const { email, password, username } = req.body || {};
     if (!isValidEmail(email)) return res.status(400).json({ error: 'Некорректный email' });
-    if (typeof password !== 'string' || password.length < 8 || password.length > 200) return res.status(400).json({ error: 'Пароль должен быть от 8 до 200 символов' });
+    if (typeof password !== 'string' || password.length < 8) return res.status(400).json({ error: 'Пароль должен быть от 8 символов' });
+    if (!username || username.length < 3 || username.length > 20) return res.status(400).json({ error: 'Никнейм должен быть от 3 до 20 символов' });
+    
     const normalized = email.trim().toLowerCase();
-    if (db.prepare('SELECT id FROM users WHERE email = ?').get(normalized)) return res.status(409).json({ error: 'Пользователь с таким email уже существует' });
+    const nick = username.trim();
+    
+    if (db.prepare('SELECT id FROM users WHERE email = ?').get(normalized)) return res.status(409).json({ error: 'Этот email уже занят' });
+    if (db.prepare('SELECT id FROM users WHERE username = ?').get(nick)) return res.status(409).json({ error: 'Этот никнейм уже занят' });
     
     const hash = await bcrypt.hash(password, 12);
     const now = Date.now();
-    const result = db.prepare('INSERT INTO users (email, password_hash, created_at) VALUES (?, ?, ?)').run(normalized, hash, now);
+    const result = db.prepare('INSERT INTO users (email, username, password_hash, created_at) VALUES (?, ?, ?, ?)').run(normalized, nick, hash, now);
     db.prepare('INSERT INTO progress (user_id, data, xp, updated_at) VALUES (?, ?, 0, ?)').run(result.lastInsertRowid, '{}', now);
     
-    const user = { id: result.lastInsertRowid, email: normalized };
+    const user = { id: result.lastInsertRowid, email: normalized, username: nick };
     setAuthCookie(res, makeToken(user));
-    res.json({ success: true, user: { email: normalized, createdAt: now } });
+    res.json({ success: true, user: { email: normalized, username: nick, createdAt: now } });
   } catch (e) { res.status(500).json({ error: 'Ошибка сервера' }); }
 });
 
@@ -104,12 +110,14 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
     const { email, password } = req.body || {};
     if (!email || !password) return res.status(400).json({ error: 'Введите email и пароль' });
     const normalized = email.trim().toLowerCase();
-    const user = db.prepare('SELECT id, email, password_hash, created_at FROM users WHERE email = ?').get(normalized);
+    const user = db.prepare('SELECT id, email, username, password_hash, created_at FROM users WHERE email = ?').get(normalized);
     if (!user) { await bcrypt.hash('dummy', 12); return res.status(401).json({ error: 'Неверный email или пароль' }); }
     const ok = await bcrypt.compare(password, user.password_hash);
     if (!ok) return res.status(401).json({ error: 'Неверный email или пароль' });
-    setAuthCookie(res, makeToken(user));
-    res.json({ success: true, user: { email: user.email, createdAt: user.created_at } });
+    
+    const userPayload = { id: user.id, email: user.email, username: user.username };
+    setAuthCookie(res, makeToken(userPayload));
+    res.json({ success: true, user: { email: user.email, username: user.username, createdAt: user.created_at } });
   } catch (e) { res.status(500).json({ error: 'Ошибка сервера' }); }
 });
 
@@ -140,8 +148,14 @@ app.get('/api/leaderboard', apiLimiter, (req, res) => {
     const token = req.cookies.token;
     if (token) { try { myUserId = jwt.verify(token, JWT_SECRET).userId; } catch {} }
 
-    const rows = db.prepare(`SELECT u.id, u.email, p.xp FROM users u LEFT JOIN progress p ON p.user_id = u.id ORDER BY COALESCE(p.xp, 0) DESC, u.created_at ASC LIMIT ?`).all(limit);
-    const leaderboard = rows.map((row, idx) => ({ rank: idx + 1, name: row.email.split('@')[0], email: maskEmail(row.email), xp: row.xp || 0, isMe: row.id === myUserId }));
+    const rows = db.prepare(`SELECT u.id, u.username, p.xp FROM users u LEFT JOIN progress p ON p.user_id = u.id ORDER BY COALESCE(p.xp, 0) DESC, u.created_at ASC LIMIT ?`).all(limit);
+    
+    const leaderboard = rows.map((row, idx) => ({ 
+      rank: idx + 1, 
+      username: row.username || 'Скрытый', 
+      xp: row.xp || 0, 
+      isMe: row.id === myUserId 
+    }));
     
     let myRank = null;
     if (myUserId) {
