@@ -178,6 +178,66 @@ body{
 .modal-close:hover{background:rgba(248,113,113,.22)}
 .modal-body{padding:24px}
 
+/* ============= CABINET ============= */
+.cab-hero{
+  display:flex; gap:18px; align-items:center; margin-bottom:24px;
+  padding:20px; border-radius:14px;
+  background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(34,211,238,.08));
+  border:1px solid rgba(168,85,247,.25);
+}
+.cab-avatar{
+  width:70px; height:70px; border-radius:50%; flex:none;
+  background:linear-gradient(135deg,#a855f7,#22d3ee);
+  display:grid; place-items:center; font-size:30px; font-weight:800; color:#fff;
+  box-shadow:0 0 30px rgba(168,85,247,.5);
+}
+.cab-info{flex:1; min-width:0}
+.cab-email{font-size:14px; color:var(--muted); word-break:break-all}
+.cab-title{font-size:22px; font-weight:800; margin:4px 0; letter-spacing:.3px}
+.cab-joined{font-size:11.5px; color:var(--muted)}
+
+.cab-stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px; margin-bottom:24px;
+}
+.cab-stat{
+  padding:16px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid var(--line);
+  text-align:center;
+}
+.cab-stat-val{font-size:24px; font-weight:800; color:var(--cyan)}
+.cab-stat-lbl{font-size:11px; color:var(--muted); margin-top:4px; letter-spacing:.4px; text-transform:uppercase}
+
+.cab-section-title{font-size:14px; font-weight:700; margin:0 0 12px; color:var(--cyan); letter-spacing:.4px}
+.cab-progress-item{margin-bottom:14px}
+.cab-progress-head{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px}
+.cab-progress-bar{height:8px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden}
+.cab-progress-fill{height:100%; border-radius:6px; transition:width .5s}
+
+/* ============= LEADERBOARD ============= */
+.lb-row{
+  display:grid; grid-template-columns:50px 1fr 90px 130px 80px;
+  gap:12px; align-items:center;
+  padding:14px 16px; border-radius:11px; margin-bottom:8px;
+  background:rgba(255,255,255,.025); border:1px solid var(--line);
+  transition:.18s;
+}
+.lb-row:hover{background:rgba(34,211,238,.06); border-color:rgba(34,211,238,.3)}
+.lb-row.current-user{
+  background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(34,211,238,.1));
+  border-color:rgba(168,85,247,.55);
+  box-shadow:0 0 25px rgba(168,85,247,.25);
+}
+.lb-pos{font-size:18px; font-weight:800; text-align:center; color:var(--muted)}
+.lb-pos.gold{color:#ffd700; text-shadow:0 0 10px rgba(255,215,0,.5)}
+.lb-pos.silver{color:#c0c0c0; text-shadow:0 0 10px rgba(192,192,192,.4)}
+.lb-pos.bronze{color:#cd7f32; text-shadow:0 0 10px rgba(205,127,50,.4)}
+.lb-name{display:flex; align-items:center; gap:10px; min-width:0}
+.lb-avatar{width:34px; height:34px; border-radius:50%; flex:none; background:linear-gradient(135deg,#a855f7,#22d3ee); display:grid; place-items:center; font-size:14px; font-weight:800; color:#fff}
+.lb-name-text{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px}
+.lb-title{font-size:12.5px; font-weight:700; text-align:right; letter-spacing:.3px}
+.lb-xp{font-size:14px; font-weight:800; text-align:right; color:var(--cyan)}
+.lb-you{font-size:10px; padding:2px 8px; border-radius:999px; background:rgba(168,85,247,.25); color:#e9d5ff; font-weight:700; letter-spacing:.5px}
+
 /* ============= NAV & MAIN ============= */
 .section-nav{position:relative; z-index:5; display:flex; gap:10px; flex-wrap:wrap; max-width:1120px; margin:22px auto 0; padding:0 20px}
 .nav-pill{display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--text); cursor:pointer; font-size:13.5px; transition:.18s; font-family:inherit}
@@ -452,79 +512,227 @@ const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
    ДАННЫЕ ЗАДАНИЙ
 ========================================================= */
 const DATA = [
-  // ... (Здесь ваши старые разделы mech, therm, em, quant, calc - они остаются без изменений) ...
-  // Я сократил их для краткости, вставьте ваши старые массивы на место этого комментария.
-  // Для примера оставлю только ОДИН старый раздел и добавлю новый.
-  
   { id:'mech', num:1, icon:'⚙️', color:'#22d3ee', title:'Механические явления',
     subtitle:'Кинематика · динамика · статика · энергия · импульс · колебания',
     topics:[
       { id:'kin', title:'Кинематика',
         theory:`<p><b>Движение</b> — изменение положения тела. <b>Путь</b> <span class="f">S</span> — длина траектории. Скорость: <span class="f">v = S/t</span>. Ускорение: <span class="f">a = (v−v₀)/t</span>. Равноускоренное: <span class="f">v = v₀ + at</span>, <span class="f">S = v₀t + at²/2</span>. Свободное падение: <span class="f">v = gt</span>, <span class="f">h = gt²/2</span>.</p>`,
         questions:[
-          { level:1, q:'Автомобиль проехал 120 м за 6 с. Средняя скорость?', options:['20 м/с','720 м/с','0,05 м/с','12 м/с'], correct:0, explain:'v = 120/6 = 20 м/с.' },
-          { level:2, q:'Тело движется с ускорением 2 м/с², v₀ = 3 м/с. Скорость через 4 с?', options:['5 м/с','8 м/с','11 м/с','14 м/с'], correct:2, explain:'v = 3+2·4 = 11 м/с.' }
+          { level:1, type:'choice', q:'Автомобиль проехал 120 м за 6 с. Средняя скорость?', options:['20 м/с','720 м/с','0,05 м/с','12 м/с'], correct:0, explain:'v = 120/6 = 20 м/с.' },
+          { level:2, type:'choice', q:'Тело движется с ускорением 2 м/с², v₀ = 3 м/с. Скорость через 4 с?', options:['5 м/с','8 м/с','11 м/с','14 м/с'], correct:2, explain:'v = 3+2·4 = 11 м/с.' },
+          { level:3, type:'choice', q:'Тело падает 3 с. Путь? (g=10)', options:['15 м','30 м','45 м','90 м'], correct:2, explain:'h = 10·9/2 = 45 м.' },
+          { level:2, type:'choice', q:'График v(t): разгон 3 с до 6 м/с, потом равномерно до 6 с. Путь за 6 с?',
+            chart:{ type:'line', title:'v(t)', xLabel:'t, с', yLabel:'v, м/с', series:[{color:'#22d3ee', points:[{x:0,y:0},{x:3,y:6},{x:6,y:6}]}] },
+            options:['18 м','27 м','36 м','54 м'], correct:1,
+            explain:'Разгон: 0,5·3·6=9 м. Равномерное: 3·6=18 м. Всего 27 м.' }
+        ]
+      },
+      { id:'dyn', title:'Динамика',
+        theory:`<p><b>Второй закон Ньютона:</b> <span class="f">F = ma</span>. Сила тяжести <span class="f">Fт = mg</span>, сила упругости <span class="f">Fупр = kx</span>, трение <span class="f">Fтр = μN</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Второй закон Ньютона?', options:['F = m·a','F = m·g·h','p = m·v','A = F·S'], correct:0, explain:'F = ma.' },
+          { level:2, type:'choice', q:'m=2 кг, F=10 Н. Ускорение?', options:['20 м/с²','5 м/с²','0,2 м/с²','12 м/с²'], correct:1, explain:'a = 10/2 = 5 м/с².' },
+          { level:3, type:'choice', q:'Силы 8 Н и 6 Н в противоположные стороны, m=2 кг. Равнодействующая и ускорение?', options:['2 Н; 1 м/с²','14 Н; 7 м/с²','2 Н; 4 м/с²','14 Н; 3 м/с²'], correct:0, explain:'F=2 Н, a=1 м/с².' }
+        ]
+      },
+      { id:'stat', title:'Статика и гидростатика',
+        theory:`<p>Давление <span class="f">p = F/S</span>. Момент силы <span class="f">M = Fl</span>. Архимедова сила <span class="f">FА = ρж·g·V</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'F=100 Н, S=2 м². Давление?', options:['200 Па','50 Па','0,02 Па','20 Па'], correct:1, explain:'p = 100/2 = 50 Па.' },
+          { level:2, type:'choice', q:'FА для V=0,002 м³ в воде? (ρ=1000, g=10)', options:['2 Н','20 Н','200 Н','0,2 Н'], correct:1, explain:'FА = 20 Н.' },
+          { level:3, type:'choice', q:'Плечо 0,4 м, сила 30 Н. Сила на плече 0,6 м?', options:['45 Н','20 Н','30 Н','18 Н'], correct:1, explain:'F = 30·0,4/0,6 = 20 Н.' },
+          { level:2, type:'choice', q:'На диаграмме FА от объёма. FА для V=0,003 м³?',
+            chart:{ type:'bar', title:'FА (вода)', labels:['0,001','0,002','0,003','0,004'], values:[10,20,30,40], unit:' Н', color:'#22d3ee' },
+            options:['10 Н','20 Н','30 Н','40 Н'], correct:2, explain:'FА = 1000·10·0,003 = 30 Н.' }
+        ]
+      },
+      { id:'work', title:'Работа, мощность, энергия',
+        theory:`<p><span class="f">A = FS</span>. <span class="f">N = A/t</span>. <span class="f">Eк = mv²/2</span>. <span class="f">Eп = mgh</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'F=10 Н, S=5 м. Работа?', options:['2 Дж','15 Дж','50 Дж','0,5 Дж'], correct:2, explain:'A = 50 Дж.' },
+          { level:2, type:'choice', q:'m=2 кг, v=3 м/с. Eк?', options:['3 Дж','6 Дж','9 Дж','18 Дж'], correct:2, explain:'Eк = 9 Дж.' },
+          { level:3, type:'choice', q:'h=5 м, m=2 кг. Скорость у земли? (g=10)', options:['5 м/с','10 м/с','20 м/с','50 м/с'], correct:1, explain:'v = √(2gh) = 10 м/с.' }
+        ]
+      },
+      { id:'imp', title:'Импульс',
+        theory:`<p><span class="f">p = mv</span>. <span class="f">F·Δt = Δp</span>. Закон сохранения импульса.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'m=3 кг, v=4 м/с. Импульс?', options:['12 кг·м/с','0,75','7','48'], correct:0, explain:'p = 12.' },
+          { level:2, type:'choice', q:'F=20 Н, t=0,5 с. Импульс силы?', options:['40','10','0,025','4'], correct:1, explain:'F·Δt = 10.' },
+          { level:3, type:'choice', q:'Тележка 2 кг · 3 м/с + неподвижная 4 кг. Скорость после сцепки?', options:['1 м/с','1,5','2','3'], correct:0, explain:'v = 1 м/с.' }
+        ]
+      },
+      { id:'osc', title:'Колебания и волны',
+        theory:`<p><span class="f">T = t/N</span>, <span class="f">ν = 1/T</span>. Звук — механическая волна (~340 м/с).</p>`,
+        questions:[
+          { level:1, type:'choice', q:'T=0,5 с. Частота?', options:['0,5 Гц','2 Гц','5 Гц','0,2 Гц'], correct:1, explain:'ν = 2 Гц.' },
+          { level:2, type:'choice', q:'20 колебаний за 10 с. Период?', options:['0,5 с','2 с','10 с','200 с'], correct:0, explain:'T = 0,5 с.' },
+          { level:3, type:'choice', q:'Механическая волна?', options:['свет','радио','звук','рентген'], correct:2, explain:'Звук.' }
         ]
       }
     ]
   },
-
-  /* ============ НОВЫЙ РАЗДЕЛ: ПРОБНЫЙ ОГЭ ============ */
+  { id:'therm', num:2, icon:'🔥', color:'#fb923c', title:'Тепловые явления',
+    subtitle:'Термодинамика · теплопередача · тепловые машины',
+    topics:[
+      { id:'thermbase', title:'Основы термодинамики',
+        theory:`<p>Температура — мера средней кинетической энергии. Внутренняя энергия меняется работой или теплопередачей.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Температура — мера…', options:['средней кинетической энергии','массы','объёма','плотности'], correct:0, explain:'Кинетической энергии.' },
+          { level:2, type:'choice', q:'Способы изменения внутренней энергии?', options:['только тепло','только работа','работа и тепло','масса'], correct:2, explain:'Двумя способами.' },
+          { level:3, type:'choice', q:'Внутренняя энергия зависит от…', options:['только T','T и агрегатного состояния','массы','объёма'], correct:1, explain:'T и состояния.' }
+        ]
+      },
+      { id:'heat', title:'Теплопередача',
+        theory:`<p><span class="f">Q = cmΔt</span>, <span class="f">Q = λm</span>, <span class="f">Q = qm</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Формула нагревания?', options:['Q=cmΔt','Q=λm','Q=qm','Q=I²Rt'], correct:0, explain:'Q=cmΔt.' },
+          { level:2, type:'choice', q:'Плавление 2 кг льда? (λ=3,4·10⁵)', options:['1,7·10⁵','3,4·10⁵','6,8·10⁵','8,4·10³'], correct:2, explain:'6,8·10⁵ Дж.' },
+          { level:3, type:'choice', q:'Нагрев 2 кг воды на 10 °C? (c=4200)', options:['8,4 кДж','42 кДж','84 кДж','420 кДж'], correct:2, explain:'84 кДж.' },
+          { level:2, type:'choice', q:'На диаграмме теплоёмкости. У какого вещества наибольшая?',
+            chart:{ type:'bar', title:'c, Дж/(кг·°C)', labels:['Вода','Лёд','Железо','Медь'], values:[4200,2100,460,380], color:'#fb923c' },
+            options:['Вода','Лёд','Железо','Медь'], correct:0, explain:'Вода — 4200.' }
+        ]
+      },
+      { id:'machines', title:'Тепловые машины',
+        theory:`<p>КПД: <span class="f">η = Aполезн/Qзатр · 100%</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Формула КПД?', options:['η=A/Q·100%','η=Q/A·100%','η=At','η=cmΔt'], correct:0, explain:'η=A/Q.' },
+          { level:2, type:'choice', q:'1000 Дж получил, 300 Дж сделал. КПД?', options:['70%','30%','300%','3%'], correct:1, explain:'30%.' },
+          { level:3, type:'choice', q:'КПД 40%, A=200 Дж. Q?', options:['80','300','500','800'], correct:2, explain:'500 Дж.' }
+        ]
+      }
+    ]
+  },
+  { id:'em', num:3, icon:'⚡', color:'#a855f7', title:'Электромагнитные явления',
+    subtitle:'Электростатика · ток · магнетизм · индукция · оптика',
+    topics:[
+      { id:'stat_el', title:'Электростатика',
+        theory:`<p>Закон Кулона: <span class="f">F = kq₁q₂/r²</span>. Поле: <span class="f">F = qE</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Заряд в…', options:['А','Кл','В','Ом'], correct:1, explain:'Кл.' },
+          { level:2, type:'choice', q:'r увеличили в 2 раза. F?', options:['×2','÷2','×4','÷4'], correct:3, explain:'÷4.' },
+          { level:3, type:'choice', q:'q=2·10⁻⁶ Кл, E=5·10³ В/м. F?', options:['10⁻² Н','10⁻³','2,5·10⁹','4·10⁻³'], correct:0, explain:'F = 10⁻² Н.' }
+        ]
+      },
+      { id:'current', title:'Постоянный ток',
+        theory:`<p><span class="f">I = U/R</span>, <span class="f">P = UI</span>, <span class="f">Q = I²Rt</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Закон Ома?', options:['I=U/R','I=R/U','U=I/R','R=IU'], correct:0, explain:'I=U/R.' },
+          { level:2, type:'choice', q:'U=12 В, R=4 Ом. I?', options:['48 А','3 А','0,33 А','8 А'], correct:1, explain:'3 А.' },
+          { level:3, type:'choice', q:'6 Ом и 3 Ом параллельно. R?', options:['9','2','4,5','18'], correct:1, explain:'2 Ом.' },
+          { level:3, type:'choice', q:'ВАХ двух резисторов. R₁ (фиолетовый)?',
+            chart:{ type:'line', title:'ВАХ', xLabel:'U, В', yLabel:'I, А', series:[
+              {color:'#a855f7', points:[{x:0,y:0},{x:2,y:1},{x:4,y:2},{x:6,y:3}]},
+              {color:'#f472b6', points:[{x:0,y:0},{x:2,y:0.5},{x:4,y:1},{x:6,y:1.5}]}
+            ]},
+            options:['1 Ом','2 Ом','3 Ом','4 Ом'], correct:1, explain:'U=4, I=2 → R=2 Ом.' }
+        ]
+      },
+      { id:'magn', title:'Магнитные явления',
+        theory:`<p>FА = BIl·sinα. FЛор = qvB·sinα. Правило левой руки.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Магнитное поле создаётся…', options:['неподвижными зарядами','током','магнитами и светом','гравитацией'], correct:1, explain:'Током.' },
+          { level:2, type:'choice', q:'Формула силы Ампера?', options:['F=ma','F=BIl·sinα','F=qE','F=kx'], correct:1, explain:'F=BIl·sinα.' },
+          { level:3, type:'choice', q:'Что определяет правило левой руки?', options:['силу Ампера','поток','ток','заряд'], correct:0, explain:'Силу Ампера.' }
+        ]
+      },
+      { id:'induct', title:'Электромагнитная индукция',
+        theory:`<p>Фарадей. <span class="f">ε = −ΔΦ/Δt</span>. <span class="f">U₁/U₂ = N₁/N₂</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Кто открыл индукцию?', options:['Ньютон','Фарадей','Ом','Кулон'], correct:1, explain:'Фарадей.' },
+          { level:2, type:'choice', q:'ЭДС индукции пропорциональна…', options:['потоку','скорости изменения потока','току','сопротивлению'], correct:1, explain:'Скорости изменения.' },
+          { level:3, type:'choice', q:'U₁=220, N₁=1100, N₂=100. U₂?', options:['2200','20','110','22'], correct:1, explain:'20 В.' }
+        ]
+      },
+      { id:'waves', title:'Электромагнитные волны',
+        theory:`<p>Шкала: радио → ИК → свет → УФ → рентген → гамма. <span class="f">c = 3·10⁸ м/с</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Скорость света?', options:['3·10⁵','3·10⁸','340','3·10⁶'], correct:1, explain:'3·10⁸.' },
+          { level:2, type:'choice', q:'Наибольшая частота?', options:['радио','ИК','свет','гамма'], correct:3, explain:'Гамма.' },
+          { level:3, type:'choice', q:'λ=3 м. ν?', options:['10⁸ Гц','10⁹','9·10⁸','10⁻⁸'], correct:0, explain:'10⁸ Гц.' }
+        ]
+      },
+      { id:'optics', title:'Оптика',
+        theory:`<p>Отражение: α=β. Преломление: sinα/sinβ = n. <span class="f">D = 1/F</span>. Формула линзы.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Угол падения 30°. Отражение?', options:['15°','30°','60°','90°'], correct:1, explain:'30°.' },
+          { level:2, type:'choice', q:'D при F=0,5 м?', options:['0,5','2','5','50'], correct:1, explain:'2 дптр.' },
+          { level:3, type:'choice', q:'d=0,6, F=0,2. f?', options:['0,3','0,15','0,45','0,9'], correct:0, explain:'f=0,3 м.' }
+        ]
+      }
+    ]
+  },
+  { id:'quant', num:4, icon:'🌌', color:'#34d399', title:'Квантовые явления и астрономия',
+    subtitle:'Атом · ядро · радиоактивность · звёзды',
+    topics:[
+      { id:'atom', title:'Атом и ядро',
+        theory:`<p>Модель Резерфорда-Бора. Радиоактивность: α, β, γ. <span class="f">N = N₀·2^(−t/T)</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'α-частица — это…', options:['электрон','ядро гелия','фотон','протон'], correct:1, explain:'Ядро гелия.' },
+          { level:2, type:'choice', q:'T=5 лет. Доля через 10 лет?', options:['1/2','1/4','1/8','0'], correct:1, explain:'1/4.' },
+          { level:3, type:'choice', q:'Что сохраняется в реакциях?', options:['масса','заряд','Z и A','молекулы'], correct:2, explain:'Z и A.' },
+          { level:1, type:'choice', q:'Периоды полураспада на диаграмме. У какого наибольший?',
+            chart:{ type:'bar', title:'T, лет', labels:['A','B','C','D'], values:[2,5,10,20], color:'#34d399' },
+            options:['A','B','C','D'], correct:3, explain:'У D — 20 лет.' }
+        ]
+      },
+      { id:'astro', title:'Элементы астрономии',
+        theory:`<p>8 планет. Звёзды — термоядерные реакции. Световой год — расстояние.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Сколько планет в СС?', options:['7','8','9','10'], correct:1, explain:'8.' },
+          { level:2, type:'choice', q:'Световой год — это…', options:['время','расстояние','яркость','период'], correct:1, explain:'Расстояние.' },
+          { level:3, type:'choice', q:'Что такое звезда?', options:['холодное тело','газовый шар с реакциями','планета','пыль'], correct:1, explain:'Газовый шар.' }
+        ]
+      }
+    ]
+  },
+  { id:'calc', num:5, icon:'🧮', color:'#f472b6', title:'Расчётные задачи',
+    subtitle:'Введи числовой ответ · проверка с погрешностью',
+    topics:[
+      { id:'calc_mech', title:'Механика',
+        theory:`<p>Введи число. g=10 м/с².</p>`,
+        questions:[],
+        problemTemplates:[
+          { level:1, gen:() => { const v=rand(3,20), t=rand(2,15); return { q:`v=${v} м/с, t=${t} с. Путь? (м)`, answer:v*t, unit:'м', tolerance:0.1, explain:`S=${v}·${t}=${v*t} м` }; } },
+          { level:2, gen:() => { const m=rand(2,10), a=rand(2,8); return { q:`m=${m} кг, a=${a} м/с². Сила? (Н)`, answer:m*a, unit:'Н', tolerance:0.1, explain:`F=${m*a} Н` }; } },
+          { level:3, gen:() => { const h=rand(5,80); return { q:`h=${h} м. Скорость у земли? (м/с, g=10)`, answer:+(Math.sqrt(20*h)).toFixed(1), unit:'м/с', tolerance:0.3, explain:`v=√(2gh)≈${Math.sqrt(20*h).toFixed(1)} м/с` }; } }
+        ]
+      },
+      { id:'calc_therm', title:'Тепловые явления',
+        theory:`<p>c=4200, λ=3,4·10⁵, L=2,3·10⁶.</p>`,
+        questions:[],
+        problemTemplates:[
+          { level:1, gen:() => { const m=rand(1,5), dt=rand(5,30); return { q:`Нагрев ${m} кг воды на ${dt} °C? (кДж)`, answer:+(m*dt*4.2).toFixed(1), unit:'кДж', tolerance:0.5, explain:`Q=${(m*dt*4.2).toFixed(1)} кДж` }; } },
+          { level:2, gen:() => { const A=rand(100,1000), e=[20,25,30,40,50][rand(0,4)]; return { q:`η=${e}%, A=${A} Дж. Q? (Дж)`, answer:+(A*100/e).toFixed(0), unit:'Дж', tolerance:5, explain:`Q=${(A*100/e).toFixed(0)} Дж` }; } }
+        ]
+      },
+      { id:'calc_el', title:'Электричество',
+        theory:`<p>I=U/R, Q=I²Rt, P=U²/R.</p>`,
+        questions:[],
+        problemTemplates:[
+          { level:1, gen:() => { const U=rand(6,24), R=rand(2,12); return { q:`U=${U} В, R=${R} Ом. I? (А)`, answer:+(U/R).toFixed(2), unit:'А', tolerance:0.05, explain:`I=${(U/R).toFixed(2)} А` }; } },
+          { level:3, gen:() => { const I=rand(1,5), R=rand(2,10), t=rand(5,30); return { q:`I=${I} А, R=${R} Ом, t=${t} с. Q? (Дж)`, answer:I*I*R*t, unit:'Дж', tolerance:1, explain:`Q=${I*I*R*t} Дж` }; } }
+        ]
+      }
+    ]
+  },
   {
     id:'oge_exam', num:6, icon:'📝', color:'#f59e0b',
     title:'Пробный ОГЭ',
     subtitle:'Полный вариант в формате ФИПИ · 180 минут',
-    isExam: true, // Флаг, что это экзамен
+    isExam: true,
     topics:[
       {
         id:'oge_variant_1',
         title:'Вариант 1 (по демоверсии ФИПИ)',
         theory:`<p>В этом разделе вы проходите пробный экзамен. Время на выполнение — 180 минут. Задания 1–16 проверяются автоматически. Для заданий 17–22 введите свой ответ для самопроверки. После нажатия кнопки «Завершить экзамен» вы увидите свои результаты.</p>`,
         questions:[
-          // Задание 1 (выбор ответа)
-          { 
-            level: 1, 
-            type: 'choice', 
-            q: 'Установите соответствие между физическими величинами и единицами измерения. К каждой позиции первого столбца подберите соответствующую позицию из второго столбца. (Выберите правильную последовательность цифр).', 
-            options: ['1, 3, 2', '2, 1, 3', '3, 2, 1', '2, 3, 1'], 
-            correct: 1, 
-            explain: 'А) Сила — Ньютон (2). Б) Давление — Паскаль (1). В) Работа — Джоуль (3). Правильный ответ: 2, 1, 3.' 
-          },
-          // Задание 2 (краткий ответ)
-          { 
-            level: 1, 
-            type: 'short', 
-            q: 'На рисунке представлен график зависимости модуля скорости v автомобиля от времени t. Определите по графику путь, пройденный автомобилем за первые 3 с.', 
-            chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:1,y:2},{x:2,y:4},{x:3,y:4}] }] },
-            correct: '8', 
-            explain: 'Путь — площадь под графиком. S = (2*4)/2 + (1*4) = 4 + 4 = 8 м.' 
-          },
-          // Задание 3 (выбор ответа)
-          { 
-            level: 1, 
-            type: 'choice', 
-            q: 'Тело массой 2 кг движется со скоростью 3 м/с. Чему равна кинетическая энергия тела?', 
-            options: ['3 Дж', '6 Дж', '9 Дж', '18 Дж'], 
-            correct: 2, 
-            explain: 'Eк = m·v² / 2 = 2 · 9 / 2 = 9 Дж.' 
-          },
-          // Задание 4 (развернутый ответ)
-          { 
-            level: 3, 
-            type: 'extended', 
-            q: 'Используя собирающую линзу, экран, линейку и источник света, соберите экспериментальную установку для наблюдения изображения предмета. Опишите ход эксперимента.', 
-            correct: 'Свободный ответ', 
-            explain: 'Задание проверяется экспертом. Критерии смотрите в демоверсии ФИПИ.' 
-          },
-          // Задание 5 (выбор ответа)
-          { 
-            level: 2, 
-            type: 'choice', 
-            q: 'В калориметр с водой, имеющей температуру 20 °C, опустили нагретый металлический цилиндр. Через некоторое время в калориметре установилась температура 30 °C. Какое утверждение верно?', 
-            options: ['Вода передала цилиндру количество теплоты, равное 0.', 'Внутренняя энергия воды увеличилась.', 'Внутренняя энергия цилиндра увеличилась.', 'Температура цилиндра повысилась.'], 
-            correct: 1, 
-            explain: 'Вода нагрелась, значит, её внутренняя энергия увеличилась за счёт теплоты, отданной цилиндром.' 
-          }
+          { level: 1, type: 'choice', q: 'Установите соответствие между физическими величинами и единицами измерения. К каждой позиции первого столбца подберите соответствующую позицию из второго столбца. (Выберите правильную последовательность цифр).', options: ['1, 3, 2', '2, 1, 3', '3, 2, 1', '2, 3, 1'], correct: 1, explain: 'А) Сила — Ньютон (2). Б) Давление — Паскаль (1). В) Работа — Джоуль (3). Правильный ответ: 2, 1, 3.' },
+          { level: 1, type: 'short', q: 'На рисунке представлен график зависимости модуля скорости v автомобиля от времени t. Определите по графику путь, пройденный автомобилем за первые 3 с.', chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:1,y:2},{x:2,y:4},{x:3,y:4}] }] }, correct: '8', explain: 'Путь — площадь под графиком. S = (2*4)/2 + (1*4) = 4 + 4 = 8 м.' },
+          { level: 1, type: 'choice', q: 'Тело массой 2 кг движется со скоростью 3 м/с. Чему равна кинетическая энергия тела?', options: ['3 Дж', '6 Дж', '9 Дж', '18 Дж'], correct: 2, explain: 'Eк = m·v² / 2 = 2 · 9 / 2 = 9 Дж.' },
+          { level: 3, type: 'extended', q: 'Используя собирающую линзу, экран, линейку и источник света, соберите экспериментальную установку для наблюдения изображения предмета. Опишите ход эксперимента.', correct: 'Свободный ответ', explain: 'Задание проверяется экспертом. Критерии смотрите в демоверсии ФИПИ.' },
+          { level: 2, type: 'choice', q: 'В калориметр с водой, имеющей температуру 20 °C, опустили нагретый металлический цилиндр. Через некоторое время в калориметре установилась температура 30 °C. Какое утверждение верно?', options: ['Вода передала цилиндру количество теплоты, равное 0.', 'Внутренняя энергия воды увеличилась.', 'Внутренняя энергия цилиндра увеличилась.', 'Температура цилиндра повысилась.'], correct: 1, explain: 'Вода нагрелась, значит, её внутренняя энергия увеличилась за счёт теплоты, отданной цилиндром.' }
         ]
       }
     ]
@@ -616,7 +824,7 @@ let authMode = 'login';
 
 let examTimerInterval = null;
 let examEndTime = 0;
-const EXAM_DURATION = 180 * 60 * 1000; // 180 минут в миллисекундах
+const EXAM_DURATION = 180 * 60 * 1000;
 
 const authScreen = document.getElementById('authScreen');
 const mainApp = document.getElementById('mainApp');
@@ -704,7 +912,6 @@ async function enterApp(user, progress){
   buildNav();
   buildApp();
   
-  // Восстановление таймера, если он был запущен
   if (localStorage.getItem('oge_exam_end')) {
     examEndTime = parseInt(localStorage.getItem('oge_exam_end'));
     if (Date.now() < examEndTime) {
@@ -780,20 +987,21 @@ function stopExamTimer() {
 function finishExam(isTimeUp = false) {
   stopExamTimer();
   
-  // Подсчет баллов для экзамена
-  const examTopic = DATA.find(s => s.id === 'oge_exam').topics[0];
+  const examSection = DATA.find(s => s.id === 'oge_exam');
+  if (!examSection) return;
+  const examTopic = examSection.topics[0];
+  
   let score = 0;
   let maxScore = 0;
   
   examTopic.questions.forEach((q, i) => {
-    if (q.type === 'extended') return; // Пропускаем задания с развернутым ответом
+    if (q.type === 'extended') return;
     maxScore++;
     const ansId = qid(examTopic.id, i);
     const a = state.answers[ansId];
     if (a && a.correct) score++;
   });
   
-  // Показываем результаты в модалке
   const resBody = document.getElementById('examResultBody');
   resBody.innerHTML = `
     <h3 style="font-size: 24px; color: var(--amber); margin-bottom: 10px;">${isTimeUp ? '⏰ Время вышло!' : '✅ Экзамен завершён!'}</h3>
@@ -809,7 +1017,6 @@ function finishExam(isTimeUp = false) {
   `;
   document.getElementById('examResultModal').classList.remove('hidden');
   
-  // Блокируем все элементы экзамена
   document.querySelectorAll('#sec-oge_exam .opt, #sec-oge_exam .prob-input, #sec-oge_exam .prob-check, #sec-oge_exam .ext-input').forEach(el => {
     el.disabled = true;
   });
@@ -980,7 +1187,6 @@ function sectionHTML(section){
       ${getCurrentProblems(t.id).map((p,i) => problemHTML(t, p, i)).join('')}
     </div>`).join('');
 
-  // Кнопка запуска экзамена для раздела ОГЭ
   let examControls = '';
   if (section.isExam) {
     examControls = `
@@ -1068,11 +1274,15 @@ function questionHTML(topic, q, i){
     </div>`;
   }
 
-  const opts = q.options.map((o, idx) => {
-    let cls = 'opt';
-    if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
-    return `<button class="${cls}" data-opt="${idx}" ${a ? 'disabled' : ''}>${o}</button>`;
-  }).join('');
+  // ИСПРАВЛЕНИЕ ОШИБКИ: Безопасная генерация вариантов, если их нет
+  let opts = '';
+  if (q.options) {
+    opts = q.options.map((o, idx) => {
+      let cls = 'opt';
+      if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
+      return `<button class="${cls}" data-opt="${idx}" ${a ? 'disabled' : ''}>${o}</button>`;
+    }).join('');
+  }
   
   let inputRow = '';
   if (q.type === 'short') {
@@ -1082,6 +1292,8 @@ function questionHTML(topic, q, i){
         <button class="prob-check" data-check-short="${id}" ${a ? 'disabled' : ''}>Проверить</button>
       </div>
     `;
+  } else {
+    inputRow = `<div class="options">${opts}</div>`;
   }
 
   return `
@@ -1089,7 +1301,7 @@ function questionHTML(topic, q, i){
     <div class="q-head"><span class="lvl lvl-${q.level}">${LEVELS[q.level-1]}</span></div>
     <div class="q-text">${q.q}</div>
     ${q.chart ? `<div class="chart-wrap">${renderChart(q.chart)}</div>` : ''}
-    ${q.type === 'short' ? inputRow : `<div class="options">${opts}</div>`}
+    ${inputRow}
     <div class="q-feedback ${a ? '' : 'hidden'}">${a ? feedbackText(q, a) : ''}</div>
     ${a && !a.correct ? `<button class="btn-retry" data-retry="${id}">Повторить</button>` : ''}
   </div>`;
@@ -1126,7 +1338,7 @@ function refreshQuestion(el){
   if(!q) return;
   const a = state.answers[id];
   
-  if (q.type === 'choice') {
+  if (q.type === 'choice' && q.options) {
     el.querySelector('.options').innerHTML = q.options.map((o, idx) => {
       let cls = 'opt';
       if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
@@ -1146,30 +1358,30 @@ function refreshQuestion(el){
 }
 
 /* =========================================================
-   ГЛОБАЛЬНЫЕ ФУНКЦИИ (ВЫЗЫВАЮТСЯ ИЗ HTML)
+   ГЛОБАЛЬНЫЕ ФУНКЦИИ
 ========================================================= */
 window.startExam = function() {
   if (examEndTime && Date.now() < examEndTime) {
     if(!confirm('Экзамен уже идёт. Вы уверены, что хотите начать заново? (Время сбросится)')) return;
   }
   
-  // Очищаем старые ответы экзамена
-  const examTopic = DATA.find(s => s.id === 'oge_exam').topics[0];
+  const examSection = DATA.find(s => s.id === 'oge_exam');
+  if (!examSection) return;
+  const examTopic = examSection.topics[0];
+  
   examTopic.questions.forEach((q, i) => {
     delete state.answers[qid(examTopic.id, i)];
   });
   saveProgress();
   
-  // Запускаем таймер
   examEndTime = Date.now() + EXAM_DURATION;
   localStorage.setItem('oge_exam_end', examEndTime);
   startExamTimerUI();
   
-  // Перерисовываем карточки
   const oldEl = document.getElementById('sec-oge_exam');
   if(oldEl) {
     const w = document.createElement('div');
-    w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam'));
+    w.innerHTML = sectionHTML(examSection);
     oldEl.replaceWith(w.firstElementChild);
   }
   showToast('🚀 Экзамен начался! Удачи!');
@@ -1230,7 +1442,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Обработка кратких ответов в ОГЭ
   const checkShortBtn = e.target.closest('[data-check-short]');
   if(checkShortBtn && !checkShortBtn.disabled){
     const card = checkShortBtn.closest('.q');
@@ -1250,7 +1461,6 @@ document.addEventListener('click', e => {
     return;
   }
   
-  // Обработка развернутых ответов (просто сохранение)
   const checkExtBtn = e.target.closest('[data-check-ext]');
   if(checkExtBtn && !checkExtBtn.disabled){
     const card = checkExtBtn.closest('.q');
@@ -1266,7 +1476,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Обработка задач из раздела calc
   const checkBtn = e.target.closest('[data-check]');
   if(checkBtn && !checkBtn.disabled){
     const card = checkBtn.closest('.q');
