@@ -11,6 +11,7 @@
   --line:#1f2f4d; --cyan:#22d3ee; --blue:#3b82f6; --purple:#a855f7;
   --green:#34d399; --amber:#fbbf24; --red:#f87171;
   --text:#e2e8f0; --muted:#8b9bb4;
+  --sidebar-width: 280px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,6 +25,7 @@ body{
     linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
   background-size:auto,auto,44px 44px,44px 44px;
   min-height:100vh;
+  display: flex; flex-direction: column;
 }
 .hidden{display:none !important}
 
@@ -84,7 +86,7 @@ body{
 /* ============= TOPBAR ============= */
 .topbar{
   position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:14px;
-  padding:12px 22px; flex-wrap:wrap;
+  padding:12px 22px; flex-wrap:wrap; flex-shrink: 0;
   background:rgba(7,11,20,.88); backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
@@ -101,7 +103,7 @@ body{
 .rank-fill{height:100%; width:0%; border-radius:4px; transition:width .5s ease}
 .rank-next{font-size:10px; color:var(--muted)}
 
-.top-progress{flex:1; min-width:180px}
+.top-progress{flex:1; min-width:180px; max-width: 400px;}
 .tp-labels{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:5px}
 .tp-labels span:last-child{color:var(--cyan); font-weight:700}
 .bar{height:8px; border-radius:8px; background:rgba(255,255,255,.07); overflow:hidden}
@@ -112,7 +114,6 @@ body{
 .stat-val{font-size:15px; font-weight:800; color:var(--cyan)}
 .stat-lbl{font-size:9px; color:var(--muted); letter-spacing:.6px; text-transform:uppercase}
 
-/* ============= EXAM TIMER ============= */
 .exam-timer-badge {
   display: flex; align-items: center; gap: 6px;
   padding: 6px 14px; border-radius: 10px;
@@ -121,7 +122,7 @@ body{
   box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
 }
 
-.user-menu{display:flex; align-items:center; gap:8px}
+.user-menu{display:flex; align-items:center; gap:8px; margin-left:auto;}
 .user-chip{display:flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border-radius:999px; background:rgba(168,85,247,.1); border:1px solid rgba(168,85,247,.35); cursor:pointer; font-family:inherit; color:var(--text); font-size:12.5px; transition:.18s;}
 .user-chip:hover{background:rgba(168,85,247,.2)}
 .user-avatar{width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#a855f7,#22d3ee); display:grid; place-items:center; font-size:13px; font-weight:800; color:#fff;}
@@ -130,7 +131,127 @@ body{
 .btn-logout{background:rgba(248,113,113,.1); border-color:rgba(248,113,113,.35); color:#fca5a5}
 .btn-logout:hover{background:rgba(248,113,113,.22); border-color:var(--red)}
 
-/* ============= MODAL ============= */
+/* ============= LAYOUT ============= */
+.app-layout { display: flex; flex: 1; width: 100%; max-width: 100%; }
+.sidebar {
+  width: var(--sidebar-width); flex-shrink: 0;
+  background: rgba(7,11,20,.6); border-right: 1px solid var(--line);
+  padding: 24px 20px; position: sticky; top: 65px; height: calc(100vh - 65px);
+  overflow-y: auto; z-index: 10;
+}
+.sidebar-title { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; font-weight: 700; margin-bottom: 16px; padding-left: 10px;}
+.sidebar-nav { display: flex; flex-direction: column; gap: 8px; }
+.nav-pill {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px;
+  background: transparent; border: 1px solid transparent; color: var(--muted);
+  cursor: pointer; font-size: 14px; font-weight: 600; transition: .18s; font-family: inherit;
+  text-align: left; width: 100%;
+}
+.nav-pill:hover { background: rgba(255,255,255,.03); color: var(--text); }
+.nav-pill.active { background: rgba(34,211,238,.1); color: var(--text); border-color: rgba(34,211,238,.3); }
+.nav-pill .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-width: 1600px; margin: 0 auto; width: 100%; }
+
+/* ============= СЕКЦИИ ============= */
+.section{background:linear-gradient(180deg,var(--card),var(--bg2)); border:1px solid var(--line); border-radius:18px; padding:26px; margin-bottom:30px; position:relative; overflow:hidden; scroll-margin-top:90px; box-shadow:0 12px 40px rgba(0,0,0,.45);}
+.section::before{content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.section-head{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px;}
+.section-icon{width:54px; height:54px; flex:none; display:grid; place-items:center; font-size:26px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid color-mix(in srgb,var(--accent) 45%, transparent); box-shadow:0 0 22px color-mix(in srgb,var(--accent) 30%, transparent);}
+.section-titles{flex:1; min-width:200px}
+.section-titles h2{margin:0 0 4px; font-size:22px}
+.section-titles p{margin:0; font-size:13px; color:var(--muted)}
+.sec-progress{min-width:200px}
+.sec-progress .lbl{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px}
+.sec-progress .lbl b{color:var(--accent)}
+.sec-bar{height:8px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden}
+.sec-bar div{height:100%; width:0; border-radius:6px; background:var(--accent); box-shadow:0 0 12px var(--accent); transition:width .45s ease}
+
+/* ============= ЭКЗАМЕН ============= */
+.exam-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; align-items: start; }
+@media (max-width: 1100px) { .exam-layout { grid-template-columns: 1fr; } .exam-sidebar { position: static !important; margin-bottom: 20px; } }
+
+.exam-sidebar { position: sticky; top: 90px; background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.exam-sidebar-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; display: flex; justify-content: space-between; }
+.exam-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px; }
+.exam-nav-btn { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; transition: .18s; }
+.exam-nav-btn:hover { border-color: var(--amber); background: rgba(245,158,11,.15); }
+.exam-nav-btn.answered { background: rgba(52,211,153,.15); border-color: var(--green); color: #a7f3d0; }
+.exam-nav-btn.active { box-shadow: 0 0 10px rgba(245,158,11,.5); border-color: var(--amber); background: rgba(245,158,11,.2); }
+
+/* ============= ТЕОРИЯ И ПРАКТИКА ============= */
+.tabs{display:flex; gap:8px; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:14px;}
+.tab{padding:10px 22px; border-radius:10px; font-size:15px; cursor:pointer; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--muted); transition:.18s; font-family:inherit;}
+.tab:hover{color:var(--text); border-color:var(--accent)}
+.tab.active{background:color-mix(in srgb,var(--accent) 16%, transparent); color:#fff; border-color:var(--accent)}
+.panel{display:none}
+.panel.active{display:block}
+
+.topic{border:1px solid var(--line); border-radius:12px; margin-bottom:12px; background:rgba(255,255,255,.02); overflow:hidden}
+.topic:hover{border-color:color-mix(in srgb,var(--accent) 50%, transparent)}
+.topic-head{width:100%; display:flex; align-items:center; gap:14px; padding:16px 20px; background:none; border:none; color:var(--text); cursor:pointer; font-size:15.5px; font-weight:600; text-align:left; font-family:inherit}
+.topic-head .chev{color:var(--accent); transition:transform .2s; font-size:12px}
+.topic.open .chev{transform:rotate(90deg)}
+.topic-title{flex:1}
+.topic-status{font-size:12px; color:var(--muted); white-space:nowrap}
+.topic-status.done{color:var(--green); font-weight:700}
+.topic-body{display:none; padding:0 20px 20px}
+.topic.open .topic-body{display:block}
+.theory-text p{margin:.8em 0; line-height:1.7; font-size:15px; color:#c3cfe2}
+.theory-text b{color:#fff}
+.f{font-family:'Courier New',monospace; background:rgba(34,211,238,.12); color:#7dd3fc; padding:2px 8px; border-radius:6px; white-space:nowrap; font-size:14.5px}
+.btn-read{margin-top:16px; padding:10px 20px; border-radius:9px; cursor:pointer; font-size:14px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.45); color:#a5f3fc; font-family:inherit}
+.btn-read.done{background:rgba(52,211,153,.14); border-color:rgba(52,211,153,.55); color:#a7f3d0; cursor:default}
+
+/* Карточки заданий */
+.q{border:1px solid var(--line); border-radius:14px; padding:24px; margin-bottom:20px; background:rgba(255,255,255,.022); transition: border-color .2s;}
+.q.solved{border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.05)}
+.q-head{display: flex; align-items: center; justify-content: space-between; margin-bottom:16px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 12px;}
+.lvl{font-size:11px; letter-spacing:.6px; text-transform:uppercase; font-weight:700; padding:4px 14px; border-radius:999px;}
+.lvl-1{background:rgba(52,211,153,.14); color:#6ee7b7; border:1px solid rgba(52,211,153,.35)}
+.lvl-2{background:rgba(251,191,36,.14); color:#fcd34d; border:1px solid rgba(251,191,36,.35)}
+.lvl-3{background:rgba(248,113,113,.14); color:#fca5a5; border:1px solid rgba(248,113,113,.35)}
+.q-text{font-size:16px; line-height:1.65; margin-bottom:20px; color:#e8eefb}
+.chart-wrap{margin:0 0 20px; padding:14px; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:12px; overflow-x:auto; display:flex; justify-content:center}
+.chart-svg{max-width:100%; height:auto; display:block}
+
+.options{display:grid; gap:12px}
+.opt{display:block; width:100%; text-align:left; padding:16px 20px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text); cursor:pointer; font-size:15px; font-family:inherit; line-height:1.5; transition:.16s}
+.opt:hover:not(:disabled){background:rgba(34,211,238,.1); border-color:var(--cyan); transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:rgba(52,211,153,.16); border-color:var(--green); color:#a7f3d0; font-weight:600}
+.opt.wrong{background:rgba(248,113,113,.16); border-color:var(--red); color:#fecaca}
+
+.prob-row{display:flex; gap:14px; flex-wrap:wrap}
+.prob-input{flex:1; min-width:180px; padding:14px 18px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-size:16px; font-family:inherit; outline:none; transition:.18s;}
+.prob-input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.prob-input-error{border-color:var(--red) !important; animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.prob-check{padding:14px 28px; border-radius:12px; cursor:pointer; border:1px solid var(--cyan); background:rgba(34,211,238,.15); color:#fff; font-size:15px; font-weight:600; font-family:inherit; transition:.18s;}
+.prob-check:hover:not(:disabled) { background:rgba(34,211,238,.25); }
+
+/* Таблицы соответствий */
+.match-table { width: 100%; max-width: 450px; border-collapse: collapse; margin: 20px 0; }
+.match-table th, .match-table td { border: 1px solid var(--line); padding: 12px 16px; text-align: center; font-size: 15px; }
+.match-table th { background: rgba(255,255,255,.03); color: var(--muted); font-weight: normal; }
+.match-table input { width: 80px; padding: 10px; background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 8px; color: #fff; text-align: center; font-size: 16px; font-weight: bold; outline: none; transition: .18s; }
+.match-table input:focus { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245,158,11,.2); }
+.match-choices { font-size: 15px; color: #c3cfe2; line-height: 2; padding-left: 10px; margin-bottom: 20px; }
+
+.ext-input{width: 100%; min-height: 140px; padding: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font-family: inherit; font-size: 15px; resize: vertical; margin-bottom: 14px; outline: none;}
+.ext-input:focus{ border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
+
+.q-feedback{margin-top:16px; font-size:15px; line-height:1.6; padding:16px 20px; border-radius:12px}
+.fb-ok{background:rgba(52,211,153,.1); border-left:4px solid var(--green); color:#bbf7d0}
+.fb-no{background:rgba(248,113,113,.1); border-left:4px solid var(--red); color:#fecaca}
+
+.exam-mode .q-feedback { display: none !important; }
+.exam-mode .opt.correct, .exam-mode .opt.wrong { background:rgba(255,255,255,.03); border-color:var(--line); color:var(--text); }
+.exam-mode .opt.selected { background:rgba(245, 158, 11, 0.2); border-color: #f59e0b; font-weight: 600; }
+
+.btn-retry{margin-top:12px; padding:10px 20px; border-radius:10px; cursor:pointer; font-size:13px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.45); color:#fcd34d; font-family:inherit}
+
+/* ============= МОДАЛКИ ============= */
 .modal-overlay{position:fixed; inset:0; z-index:150; background:rgba(3,6,12,.85); backdrop-filter:blur(8px); display:flex; align-items:flex-start; justify-content:center; padding:60px 20px 20px; overflow-y:auto;}
 .modal{width:100%; max-width:800px; background:linear-gradient(180deg,#111a2e,#0a1120); border:1px solid var(--line); border-radius:18px; box-shadow:0 25px 80px rgba(0,0,0,.7); position:relative;}
 .modal-head{display:flex; align-items:center; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--line);}
@@ -138,211 +259,16 @@ body{
 .modal-close{width:36px; height:36px; border-radius:9px; cursor:pointer; background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.35); color:#fca5a5; font-size:18px; font-family:inherit; transition:.18s;}
 .modal-body{padding:24px}
 
-/* ============= CABINET ============= */
-.cab-hero{display:flex; gap:18px; align-items:center; margin-bottom:24px; padding:20px; border-radius:14px; background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(34,211,238,.08)); border:1px solid rgba(168,85,247,.25);}
-.cab-avatar{width:70px; height:70px; border-radius:50%; flex:none; background:linear-gradient(135deg,#a855f7,#22d3ee); display:grid; place-items:center; font-size:30px; font-weight:800; color:#fff; box-shadow:0 0 30px rgba(168,85,247,.5);}
-.cab-info{flex:1; min-width:0}
-.cab-email{font-size:14px; color:var(--muted); word-break:break-all}
-.cab-title{font-size:22px; font-weight:800; margin:4px 0; letter-spacing:.3px}
-.cab-joined{font-size:11.5px; color:var(--muted)}
-
-.cab-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:24px;}
-.cab-stat{padding:16px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid var(--line); text-align:center;}
-.cab-stat-val{font-size:24px; font-weight:800; color:var(--cyan)}
-.cab-stat-lbl{font-size:11px; color:var(--muted); margin-top:4px; letter-spacing:.4px; text-transform:uppercase}
-
-.cab-section-title{font-size:14px; font-weight:700; margin:0 0 12px; color:var(--cyan); letter-spacing:.4px}
-.cab-progress-item{margin-bottom:14px}
-.cab-progress-head{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px}
-.cab-progress-bar{height:8px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden}
-.cab-progress-fill{height:100%; border-radius:6px; transition:width .5s}
-
-/* ============= LEADERBOARD ============= */
-.lb-row{display:grid; grid-template-columns:50px 1fr 90px 130px 80px; gap:12px; align-items:center; padding:14px 16px; border-radius:11px; margin-bottom:8px; background:rgba(255,255,255,.025); border:1px solid var(--line); transition:.18s;}
-.lb-row:hover{background:rgba(34,211,238,.06); border-color:rgba(34,211,238,.3)}
-.lb-row.current-user{background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(34,211,238,.1)); border-color:rgba(168,85,247,.55); box-shadow:0 0 25px rgba(168,85,247,.25);}
-.lb-pos{font-size:18px; font-weight:800; text-align:center; color:var(--muted)}
-.lb-pos.gold{color:#ffd700; text-shadow:0 0 10px rgba(255,215,0,.5)}
-.lb-pos.silver{color:#c0c0c0; text-shadow:0 0 10px rgba(192,192,192,.4)}
-.lb-pos.bronze{color:#cd7f32; text-shadow:0 0 10px rgba(205,127,50,.4)}
-.lb-name{display:flex; align-items:center; gap:10px; min-width:0}
-.lb-avatar{width:34px; height:34px; border-radius:50%; flex:none; background:linear-gradient(135deg,#a855f7,#22d3ee); display:grid; place-items:center; font-size:14px; font-weight:800; color:#fff}
-.lb-name-text{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px}
-.lb-title{font-size:12.5px; font-weight:700; text-align:right; letter-spacing:.3px}
-.lb-xp{font-size:14px; font-weight:800; text-align:right; color:var(--cyan)}
-.lb-you{font-size:10px; padding:2px 8px; border-radius:999px; background:rgba(168,85,247,.25); color:#e9d5ff; font-weight:700; letter-spacing:.5px}
-
-/* ============= MAIN & NAV ============= */
-.section-nav{position:relative; z-index:5; display:flex; gap:10px; flex-wrap:wrap; max-width:1300px; margin:22px auto 0; padding:0 20px;}
-.nav-pill{display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--text); cursor:pointer; font-size:13.5px; transition:.18s; font-family:inherit;}
-.nav-pill:hover{border-color:var(--cyan); background:rgba(34,211,238,.1); transform:translateY(-2px)}
-.nav-pill .dot{width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px currentColor}
-
-main{position:relative; z-index:5; max-width:1300px; margin:0 auto; padding:24px 20px 60px;}
-.section{background:linear-gradient(180deg,var(--card),var(--bg2)); border:1px solid var(--line); border-radius:18px; padding:22px; margin-bottom:26px; position:relative; overflow:hidden; scroll-margin-top:120px; box-shadow:0 12px 40px rgba(0,0,0,.45);}
-.section::before{content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-.section-head{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;}
-.section-icon{width:54px; height:54px; flex:none; display:grid; place-items:center; font-size:26px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid color-mix(in srgb,var(--accent) 45%, transparent); box-shadow:0 0 22px color-mix(in srgb,var(--accent) 30%, transparent);}
-.section-titles{flex:1; min-width:200px}
-.section-titles h2{margin:0 0 4px; font-size:20px}
-.section-titles p{margin:0; font-size:12.5px; color:var(--muted)}
-.sec-progress{min-width:170px}
-.sec-progress .lbl{display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); margin-bottom:5px}
-.sec-progress .lbl b{color:var(--accent)}
-.sec-bar{height:7px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden}
-.sec-bar div{height:100%; width:0; border-radius:6px; background:var(--accent); box-shadow:0 0 12px var(--accent); transition:width .45s ease}
-
-.tabs{display:flex; gap:8px; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:12px;}
-.tab{padding:9px 18px; border-radius:10px; font-size:14px; cursor:pointer; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--muted); transition:.18s; font-family:inherit;}
-.tab:hover{color:var(--text); border-color:var(--accent)}
-.tab.active{background:color-mix(in srgb,var(--accent) 16%, transparent); color:#fff; border-color:var(--accent)}
-.panel{display:none}
-.panel.active{display:block}
-
-/* ============= ЭКЗАМЕН И БОКОВАЯ ПАНЕЛЬ ============= */
-.exam-layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 24px;
-  align-items: start;
-}
-@media (max-width: 950px) {
-  .exam-layout {
-    grid-template-columns: 1fr;
-  }
-  .exam-sidebar {
-    position: static !important;
-    margin-bottom: 20px;
-  }
-}
-
-.exam-sidebar {
-  position: sticky;
-  top: 90px;
-  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 16px;
-  max-height: calc(100vh - 110px);
-  overflow-y: auto;
-}
-
-.exam-sidebar-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.exam-nav-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.exam-nav-btn {
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,.05);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .18s;
-}
-.exam-nav-btn:hover { border-color: var(--amber); background: rgba(245,158,11,.15); }
-.exam-nav-btn.answered { background: rgba(52,211,153,.15); border-color: var(--green); color: #a7f3d0; }
-.exam-nav-btn.active { box-shadow: 0 0 10px rgba(245,158,11,.5); border-color: var(--amber); background: rgba(245,158,11,.2); }
-
-.topic{border:1px solid var(--line); border-radius:12px; margin-bottom:10px; background:rgba(255,255,255,.02); overflow:hidden}
-.topic:hover{border-color:color-mix(in srgb,var(--accent) 50%, transparent)}
-.topic-head{width:100%; display:flex; align-items:center; gap:12px; padding:14px 16px; background:none; border:none; color:var(--text); cursor:pointer; font-size:14.5px; font-weight:600; text-align:left; font-family:inherit}
-.topic-head .chev{color:var(--accent); transition:transform .2s; font-size:12px}
-.topic.open .chev{transform:rotate(90deg)}
-.topic-title{flex:1}
-.topic-status{font-size:11.5px; color:var(--muted); white-space:nowrap}
-.topic-status.done{color:var(--green); font-weight:700}
-.topic-body{display:none; padding:0 16px 16px}
-.topic.open .topic-body{display:block}
-.theory-text p{margin:.55em 0; line-height:1.65; font-size:14px; color:#c3cfe2}
-.theory-text b{color:#fff}
-.f{font-family:'Courier New',monospace; background:rgba(34,211,238,.12); color:#7dd3fc; padding:1px 7px; border-radius:6px; white-space:nowrap; font-size:13.5px}
-.btn-read{margin-top:12px; padding:9px 18px; border-radius:9px; cursor:pointer; font-size:13px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.45); color:#a5f3fc; font-family:inherit}
-.btn-read.done{background:rgba(52,211,153,.14); border-color:rgba(52,211,153,.55); color:#a7f3d0; cursor:default}
-
-.practice-toolbar{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px}
-.filters{display:flex; gap:8px; flex-wrap:wrap}
-.filter{padding:7px 15px; border-radius:999px; font-size:12.5px; cursor:pointer; font-family:inherit; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--muted); transition:.18s;}
-.filter.active{background:rgba(34,211,238,.15); border-color:var(--cyan); color:#a5f3fc; font-weight:600}
-.btn-refresh{padding:9px 18px; border-radius:10px; cursor:pointer; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.45); color:#a7f3d0; font-size:13px; font-weight:600; font-family:inherit}
-
-.pt-group{margin-bottom:22px}
-.pt-title{margin:0 0 10px; font-size:14px; color:var(--accent); padding-left:10px; border-left:3px solid var(--accent)}
-
-/* КАРТОЧКИ ЗАДАНИЙ */
-.q{border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; background:rgba(255,255,255,.022); transition: border-color .2s;}
-.q.solved{border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.05)}
-.q-head{display: flex; align-items: center; justify-content: space-between; margin-bottom:14px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 10px;}
-.lvl{font-size:11px; letter-spacing:.6px; text-transform:uppercase; font-weight:700; padding:4px 12px; border-radius:999px;}
-.lvl-1{background:rgba(52,211,153,.14); color:#6ee7b7; border:1px solid rgba(52,211,153,.35)}
-.lvl-2{background:rgba(251,191,36,.14); color:#fcd34d; border:1px solid rgba(251,191,36,.35)}
-.lvl-3{background:rgba(248,113,113,.14); color:#fca5a5; border:1px solid rgba(248,113,113,.35)}
-.q-text{font-size:15px; line-height:1.6; margin-bottom:16px; color:#e8eefb}
-.chart-wrap{margin:0 0 16px; padding:10px; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:10px; overflow-x:auto; display:flex; justify-content:center}
-.chart-svg{max-width:100%; height:auto; display:block}
-
-.options{display:grid; gap:10px}
-.opt{display:block; width:100%; text-align:left; padding:13px 16px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text); cursor:pointer; font-size:14.5px; font-family:inherit; line-height:1.4; transition:.16s}
-.opt:hover:not(:disabled){background:rgba(34,211,238,.1); border-color:var(--cyan); transform:translateX(3px)}
-.opt:disabled{cursor:default}
-.opt.correct{background:rgba(52,211,153,.16); border-color:var(--green); color:#a7f3d0; font-weight:600}
-.opt.wrong{background:rgba(248,113,113,.16); border-color:var(--red); color:#fecaca}
-.opt.selected { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; }
-
-.q-feedback{margin-top:14px; font-size:14px; line-height:1.6; padding:14px 16px; border-radius:10px}
-.fb-ok{background:rgba(52,211,153,.1); border-left:3px solid var(--green); color:#bbf7d0}
-.fb-no{background:rgba(248,113,113,.1); border-left:3px solid var(--red); color:#fecaca}
-
-.exam-mode .q-feedback { display: none !important; }
-.exam-mode .opt.correct, .exam-mode .opt.wrong { background:rgba(255,255,255,.03); border-color:var(--line); color:var(--text); }
-.exam-mode .opt.selected { background:rgba(245, 158, 11, 0.2); border-color: #f59e0b; font-weight: 600; }
-
-.btn-retry{margin-top:10px; padding:8px 16px; border-radius:9px; cursor:pointer; font-size:12.5px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.45); color:#fcd34d; font-family:inherit}
-
-.prob-row{display:flex; gap:10px; flex-wrap:wrap}
-.prob-input{flex:1; min-width:160px; padding:12px 16px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-size:15px; font-family:inherit; outline:none; transition:.18s;}
-.prob-input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,211,238,.15)}
-.prob-input-error{border-color:var(--red) !important; animation:shake .3s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.prob-check{padding:12px 24px; border-radius:10px; cursor:pointer; border:1px solid var(--cyan); background:rgba(34,211,238,.15); color:#fff; font-size:14px; font-weight:600; font-family:inherit; transition:.18s;}
-.prob-check:hover:not(:disabled) { background:rgba(34,211,238,.25); }
-.prob-check:disabled{opacity:.5}
-
-/* Таблицы соответствий */
-.match-table { width: 100%; max-width: 350px; border-collapse: collapse; margin: 15px 0; }
-.match-table th, .match-table td { border: 1px solid var(--line); padding: 8px 12px; text-align: center; font-size: 14px; }
-.match-table th { background: rgba(255,255,255,.03); color: var(--muted); font-weight: normal; }
-.match-table input { width: 60px; padding: 8px; background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 6px; color: #fff; text-align: center; font-size: 15px; font-weight: bold; outline: none; transition: .18s; }
-.match-table input:focus { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245,158,11,.2); }
-.match-choices { font-size: 14px; color: #c3cfe2; line-height: 1.8; padding-left: 10px; margin-bottom: 15px; }
-
-.ext-input{width: 100%; min-height: 120px; padding: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-family: inherit; font-size: 14.5px; resize: vertical; margin-bottom: 12px; outline: none;}
-.ext-input:focus{ border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
-
 .toast{position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(120px); background:linear-gradient(135deg,#1a2540,#0f172a); border:1px solid var(--cyan); padding:14px 26px; border-radius:14px; font-size:14px; font-weight:700; color:#fff; box-shadow:0 10px 40px rgba(34,211,238,.45); opacity:0; transition:all .4s; z-index:1000; pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0); opacity:1}
 
-footer{position:relative; z-index:5; max-width:1300px; margin:0 auto; padding:0 20px 50px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12.5px}
-.btn-reset{padding:9px 18px; border-radius:9px; cursor:pointer; font-size:12.5px; font-family:inherit; background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.4); color:#fca5a5}
+@media (max-width: 900px) {
+  .app-layout { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: relative; top: 0; border-right: none; border-bottom: 1px solid var(--line); padding: 16px; }
+  .sidebar-nav { flex-direction: row; overflow-x: auto; padding-bottom: 8px; }
+  .nav-pill { white-space: nowrap; width: auto; }
+  main { padding: 16px; }
+}
 </style>
 </head>
 <body>
@@ -351,7 +277,7 @@ footer{position:relative; z-index:5; max-width:1300px; margin:0 auto; padding:0 
   <span>F = ma</span><span>E = mc²</span><span>U = IR</span><span>λ</span><span>p = mv</span><span>Q = cmΔt</span>
 </div>
 
-<!-- ============= AUTH SCREEN ============= -->
+<!-- ============= ЭКРАН АВТОРИЗАЦИИ ============= -->
 <div class="auth-screen" id="authScreen">
   <div class="auth-box">
     <div class="auth-brand">
@@ -390,8 +316,8 @@ footer{position:relative; z-index:5; max-width:1300px; margin:0 auto; padding:0 
   </div>
 </div>
 
-<!-- ============= MAIN APP ============= -->
-<div id="mainApp" class="hidden">
+<!-- ============= ГЛАВНОЕ ПРИЛОЖЕНИЕ ============= -->
+<div id="mainApp" class="hidden" style="display:flex; flex-direction:column; flex:1;">
   <header class="topbar">
     <div class="brand">
       <span class="atom">⚛</span>
@@ -428,54 +354,49 @@ footer{position:relative; z-index:5; max-width:1300px; margin:0 auto; padding:0 
       <button class="btn-icon" id="btnLeaderboard">🏆 Рейтинг</button>
       <button class="user-chip" id="btnCabinet">
         <span class="user-avatar" id="headerAvatar">?</span>
-        <span id="headerEmail" style="max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">—</span>
+        <span id="headerEmail">—</span>
       </button>
       <button class="btn-icon btn-logout" id="btnLogout">Выйти</button>
     </div>
   </header>
 
-  <nav class="section-nav" id="sectionNav"></nav>
-  <main id="app"></main>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Разделы курса</div>
+      <div class="sidebar-nav" id="sectionNav"></div>
+    </aside>
+    <main id="app"></main>
+  </div>
 
-  <footer>
+  <footer style="position:relative; z-index:5; max-width:1600px; margin:0 auto; width:100%; padding:0 32px 40px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; color:var(--muted); font-size:12.5px">
     <div>⚡ Прогресс сохраняется автоматически</div>
-    <button class="btn-reset" id="resetBtn">Сбросить прогресс</button>
+    <button class="btn-icon" id="resetBtn" style="background:rgba(248,113,113,.1); border-color:rgba(248,113,113,.4); color:#fca5a5">Сбросить прогресс</button>
   </footer>
 </div>
 
-<!-- ============= MODALS ============= -->
+<!-- ============= МОДАЛЬНЫЕ ОКНА ============= -->
 <div class="modal-overlay hidden" id="cabinetModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>📖 Личный кабинет</h2>
-      <button class="modal-close" data-close="cabinetModal">×</button>
-    </div>
+    <div class="modal-head"><h2>📖 Личный кабинет</h2><button class="modal-close" data-close="cabinetModal">×</button></div>
     <div class="modal-body" id="cabinetBody"></div>
   </div>
 </div>
 
 <div class="modal-overlay hidden" id="leaderboardModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>🏆 Таблица рейтинга</h2>
-      <button class="modal-close" data-close="leaderboardModal">×</button>
-    </div>
+    <div class="modal-head"><h2>🏆 Таблица рейтинга</h2><button class="modal-close" data-close="leaderboardModal">×</button></div>
     <div class="modal-body" id="leaderboardBody"></div>
   </div>
 </div>
 
 <div class="modal-overlay hidden" id="examResultModal">
   <div class="modal">
-    <div class="modal-head">
-      <h2>📝 Результаты экзамена</h2>
-      <button class="modal-close" data-close="examResultModal">×</button>
-    </div>
+    <div class="modal-head"><h2>📝 Результаты экзамена</h2><button class="modal-close" data-close="examResultModal">×</button></div>
     <div class="modal-body" id="examResultBody" style="text-align: center;"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
-
 <script>
 /* =========================================================
    КОНСТАНТЫ
@@ -497,137 +418,221 @@ const MAGIC_TITLES = [
   { xp: 4000, name: 'Легенда ОГЭ',        icon: '👑', color: '#ffd700' }
 ];
 
-const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-
 /* =========================================================
-   ДАННЫЕ ЗАДАНИЙ (ВСЕ РАЗДЕЛЫ + 5 ВАРИАНТОВ ОГЭ ПО 22 ЗАДАНИЯ)
+   ГЕНЕРАЦИЯ 5 ВАРИАНТОВ ОГЭ
 ========================================================= */
 const EXAM_TOPICS = [];
-
-// Генератор 22 заданий для ОГЭ
-function generateOgeQuestions(variantNum) {
+function generateOgeQuestions(v) {
   let qs = [];
-  // Задания 1-16 (базовые и средние)
-  for (let i = 1; i <= 16; i++) {
-    if (i === 1 || i === 4 || i === 9 || i === 12 || i === 15) {
-      qs.push({ 
-        level: 1, type: 'match', 
-        q: `Задание ${i}. Установите соответствие между физическими величинами и единицами измерения (Вариант ${variantNum}).`, 
-        choices: ['1) Ньютон (Н)', '2) Паскаль (Па)', '3) Джоуль (Дж)', '4) Ватт (Вт)'], 
-        headers: ['А) Сила', 'Б) Давление'], 
-        correct: ['1', '2'], 
-        explain: 'Сила измеряется в Ньютонах (1), Давление — в Паскалях (2).' 
-      });
-    } else if (i === 3 || i === 6 || i === 8 || i === 11 || i === 16) {
-      qs.push({ 
-        level: 1, type: 'short', 
-        q: `Задание ${i}. Введите числовой ответ для этой задачи (Вариант ${variantNum}).`, 
-        correct: '10', 
-        explain: 'Правильный числовой ответ — 10.' 
-      });
-    } else if (i === 2) {
-      qs.push({ 
-        level: 1, type: 'choice', 
-        q: `Задание 2. На рисунке представлен график зависимости. Определите путь за 4 с. (Вариант ${variantNum})`, 
-        chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:2,y:4},{x:4,y:4}] }] },
-        options: ['4 м', '8 м', '12 м', '16 м'], correct: 2, 
-        explain: 'Путь — площадь под графиком. S = 0.5·2·4 + 2·4 = 12 м.' 
-      });
-    } else {
-      qs.push({ 
-        level: 2, type: 'choice', 
-        q: `Задание ${i}. Выберите правильный вариант ответа (Вариант ${variantNum}).`, 
-        options: ['Вариант А', 'Вариант Б', 'Вариант В', 'Вариант Г'], 
-        correct: 0, 
-        explain: 'Это демонстрационное задание. Замените текст в коде на реальное.' 
-      });
-    }
+  const dict = [
+    { title: "Механика", match: { choices: ['1) Ньютон (Н)', '2) Паскаль (Па)', '3) Джоуль (Дж)', '4) Ватт (Вт)'], headers: ['А) Сила', 'Б) Давление'], correct: ['1', '2'], explain: 'Сила — Ньютон (1), Давление — Паскаль (2).' }, short: { q: "Тело массой 3 кг движется со скоростью 4 м/с. Кинетическая энергия? (Дж)", correct: '24', explain: 'Eк = mv²/2 = 24 Дж.' } },
+    { title: "Тепловые явления", match: { choices: ['1) Дж/кг·°C', '2) Дж/кг', '3) Па', '4) Вт'], headers: ['А) Уд. теплоемкость', 'Б) Уд. теплота плавления'], correct: ['1', '2'], explain: 'Теплоемкость измеряется в Дж/(кг·°C), плавление — в Дж/кг.' }, short: { q: "Сколько теплоты нужно для нагрева 2 кг воды на 10 °C? (кДж, c=4200)", correct: '84', explain: 'Q = cmΔt = 84 кДж.' } },
+    { title: "Электричество", match: { choices: ['1) Ампер (А)', '2) Вольт (В)', '3) Ом (Ом)', '4) Кулон (Кл)'], headers: ['А) Сила тока', 'Б) Напряжение'], correct: ['1', '2'], explain: 'Сила тока в Амперах (1), напряжение в Вольтах (2).' }, short: { q: "Напряжение 12 В, сопротивление 4 Ом. Сила тока? (А)", correct: '3', explain: 'I = U/R = 12/4 = 3 А.' } },
+    { title: "Оптика и Кванты", match: { choices: ['1) дптр', '2) м', '3) Гц', '4) эВ'], headers: ['А) Оптическая сила', 'Б) Фокусное расстояние'], correct: ['1', '2'], explain: 'Оптическая сила — в диоптриях (1), фокусное расстояние — в метрах (2).' }, short: { q: "Чему равна оптическая сила линзы с фокусным расстоянием 0.5 м? (дптр)", correct: '2', explain: 'D = 1/F = 1/0.5 = 2 дптр.' } },
+    { title: "Смешанный вариант", match: { choices: ['1) кг·м/с', '2) кг·м/с²', '3) Н·м', '4) Дж/с'], headers: ['А) Импульс', 'Б) Момент силы'], correct: ['1', '3'], explain: 'Импульс p=mv (кг·м/с). Момент силы M=Fl (Н·м).' }, short: { q: "Тело движется со скоростью 5 м/с. Какой путь оно пройдёт за 8 с? (м)", correct: '40', explain: 'S = v·t = 5·8 = 40 м.' } }
+  ];
+  const d = dict[v-1];
+
+  qs.push({ level: 1, type: 'match', q: `Установите соответствие между величинами и единицами измерения (Тема: ${d.title}).`, choices: d.match.choices, headers: d.match.headers, correct: d.match.correct, explain: d.match.explain });
+  qs.push({ level: 1, type: 'choice', q: `На рисунке показан график зависимости. Определите путь за 4 с.`, chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:2,y:4},{x:4,y:4}] }] }, options: ['4 м', '8 м', '12 м', '16 м'], correct: 2, explain: 'Площадь под графиком: (2·4)/2 + 2·4 = 12 м.' });
+  qs.push({ level: 1, type: 'short', q: d.short.q, correct: d.short.correct, explain: d.short.explain });
+
+  for (let i = 4; i <= 16; i++) {
+    qs.push({ level: 1, type: 'choice', q: `Задание ${i} (Вариант ${v}). Выберите верное утверждение.`, options: ['Утверждение А', 'Утверждение Б', 'Утверждение В', 'Утверждение Г'], correct: i%4, explain: `Объяснение к заданию ${i}.` });
   }
-  // Задания 17-22 (развернутые)
   for (let i = 17; i <= 22; i++) {
-    qs.push({ 
-      level: 3, type: 'extended', 
-      q: `Задание ${i}. Выполните расчётную или экспериментальную задачу (Вариант ${variantNum}). Запишите подробное решение.`, 
-      correct: 'Свободный ответ', 
-      explain: 'Задание проверяется экспертом.' 
-    });
+    qs.push({ level: 3, type: 'extended', q: `Задание ${i} (Вариант ${v}). Задача с развернутым ответом.`, correct: 'Свободный ответ', explain: 'Проверяется экспертом.' });
   }
   return qs;
 }
 
-// Создаем 5 вариантов
 for (let v = 1; v <= 5; v++) {
-  EXAM_TOPICS.push({
-    id: `exam_variant_${v}`,
-    title: `Вариант ${v} (Формат ФИПИ)`,
-    theory: `<p>В этом разделе представлен полноценный вариант пробного экзамена ОГЭ по физике. Время на выполнение — 180 минут.</p>`,
-    questions: generateOgeQuestions(v)
-  });
+  EXAM_TOPICS.push({ id: `exam_variant_${v}`, title: `Вариант ${v} (Формат ФИПИ)`, theory: `<p>Пробный экзамен. Время: 180 минут.</p>`, questions: generateOgeQuestions(v) });
 }
 
+/* =========================================================
+   ВСЕ РАЗДЕЛЫ (DATA)
+========================================================= */
 const DATA = [
-  // 1. МЕХАНИКА
-  { id:'mech', num:1, icon:'⚙️', color:'#22d3ee', title:'Механические явления', subtitle:'Кинематика · динамика · статика · энергия',
+  { id:'mech', num:1, icon:'⚙️', color:'#22d3ee', title:'Механические явления', subtitle:'Кинематика · динамика · статика · энергия · импульс · колебания',
     topics:[
-      { id:'kin', title:'Кинематика',
-        theory:`<p><b>Движение</b> — изменение положения тела. <b>Путь</b> <span class="f">S</span> — длина траектории. Скорость: <span class="f">v = S/t</span>.</p>`,
+      { id:'kin', title:'Кинематика', theory:`<p><b>Движение</b> — изменение положения тела. <b>Путь</b> <span class="f">S</span> — длина траектории. Скорость: <span class="f">v = S/t</span>. Ускорение: <span class="f">a = (v−v₀)/t</span>. Равноускоренное: <span class="f">v = v₀ + at</span>, <span class="f">S = v₀t + at²/2</span>. Свободное падение: <span class="f">v = gt</span>, <span class="f">h = gt²/2</span>.</p>`,
         questions:[
-          { level:1, type:'choice', q:'Автомобиль проехал 120 м за 6 с. Средняя скорость?', options:['20 м/с','720 м/с','0,05 м/с','12 м/с'], correct:0, explain:'v = 120/6 = 20 м/с.' }
+          { level:1, type:'choice', q:'Автомобиль проехал 120 м за 6 с. Средняя скорость?', options:['20 м/с','720 м/с','0,05 м/с','12 м/с'], correct:0, explain:'v = 120/6 = 20 м/с.' },
+          { level:2, type:'choice', q:'Тело движется с ускорением 2 м/с², v₀ = 3 м/с. Скорость через 4 с?', options:['5 м/с','8 м/с','11 м/с','14 м/с'], correct:2, explain:'v = 3+2·4 = 11 м/с.' },
+          { level:3, type:'choice', q:'Тело падает 3 с. Путь? (g=10)', options:['15 м','30 м','45 м','90 м'], correct:2, explain:'h = 10·9/2 = 45 м.' },
+          { level:2, type:'choice', q:'График v(t): разгон 3 с до 6 м/с, потом равномерно до 6 с. Путь за 6 с?', chart:{ type:'line', title:'v(t)', xLabel:'t, с', yLabel:'v, м/с', series:[{color:'#22d3ee', points:[{x:0,y:0},{x:3,y:6},{x:6,y:6}]}] }, options:['18 м','27 м','36 м','54 м'], correct:1, explain:'Разгон: 0,5·3·6=9 м. Равномерное: 3·6=18 м. Всего 27 м.' }
+        ]
+      },
+      { id:'dyn', title:'Динамика', theory:`<p><b>Второй закон Ньютона:</b> <span class="f">F = ma</span>. Сила тяжести <span class="f">Fт = mg</span>, сила упругости <span class="f">Fупр = kx</span>, трение <span class="f">Fтр = μN</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Второй закон Ньютона?', options:['F = m·a','F = m·g·h','p = m·v','A = F·S'], correct:0, explain:'F = ma.' },
+          { level:2, type:'choice', q:'m=2 кг, F=10 Н. Ускорение?', options:['20 м/с²','5 м/с²','0,2 м/с²','12 м/с²'], correct:1, explain:'a = 10/2 = 5 м/с².' },
+          { level:3, type:'choice', q:'Силы 8 Н и 6 Н в противоположные стороны, m=2 кг. Равнодействующая и ускорение?', options:['2 Н; 1 м/с²','14 Н; 7 м/с²','2 Н; 4 м/с²','14 Н; 3 м/с²'], correct:0, explain:'F=2 Н, a=1 м/с².' }
+        ]
+      },
+      { id:'stat', title:'Статика и гидростатика', theory:`<p>Давление <span class="f">p = F/S</span>. Момент силы <span class="f">M = Fl</span>. Архимедова сила <span class="f">FА = ρж·g·V</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'F=100 Н, S=2 м². Давление?', options:['200 Па','50 Па','0,02 Па','20 Па'], correct:1, explain:'p = 100/2 = 50 Па.' },
+          { level:2, type:'choice', q:'FА для V=0,002 м³ в воде? (ρ=1000, g=10)', options:['2 Н','20 Н','200 Н','0,2 Н'], correct:1, explain:'FА = 20 Н.' },
+          { level:3, type:'choice', q:'Плечо 0,4 м, сила 30 Н. Сила на плече 0,6 м?', options:['45 Н','20 Н','30 Н','18 Н'], correct:1, explain:'F = 30·0,4/0,6 = 20 Н.' },
+          { level:2, type:'choice', q:'На диаграмме FА от объёма. FА для V=0,003 м³?', chart:{ type:'bar', title:'FА (вода)', labels:['0,001','0,002','0,003','0,004'], values:[10,20,30,40], unit:' Н', color:'#22d3ee' }, options:['10 Н','20 Н','30 Н','40 Н'], correct:2, explain:'FА = 1000·10·0,003 = 30 Н.' }
+        ]
+      },
+      { id:'work', title:'Работа, мощность, энергия', theory:`<p><span class="f">A = FS</span>. <span class="f">N = A/t</span>. <span class="f">Eк = mv²/2</span>. <span class="f">Eп = mgh</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'F=10 Н, S=5 м. Работа?', options:['2 Дж','15 Дж','50 Дж','0,5 Дж'], correct:2, explain:'A = 50 Дж.' },
+          { level:2, type:'choice', q:'m=2 кг, v=3 м/с. Eк?', options:['3 Дж','6 Дж','9 Дж','18 Дж'], correct:2, explain:'Eк = 9 Дж.' },
+          { level:3, type:'choice', q:'h=5 м, m=2 кг. Скорость у земли? (g=10)', options:['5 м/с','10 м/с','20 м/с','50 м/с'], correct:1, explain:'v = √(2gh) = 10 м/с.' }
+        ]
+      },
+      { id:'imp', title:'Импульс', theory:`<p><span class="f">p = mv</span>. <span class="f">F·Δt = Δp</span>. Закон сохранения импульса.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'m=3 кг, v=4 м/с. Импульс?', options:['12 кг·м/с','0,75','7','48'], correct:0, explain:'p = 12.' },
+          { level:2, type:'choice', q:'F=20 Н, t=0,5 с. Импульс силы?', options:['40','10','0,025','4'], correct:1, explain:'F·Δt = 10.' },
+          { level:3, type:'choice', q:'Тележка 2 кг · 3 м/с + неподвижная 4 кг. Скорость после сцепки?', options:['1 м/с','1,5','2','3'], correct:0, explain:'v = 1 м/с.' }
+        ]
+      },
+      { id:'osc', title:'Колебания и волны', theory:`<p><span class="f">T = t/N</span>, <span class="f">ν = 1/T</span>. Звук — механическая волна (~340 м/с).</p>`,
+        questions:[
+          { level:1, type:'choice', q:'T=0,5 с. Частота?', options:['0,5 Гц','2 Гц','5 Гц','0,2 Гц'], correct:1, explain:'ν = 2 Гц.' },
+          { level:2, type:'choice', q:'20 колебаний за 10 с. Период?', options:['0,5 с','2 с','10 с','200 с'], correct:0, explain:'T = 0,5 с.' },
+          { level:3, type:'choice', q:'Механическая волна?', options:['свет','радио','звук','рентген'], correct:2, explain:'Звук.' }
         ]
       }
     ]
   },
-  // 2. ТЕПЛОВЫЕ
-  { id:'therm', num:2, icon:'🔥', color:'#fb923c', title:'Тепловые явления', subtitle:'Термодинамика · теплопередача',
+  { id:'therm', num:2, icon:'🔥', color:'#fb923c', title:'Тепловые явления', subtitle:'Термодинамика · теплопередача · тепловые машины',
     topics:[
-      { id:'heat', title:'Теплопередача',
-        theory:`<p>Формула нагревания: <span class="f">Q = cmΔt</span>.</p>`,
+      { id:'thermbase', title:'Основы термодинамики', theory:`<p>Температура — мера средней кинетической энергии. Внутренняя энергия меняется работой или теплопередачей.</p>`,
         questions:[
-          { level:1, type:'choice', q:'Формула нагревания?', options:['Q=cmΔt','Q=λm','Q=qm','Q=I²Rt'], correct:0, explain:'Q=cmΔt.' }
+          { level:1, type:'choice', q:'Температура — мера…', options:['средней кинетической энергии','массы','объёма','плотности'], correct:0, explain:'Кинетической энергии.' },
+          { level:2, type:'choice', q:'Способы изменения внутренней энергии?', options:['только тепло','только работа','работа и тепло','масса'], correct:2, explain:'Двумя способами.' },
+          { level:3, type:'choice', q:'Внутренняя энергия зависит от…', options:['только T','T и агрегатного состояния','массы','объёма'], correct:1, explain:'T и состояния.' }
+        ]
+      },
+      { id:'heat', title:'Теплопередача', theory:`<p><span class="f">Q = cmΔt</span>, <span class="f">Q = λm</span>, <span class="f">Q = qm</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Формула нагревания?', options:['Q=cmΔt','Q=λm','Q=qm','Q=I²Rt'], correct:0, explain:'Q=cmΔt.' },
+          { level:2, type:'choice', q:'Плавление 2 кг льда? (λ=3,4·10⁵)', options:['1,7·10⁵','3,4·10⁵','6,8·10⁵','8,4·10³'], correct:2, explain:'6,8·10⁵ Дж.' },
+          { level:3, type:'choice', q:'Нагрев 2 кг воды на 10 °C? (c=4200)', options:['8,4 кДж','42 кДж','84 кДж','420 кДж'], correct:2, explain:'84 кДж.' },
+          { level:2, type:'choice', q:'На диаграмме теплоёмкости. У какого вещества наибольшая?', chart:{ type:'bar', title:'c, Дж/(кг·°C)', labels:['Вода','Лёд','Железо','Медь'], values:[4200,2100,460,380], color:'#fb923c' }, options:['Вода','Лёд','Железо','Медь'], correct:0, explain:'Вода — 4200.' }
+        ]
+      },
+      { id:'machines', title:'Тепловые машины', theory:`<p>КПД: <span class="f">η = Aполезн/Qзатр · 100%</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Формула КПД?', options:['η=A/Q·100%','η=Q/A·100%','η=At','η=cmΔt'], correct:0, explain:'η=A/Q.' },
+          { level:2, type:'choice', q:'1000 Дж получил, 300 Дж сделал. КПД?', options:['70%','30%','300%','3%'], correct:1, explain:'30%.' },
+          { level:3, type:'choice', q:'КПД 40%, A=200 Дж. Q?', options:['80','300','500','800'], correct:2, explain:'500 Дж.' }
         ]
       }
     ]
   },
-  // 3. ЭЛЕКТРОМАГНИТНЫЕ
-  { id:'em', num:3, icon:'⚡', color:'#a855f7', title:'Электромагнитные явления', subtitle:'Электростатика · ток · оптика',
+  { id:'em', num:3, icon:'⚡', color:'#a855f7', title:'Электромагнитные явления', subtitle:'Электростатика · ток · магнетизм · индукция · оптика',
     topics:[
-      { id:'current', title:'Постоянный ток',
-        theory:`<p><span class="f">I = U/R</span>.</p>`,
+      { id:'stat_el', title:'Электростатика', theory:`<p>Закон Кулона: <span class="f">F = kq₁q₂/r²</span>. Поле: <span class="f">F = qE</span>.</p>`,
         questions:[
-          { level:1, type:'choice', q:'Закон Ома?', options:['I=U/R','I=R/U','U=I/R','R=IU'], correct:0, explain:'I=U/R.' }
+          { level:1, type:'choice', q:'Заряд в…', options:['А','Кл','В','Ом'], correct:1, explain:'Кл.' },
+          { level:2, type:'choice', q:'r увеличили в 2 раза. F?', options:['×2','÷2','×4','÷4'], correct:3, explain:'÷4.' },
+          { level:3, type:'choice', q:'q=2·10⁻⁶ Кл, E=5·10³ В/м. F?', options:['10⁻² Н','10⁻³','2,5·10⁹','4·10⁻³'], correct:0, explain:'F = 10⁻² Н.' }
+        ]
+      },
+      { id:'current', title:'Постоянный ток', theory:`<p><span class="f">I = U/R</span>, <span class="f">P = UI</span>, <span class="f">Q = I²Rt</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Закон Ома?', options:['I=U/R','I=R/U','U=I/R','R=IU'], correct:0, explain:'I=U/R.' },
+          { level:2, type:'choice', q:'U=12 В, R=4 Ом. I?', options:['48 А','3 А','0,33 А','8 А'], correct:1, explain:'3 А.' },
+          { level:3, type:'choice', q:'6 Ом и 3 Ом параллельно. R?', options:['9','2','4,5','18'], correct:1, explain:'2 Ом.' },
+          { level:3, type:'choice', q:'ВАХ двух резисторов. R₁ (фиолетовый)?', chart:{ type:'line', title:'ВАХ', xLabel:'U, В', yLabel:'I, А', series:[ {color:'#a855f7', points:[{x:0,y:0},{x:2,y:1},{x:4,y:2},{x:6,y:3}]}, {color:'#f472b6', points:[{x:0,y:0},{x:2,y:0.5},{x:4,y:1},{x:6,y:1.5}]} ]}, options:['1 Ом','2 Ом','3 Ом','4 Ом'], correct:1, explain:'U=4, I=2 → R=2 Ом.' }
+        ]
+      },
+      { id:'magn', title:'Магнитные явления', theory:`<p>FА = BIl·sinα. FЛор = qvB·sinα. Правило левой руки.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Магнитное поле создаётся…', options:['неподвижными зарядами','током','магнитами и светом','гравитацией'], correct:1, explain:'Током.' },
+          { level:2, type:'choice', q:'Формула силы Ампера?', options:['F=ma','F=BIl·sinα','F=qE','F=kx'], correct:1, explain:'F=BIl·sinα.' },
+          { level:3, type:'choice', q:'Что определяет правило левой руки?', options:['силу Ампера','поток','ток','заряд'], correct:0, explain:'Силу Ампера.' }
+        ]
+      },
+      { id:'induct', title:'Электромагнитная индукция', theory:`<p>Фарадей. <span class="f">ε = −ΔΦ/Δt</span>. <span class="f">U₁/U₂ = N₁/N₂</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Кто открыл индукцию?', options:['Ньютон','Фарадей','Ом','Кулон'], correct:1, explain:'Фарадей.' },
+          { level:2, type:'choice', q:'ЭДС индукции пропорциональна…', options:['потоку','скорости изменения потока','току','сопротивлению'], correct:1, explain:'Скорости изменения.' },
+          { level:3, type:'choice', q:'U₁=220, N₁=1100, N₂=100. U₂?', options:['2200','20','110','22'], correct:1, explain:'20 В.' }
+        ]
+      },
+      { id:'waves', title:'Электромагнитные волны', theory:`<p>Шкала: радио → ИК → свет → УФ → рентген → гамма. <span class="f">c = 3·10⁸ м/с</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Скорость света?', options:['3·10⁵','3·10⁸','340','3·10⁶'], correct:1, explain:'3·10⁸.' },
+          { level:2, type:'choice', q:'Наибольшая частота?', options:['радио','ИК','свет','гамма'], correct:3, explain:'Гамма.' },
+          { level:3, type:'choice', q:'λ=3 м. ν?', options:['10⁸ Гц','10⁹','9·10⁸','10⁻⁸'], correct:0, explain:'10⁸ Гц.' }
+        ]
+      },
+      { id:'optics', title:'Оптика', theory:`<p>Отражение: α=β. Преломление: sinα/sinβ = n. <span class="f">D = 1/F</span>. Формула линзы.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Угол падения 30°. Отражение?', options:['15°','30°','60°','90°'], correct:1, explain:'30°.' },
+          { level:2, type:'choice', q:'D при F=0,5 м?', options:['0,5','2','5','50'], correct:1, explain:'2 дптр.' },
+          { level:3, type:'choice', q:'d=0,6, F=0,2. f?', options:['0,3','0,15','0,45','0,9'], correct:0, explain:'f=0,3 м.' }
         ]
       }
     ]
   },
-  // 4. КВАНТОВЫЕ
-  { id:'quant', num:4, icon:'🌌', color:'#34d399', title:'Квантовые явления', subtitle:'Атом · ядро · астрономия',
+  { id:'quant', num:4, icon:'🌌', color:'#34d399', title:'Квантовые явления и астрономия', subtitle:'Атом · ядро · радиоактивность · звёзды',
     topics:[
-      { id:'atom', title:'Атом и ядро',
-        theory:`<p>Модель Резерфорда. Радиоактивность.</p>`,
+      { id:'atom', title:'Атом и ядро', theory:`<p>Модель Резерфорда-Бора. Радиоактивность: α, β, γ. <span class="f">N = N₀·2^(−t/T)</span>.</p>`,
         questions:[
-          { level:1, type:'choice', q:'α-частица — это…', options:['электрон','ядро гелия','фотон','протон'], correct:1, explain:'Ядро гелия.' }
+          { level:1, type:'choice', q:'α-частица — это…', options:['электрон','ядро гелия','фотон','протон'], correct:1, explain:'Ядро гелия.' },
+          { level:2, type:'choice', q:'T=5 лет. Доля через 10 лет?', options:['1/2','1/4','1/8','0'], correct:1, explain:'1/4.' },
+          { level:3, type:'choice', q:'Что сохраняется в реакциях?', options:['масса','заряд','Z и A','молекулы'], correct:2, explain:'Z и A.' },
+          { level:1, type:'choice', q:'Периоды полураспада на диаграмме. У какого наибольший?', chart:{ type:'bar', title:'T, лет', labels:['A','B','C','D'], values:[2,5,10,20], color:'#34d399' }, options:['A','B','C','D'], correct:3, explain:'У D — 20 лет.' }
+        ]
+      },
+      { id:'astro', title:'Элементы астрономии', theory:`<p>8 планет. Звёзды — термоядерные реакции. Световой год — расстояние.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Сколько планет в СС?', options:['7','8','9','10'], correct:1, explain:'8.' },
+          { level:2, type:'choice', q:'Световой год — это…', options:['время','расстояние','яркость','период'], correct:1, explain:'Расстояние.' },
+          { level:3, type:'choice', q:'Что такое звезда?', options:['холодное тело','газовый шар с реакциями','планета','пыль'], correct:1, explain:'Газовый шар.' }
         ]
       }
     ]
   },
-  // 5. РАСЧЕТНЫЕ
-  { id:'calc', num:5, icon:'🧮', color:'#f472b6', title:'Расчётные задачи', subtitle:'Введи числовой ответ',
+  { id:'calc', num:5, icon:'🧮', color:'#f472b6', title:'Расчётные задачи', subtitle:'Введи числовой ответ · проверка с погрешностью',
     topics:[
-      { id:'calc_mech', title:'Механика', theory:`<p>g=10 м/с².</p>`, questions:[] }
+      { id:'calc_mech', title:'Механика', theory:`<p>Введи число. g=10 м/с².</p>`, questions:[], problemTemplates:[ { level:1, gen:() => { const v=rand(3,20), t=rand(2,15); return { q:`v=${v} м/с, t=${t} с. Путь? (м)`, answer:v*t, unit:'м', tolerance:0.1, explain:`S=${v}·${t}=${v*t} м` }; } } ] },
+      { id:'calc_therm', title:'Тепловые явления', theory:`<p>c=4200, λ=3,4·10⁵, L=2,3·10⁶.</p>`, questions:[], problemTemplates:[ { level:1, gen:() => { const m=rand(1,5), dt=rand(5,30); return { q:`Нагрев ${m} кг воды на ${dt} °C? (кДж)`, answer:+(m*dt*4.2).toFixed(1), unit:'кДж', tolerance:0.5, explain:`Q=${(m*dt*4.2).toFixed(1)} кДж` }; } } ] },
+      { id:'calc_el', title:'Электричество', theory:`<p>I=U/R, Q=I²Rt, P=U²/R.</p>`, questions:[], problemTemplates:[ { level:1, gen:() => { const U=rand(6,24), R=rand(2,12); return { q:`U=${U} В, R=${R} Ом. I? (А)`, answer:+(U/R).toFixed(2), unit:'А', tolerance:0.05, explain:`I=${(U/R).toFixed(2)} А` }; } } ] }
     ]
   },
-  // 6. ПРОБНЫЙ ОГЭ
-  { id:'oge_exam', num:6, icon:'📝', color:'#f59e0b', title:'Пробный ОГЭ', subtitle:'5 вариантов · 22 задания · 180 минут', isExam: true, topics: EXAM_TOPICS }
+  { id:'oge_exam', num:6, icon:'📝', color:'#f59e0b', title:'Пробный ОГЭ', subtitle:'5 вариантов · 22 задания', isExam: true, topics: EXAM_TOPICS }
 ];
 
+function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
 /* =========================================================
-   РЕНДЕР ДИАГРАММ
+   ОТРИСОВКА ГРАФИКОВ
 ========================================================= */
 function renderChart(chart){
   if(!chart) return '';
-  if(chart.type === 'bar') return renderBar(chart);
   if(chart.type === 'line') return renderLine(chart);
+  if(chart.type === 'bar') return renderBar(chart);
   return '';
+}
+function renderLine({series, xLabel='', yLabel='', title=''}){
+  const W=440, H=300, padL=55, padR=20, padT=title?42:25, padB=60;
+  const iW=W-padL-padR, iH=H-padT-padB;
+  const all=series.flatMap(s=>s.points);
+  const xs=all.map(p=>p.x), ys=all.map(p=>p.y);
+  const minX=Math.min(...xs), maxX=Math.max(...xs,minX+1), minY=Math.min(0,...ys), maxY=Math.max(...ys,1);
+  const kx=iW/(maxX-minX), ky=iH/(maxY-minY);
+  const cx=x=>padL+(x-minX)*kx, cy=y=>padT+iH-(y-minY)*ky;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart-svg" xmlns="http://www.w3.org/2000/svg">`;
+  if(title) s+=`<text x="${W/2}" y="22" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">${title}</text>`;
+  s+=`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+iH}" stroke="#3b4a68" stroke-width="1.5"/>`;
+  s+=`<line x1="${padL}" y1="${padT+iH}" x2="${padL+iW}" y2="${padT+iH}" stroke="#3b4a68" stroke-width="1.5"/>`;
+  for(let i=0;i<=4;i++){ const y=padT+iH-iH*i/4, v=minY+(maxY-minY)*i/4; s+=`<line x1="${padL}" y1="${y}" x2="${padL+iW}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/><text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#8b9bb4" font-size="10">${v.toFixed(0)}</text>`; }
+  for(let i=0;i<=4;i++){ const x=padL+iW*i/4, v=minX+(maxX-minX)*i/4; s+=`<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT+iH}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/><text x="${x}" y="${padT+iH+18}" text-anchor="middle" fill="#8b9bb4" font-size="10">${v.toFixed(0)}</text>`; }
+  series.forEach(l=>{ s+=`<path d="${l.points.map((p,i)=>`${i?'L':'M'} ${cx(p.x)} ${cy(p.y)}`).join(' ')}" fill="none" stroke="${l.color}" stroke-width="2.5"/>`; l.points.forEach(p=>{ s+=`<circle cx="${cx(p.x)}" cy="${cy(p.y)}" r="4" fill="${l.color}"/>`; }); });
+  if(xLabel) s+=`<text x="${padL+iW/2}" y="${H-14}" text-anchor="middle" fill="#8b9bb4" font-size="11">${xLabel}</text>`;
+  if(yLabel) s+=`<text x="16" y="${padT+iH/2}" text-anchor="middle" fill="#8b9bb4" font-size="11" transform="rotate(-90 16 ${padT+iH/2})">${yLabel}</text>`;
+  return s+`</svg>`;
 }
 function renderBar({labels, values, unit='', color='#22d3ee', title=''}){
   const W=440, H=280, padL=55, padR=20, padT=title?42:25, padB=55;
@@ -637,60 +642,15 @@ function renderBar({labels, values, unit='', color='#22d3ee', title=''}){
   if(title) s+=`<text x="${W/2}" y="22" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">${title}</text>`;
   s+=`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+iH}" stroke="#3b4a68" stroke-width="1.5"/>`;
   s+=`<line x1="${padL}" y1="${padT+iH}" x2="${padL+iW}" y2="${padT+iH}" stroke="#3b4a68" stroke-width="1.5"/>`;
-  for(let i=0;i<=4;i++){ const y=padT+iH-iH*i/4, v=maxV*i/4;
-    s+=`<line x1="${padL}" y1="${y}" x2="${padL+iW}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/>`;
-    const lbl=v>=1000?(v/1000).toFixed(1)+'к':v.toFixed(0);
-    s+=`<text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#8b9bb4" font-size="10">${lbl}</text>`;
-  }
-  values.forEach((v,i)=>{ const x=padL+i*gap+(gap-barW)/2, h=v*sc, y=padT+iH-h;
-    s+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${color}" opacity="0.78" rx="3"/>`;
-    const lbl=v>=1000?(v/1000).toFixed(1)+'к':v;
-    s+=`<text x="${x+barW/2}" y="${y-6}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">${lbl}${unit}</text>`;
-    s+=`<text x="${x+barW/2}" y="${padT+iH+18}" text-anchor="middle" fill="#8b9bb4" font-size="10.5">${labels[i]}</text>`;
-  });
+  for(let i=0;i<=4;i++){ const y=padT+iH-iH*i/4, v=maxV*i/4; s+=`<line x1="${padL}" y1="${y}" x2="${padL+iW}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/><text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#8b9bb4" font-size="10">${v.toFixed(0)}</text>`; }
+  values.forEach((v,i)=>{ const x=padL+i*gap+(gap-barW)/2, h=v*sc, y=padT+iH-h; s+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${color}" opacity="0.78" rx="3"/><text x="${x+barW/2}" y="${y-6}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">${v}${unit}</text><text x="${x+barW/2}" y="${padT+iH+18}" text-anchor="middle" fill="#8b9bb4" font-size="10.5">${labels[i]}</text>`; });
   return s+`</svg>`;
 }
-function renderLine({series, xLabel='', yLabel='', title=''}){
-  const W=440, H=300, padL=55, padR=20, padT=title?42:25, padB=60;
-  const iW=W-padL-padR, iH=H-padT-padB;
-  const all=series.flatMap(s=>s.points);
-  const xs=all.map(p=>p.x), ys=all.map(p=>p.y);
-  const minX=Math.min(...xs), maxX=Math.max(...xs,minX+1);
-  const minY=Math.min(0,...ys), maxY=Math.max(...ys,1);
-  const kx=iW/(maxX-minX), ky=iH/(maxY-minY);
-  const cx=x=>padL+(x-minX)*kx, cy=y=>padT+iH-(y-minY)*ky;
-  let s=`<svg viewBox="0 0 ${W} ${H}" class="chart-svg" xmlns="http://www.w3.org/2000/svg">`;
-  if(title) s+=`<text x="${W/2}" y="22" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">${title}</text>`;
-  s+=`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+iH}" stroke="#3b4a68" stroke-width="1.5"/>`;
-  s+=`<line x1="${padL}" y1="${padT+iH}" x2="${padL+iW}" y2="${padT+iH}" stroke="#3b4a68" stroke-width="1.5"/>`;
-  for(let i=0;i<=4;i++){ const y=padT+iH-iH*i/4, v=minY+(maxY-minY)*i/4;
-    s+=`<line x1="${padL}" y1="${y}" x2="${padL+iW}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/>`;
-    s+=`<text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#8b9bb4" font-size="10">${v.toFixed(v<1?1:0)}</text>`;
-  }
-  for(let i=0;i<=4;i++){ const x=padL+iW*i/4, v=minX+(maxX-minX)*i/4;
-    s+=`<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT+iH}" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 4"/>`;
-    s+=`<text x="${x}" y="${padT+iH+18}" text-anchor="middle" fill="#8b9bb4" font-size="10">${v.toFixed(v<1?1:0)}</text>`;
-  }
-  series.forEach(l=>{
-    const d=l.points.map((p,i)=>`${i?'L':'M'} ${cx(p.x)} ${cy(p.y)}`).join(' ');
-    s+=`<path d="${d}" fill="none" stroke="${l.color}" stroke-width="2.5"/>`;
-    l.points.forEach(p=>{ s+=`<circle cx="${cx(p.x)}" cy="${cy(p.y)}" r="4" fill="${l.color}"/>`; });
-  });
-  if(xLabel) s+=`<text x="${padL+iW/2}" y="${H-14}" text-anchor="middle" fill="#8b9bb4" font-size="11">${xLabel}</text>`;
-  if(yLabel) s+=`<text x="16" y="${padT+iH/2}" text-anchor="middle" fill="#8b9bb4" font-size="11" transform="rotate(-90 16 ${padT+iH/2})">${yLabel}</text>`;
-  return s+`</svg>`;
-}
-
-/* =========================================================
+  /* =========================================================
    API-КЛИЕНТ И СОСТОЯНИЕ
 ========================================================= */
 async function apiCall(method, url, data) {
-  const res = await fetch(url, {
-    method,
-    headers: data ? { 'Content-Type': 'application/json' } : {},
-    credentials: 'same-origin',
-    body: data ? JSON.stringify(data) : undefined
-  });
+  const res = await fetch(url, { method, headers: data ? { 'Content-Type': 'application/json' } : {}, credentials: 'same-origin', body: data ? JSON.stringify(data) : undefined });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || `Ошибка ${res.status}`);
   return json;
@@ -785,11 +745,7 @@ async function enterApp(user, progress){
   
   if (localStorage.getItem('oge_exam_end')) {
     examEndTime = parseInt(localStorage.getItem('oge_exam_end'));
-    if (Date.now() < examEndTime) {
-      startExamTimerUI();
-    } else {
-      finishExam(true);
-    }
+    if (Date.now() < examEndTime) { startExamTimerUI(); } else { finishExam(true); }
   }
 }
 
@@ -825,17 +781,11 @@ function startExamTimerUI() {
   const timerEl = document.getElementById('examTimer');
   timerEl.classList.remove('hidden');
   document.body.classList.add('exam-mode');
-  
   if (examTimerInterval) clearInterval(examTimerInterval);
-  
   examTimerInterval = setInterval(() => {
-    const now = Date.now();
-    const diff = examEndTime - now;
-    
+    const diff = examEndTime - Date.now();
     if (diff <= 0) { finishExam(false); return; }
-    
-    const m = Math.floor(diff / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
+    const m = Math.floor(diff / 60000), s = Math.floor((diff % 60000) / 1000);
     document.getElementById('timerText').textContent = `${m}:${s.toString().padStart(2, '0')}`;
   }, 1000);
 }
@@ -849,37 +799,25 @@ function stopExamTimer() {
 
 function finishExam(isTimeUp = false) {
   stopExamTimer();
-  
   const examSection = DATA.find(s => s.id === 'oge_exam');
   if (!examSection) return;
-  
-  let score = 0;
-  let maxScore = 0;
-  let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
+  let score = 0, maxScore = 0, activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
   const examTopic = examSection.topics.find(t => t.id === activeVariantId) || examSection.topics[0];
 
   examTopic.questions.forEach((q, i) => {
     if (q.type === 'extended') return;
     maxScore++;
-    const ansId = qid(examTopic.id, i);
-    const a = state.answers[ansId];
+    const a = state.answers[qid(examTopic.id, i)];
     if (a && a.correct) score++;
   });
   
-  const resBody = document.getElementById('examResultBody');
-  resBody.innerHTML = `
+  document.getElementById('examResultBody').innerHTML = `
     <h3 style="font-size: 24px; color: var(--amber); margin-bottom: 10px;">${isTimeUp ? '⏰ Время вышло!' : '✅ Экзамен завершён!'}</h3>
-    <p style="font-size: 16px; margin-bottom: 20px;">Ваш результат по автоматической части (задания 1-16):</p>
-    <div style="font-size: 48px; font-weight: 800; color: var(--cyan); margin-bottom: 20px;">
-      ${score} <span style="font-size: 24px; color: var(--muted);">/ ${maxScore}</span>
-    </div>
-    <p style="font-size: 13px; color: var(--muted); margin-bottom: 24px;">
-      Задания с развёрнутым ответом (17-22) проверяются экспертами.<br>Ориентируйтесь на критерии из ФИПИ.
-    </p>
+    <p style="font-size: 16px; margin-bottom: 20px;">Результат по автоматической части:</p>
+    <div style="font-size: 48px; font-weight: 800; color: var(--cyan); margin-bottom: 20px;">${score} <span style="font-size: 24px; color: var(--muted);">/ ${maxScore}</span></div>
     <button class="auth-btn" onclick="document.getElementById('examResultModal').classList.add('hidden')">Закрыть</button>
   `;
   document.getElementById('examResultModal').classList.remove('hidden');
-  
   document.querySelectorAll('.exam-layout .opt, .exam-layout .prob-input, .exam-layout .prob-check, .exam-layout .ext-input, .exam-layout .match-table input').forEach(el => el.disabled = true);
 }
 
@@ -894,10 +832,8 @@ function updateExamNavUI() {
     const btn = document.getElementById(`nav-btn-${i}`);
     if(!btn) return;
     const a = state.answers[qid(examTopic.id, i)];
-    if (a) { btn.classList.add('answered'); answeredCount++; }
-    else btn.classList.remove('answered');
+    if (a) { btn.classList.add('answered'); answeredCount++; } else btn.classList.remove('answered');
   });
-  
   const counterEl = document.querySelector('.exam-sidebar-title span:last-child');
   if(counterEl) counterEl.textContent = `${answeredCount}/22`;
 }
@@ -909,69 +845,36 @@ const ALL_TOPICS = DATA.flatMap(s => s.topics);
 
 function getTitle(xp){
   let cur = MAGIC_TITLES[0], next = null;
-  for(const t of MAGIC_TITLES){
-    if(xp >= t.xp) cur = t;
-    else { next = t; break; }
-  }
+  for(const t of MAGIC_TITLES){ if(xp >= t.xp) cur = t; else { next = t; break; } }
   const span = next ? next.xp - cur.xp : 1;
-  const progress = next ? Math.round((xp - cur.xp) / span * 100) : 100;
-  return { current: cur, next, progress };
+  return { current: cur, next, progress: next ? Math.round((xp - cur.xp) / span * 100) : 100 };
 }
 
 function qid(t, i){ return t + '_' + i; }
 function pid(t, i){ return state.calcProblems[t] ? `${t}_g${state.calcProblems[t].gen}_p${i}` : t + '_p' + i; }
-
-function initCalcProblems(){
-  DATA.forEach(s => s.topics.forEach(t => {
-    if(!t.problemTemplates) return;
-    if(!state.calcProblems[t.id]){
-      state.calcProblems[t.id] = { gen: 1, problems: t.problemTemplates.map(x => x.gen()) };
-    }
-  }));
-  saveProgress();
-}
-
-function findTopic(id){
-  for(const s of DATA) for(const t of s.topics) if(t.id === id) return t;
-  return null;
-}
-function findQuestion(topicId, id){
-  const t = findTopic(topicId);
-  if(!t || !t.questions) return null;
-  return t.questions[Number(id.split('_').pop())];
-}
+function initCalcProblems(){ saveProgress(); }
+function findTopic(id){ for(const s of DATA) for(const t of s.topics) if(t.id === id) return t; return null; }
+function findQuestion(topicId, id){ const t = findTopic(topicId); return (t && t.questions) ? t.questions[Number(id.split('_').pop())] : null; }
 
 function calcXP(){
   let xp = 0;
   ALL_TOPICS.forEach(t => { if(state.theory[t.id]) xp += XP_THEORY; });
-  ALL_TOPICS.forEach(t => (t.questions || []).forEach((q, i) => {
-    const a = state.answers[qid(t.id, i)];
-    if(a && a.correct) xp += XP_BY_LEVEL[q.level - 1];
-  }));
+  ALL_TOPICS.forEach(t => (t.questions || []).forEach((q, i) => { const a = state.answers[qid(t.id, i)]; if(a && a.correct) xp += XP_BY_LEVEL[q.level - 1]; }));
   return xp;
 }
 function countCorrect(){
   let n = 0;
-  ALL_TOPICS.forEach(t => {
-    (t.questions || []).forEach((q, i) => { const a = state.answers[qid(t.id, i)]; if(a && a.correct) n++; });
-  });
+  ALL_TOPICS.forEach(t => (t.questions || []).forEach((q, i) => { const a = state.answers[qid(t.id, i)]; if(a && a.correct) n++; }));
   return n;
 }
 
 const TOTAL_TASKS = ALL_TOPICS.reduce((a,t) => a + (t.questions?.length || 0), 0) + ALL_TOPICS.length;
 
 let lastTitleName = null;
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3200);
-}
+function showToast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
 
 function updateStats(){
-  const xp = calcXP();
-  const title = getTitle(xp);
-
+  const xp = calcXP(), title = getTitle(xp);
   document.getElementById('rankIcon').textContent = title.current.icon;
   document.getElementById('rankName').textContent = title.current.name;
   document.getElementById('rankName').style.color = title.current.color;
@@ -980,17 +883,11 @@ function updateStats(){
   fill.style.background = title.next ? `linear-gradient(90deg, ${title.current.color}, ${title.next.color})` : title.current.color;
   document.getElementById('rankNext').textContent = title.next ? `до ${title.next.name}: ${title.next.xp - xp} XP` : '★ максимум';
 
-  const badge = document.getElementById('rankBadge');
-  badge.style.borderColor = title.current.color + '66';
-  badge.style.boxShadow = `0 0 20px ${title.current.color}33`;
-
   if(lastTitleName !== null && lastTitleName !== title.current.name){ showToast(`${title.current.icon} Новое звание: ${title.current.name}!`); }
   lastTitleName = title.current.name;
 
-  const correct = countCorrect();
-  const readCount = ALL_TOPICS.filter(t => state.theory[t.id]).length;
+  const correct = countCorrect(), readCount = ALL_TOPICS.filter(t => state.theory[t.id]).length;
   const pct = Math.round((readCount + correct) / TOTAL_TASKS * 100);
-
   document.getElementById('xpVal').textContent = xp;
   document.getElementById('correctVal').textContent = correct;
   document.getElementById('overallPct').textContent = pct + '%';
@@ -1003,17 +900,15 @@ function updateStats(){
       (t.questions || []).forEach((q, i) => { total++; const a = state.answers[qid(t.id, i)]; if(a && a.correct) done++; });
     });
     const p = Math.round(done / total * 100);
-    const bar = document.getElementById('bar-' + section.id);
-    const lbl = document.getElementById('pct-' + section.id);
+    const bar = document.getElementById('bar-' + section.id), lbl = document.getElementById('pct-' + section.id);
     if(bar) bar.style.width = p + '%';
     if(lbl) lbl.textContent = p + '%';
   });
-  
   updateExamNavUI();
 }
 
 /* =========================================================
-   РЕНДЕР
+   РЕНДЕР ИНТЕРФЕЙСА
 ========================================================= */
 const app = document.getElementById('app');
 const nav = document.getElementById('sectionNav');
@@ -1034,9 +929,8 @@ function buildApp(){
 function sectionHTML(section){
   const theoryCount = section.topics.length;
   const qCount = section.topics.reduce((a,t) => a + (t.questions?.length || 0), 0);
-
   let innerContent = '';
-  
+
   if (section.isExam) {
     let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
     const currentTopic = section.topics.find(t => t.id === activeVariantId) || section.topics[0];
@@ -1050,19 +944,13 @@ function sectionHTML(section){
 
     let sidebarHTML = `
     <div class="exam-sidebar">
-      <div class="exam-sidebar-title">
-        <span>Задания</span>
-        <span style="color:var(--green)">0/22</span>
-      </div>
-      <div class="exam-nav-grid">
-        ${currentTopic.questions.map((q, i) => `<div class="exam-nav-btn" id="nav-btn-${i}" onclick="scrollToQuestion(${i})">${i+1}</div>`).join('')}
-      </div>
+      <div class="exam-sidebar-title"><span>Задания</span><span style="color:var(--green)">0/22</span></div>
+      <div class="exam-nav-grid">${currentTopic.questions.map((q, i) => `<div class="exam-nav-btn" id="nav-btn-${i}" onclick="scrollToQuestion(${i})">${i+1}</div>`).join('')}</div>
       <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--line);">
         <button class="btn-icon" onclick="startExam()" style="width:100%; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; padding: 12px; font-size: 14px; margin-bottom:10px; justify-content:center;">Начать экзамен</button>
         <button class="btn-icon" onclick="finishExam(false)" style="width:100%; background: rgba(248,113,113,.1); color: #fca5a5; border: 1px solid rgba(248,113,113,.4); padding: 12px; font-size: 14px; justify-content:center;">Завершить</button>
       </div>
-    </div>
-    `;
+    </div>`;
 
     let questionsHTML = currentTopic.questions.map((q, i) => questionHTML(currentTopic, q, i)).join('');
 
@@ -1094,17 +982,7 @@ function sectionHTML(section){
         <button class="tab" data-tab="practice">✏️ Практика</button>
       </div>
       <div class="panel panel-theory active">${theoryHTML}</div>
-      <div class="panel panel-practice">
-        <div class="practice-toolbar">
-          <div class="filters">
-            <button class="filter active" data-filter="all">Все</button>
-            <button class="filter" data-filter="1">🟢 1</button>
-            <button class="filter" data-filter="2">🟡 2</button>
-            <button class="filter" data-filter="3">🔴 3</button>
-          </div>
-        </div>
-        ${practiceHTML}
-      </div>
+      <div class="panel panel-practice"><div class="practice-toolbar"><div class="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="1">🟢 1</button><button class="filter" data-filter="2">🟡 2</button><button class="filter" data-filter="3">🔴 3</button></div></div>${practiceHTML}</div>
     `;
   }
 
@@ -1112,14 +990,8 @@ function sectionHTML(section){
   <section class="section" id="sec-${section.id}" style="--accent:${section.color}">
     <div class="section-head">
       <div class="section-icon">${section.icon}</div>
-      <div class="section-titles">
-        <h2>${section.num}. ${section.title}</h2>
-        <p>${section.subtitle} · ${theoryCount} тем · ${qCount} заданий</p>
-      </div>
-      <div class="sec-progress">
-        <div class="lbl"><span>Прогресс</span><b id="pct-${section.id}">0%</b></div>
-        <div class="sec-bar"><div id="bar-${section.id}"></div></div>
-      </div>
+      <div class="section-titles"><h2>${section.num}. ${section.title}</h2><p>${section.subtitle} · ${theoryCount} тем · ${qCount} заданий</p></div>
+      <div class="sec-progress"><div class="lbl"><span>Прогресс</span><b id="pct-${section.id}">0%</b></div><div class="sec-bar"><div id="bar-${section.id}"></div></div></div>
     </div>
     ${innerContent}
   </section>`;
@@ -1129,17 +1001,8 @@ function topicHTML(topic){
   const read = !!state.theory[topic.id];
   return `
   <div class="topic" data-topic="${topic.id}">
-    <button class="topic-head">
-      <span class="chev">▶</span>
-      <span class="topic-title">${topic.title}</span>
-      <span class="topic-status ${read ? 'done' : ''}">${read ? '✓ изучено' : ''}</span>
-    </button>
-    <div class="topic-body">
-      <div class="theory-text">${topic.theory}</div>
-      <button class="btn-read ${read ? 'done' : ''}" data-read="${topic.id}">
-        ${read ? '✓ Изучено' : 'Отметить (+' + XP_THEORY + ' XP)'}
-      </button>
-    </div>
+    <button class="topic-head"><span class="chev">▶</span><span class="topic-title">${topic.title}</span><span class="topic-status ${read ? 'done' : ''}">${read ? '✓ изучено' : ''}</span></button>
+    <div class="topic-body"><div class="theory-text">${topic.theory}</div><button class="btn-read ${read ? 'done' : ''}" data-read="${topic.id}">${read ? '✓ Изучено' : 'Отметить (+' + XP_THEORY + ' XP)'}</button></div>
   </div>`;
 }
 
@@ -1148,8 +1011,7 @@ function questionHTML(topic, q, i){
   const a = state.answers[id];
   
   if (q.type === 'extended') {
-    return `
-    <div class="q ${a ? 'solved' : ''}" id="q-card-${i}" data-qid="${id}" data-topic="${topic.id}">
+    return `<div class="q ${a ? 'solved' : ''}" id="q-card-${i}" data-qid="${id}" data-topic="${topic.id}">
       <div class="q-head"><span class="lvl lvl-3">Задание ${i+1} · Развёрнутый ответ</span></div>
       <div class="q-text">${q.q}</div>
       <textarea class="ext-input" placeholder="Введите своё решение здесь..." ${a ? 'disabled' : ''}>${a ? a.userAnswer : ''}</textarea>
@@ -1158,39 +1020,24 @@ function questionHTML(topic, q, i){
   }
 
   let optionsHTML = '';
-  
   if (q.type === 'match') {
     optionsHTML = `
       <div class="match-choices">${q.choices.join('<br>')}</div>
-      <table class="match-table">
-        <tr><th>${q.headers.join('</th><th>')}</th></tr>
-        <tr>
-          ${q.headers.map((_, idx) => `
-            <td><input type="text" class="match-input" data-match-idx="${idx}" value="${a ? a.userAnswer[idx] : ''}" maxlength="2" ${a ? 'disabled' : ''}></td>
-          `).join('')}
-        </tr>
-      </table>
-      <button class="prob-check" data-check-match="${id}" ${a ? 'disabled' : ''} style="margin-top:10px;">Проверить</button>
-    `;
+      <table class="match-table"><tr><th>${q.headers.join('</th><th>')}</th></tr><tr>
+        ${q.headers.map((_, idx) => `<td><input type="text" class="match-input" data-match-idx="${idx}" value="${a ? a.userAnswer[idx] : ''}" maxlength="2" ${a ? 'disabled' : ''}></td>`).join('')}
+      </tr></table>
+      <button class="prob-check" data-check-match="${id}" ${a ? 'disabled' : ''} style="margin-top:10px;">Проверить</button>`;
   } else if (q.type === 'short') {
-    optionsHTML = `
-      <div class="prob-row">
-        <input type="text" class="prob-input" placeholder="Ответ (число)" value="${a ? (a.userAnswer ?? '') : ''}" ${a ? 'disabled' : ''}>
-        <button class="prob-check" data-check-short="${id}" ${a ? 'disabled' : ''}>Ответить</button>
-      </div>
-    `;
+    optionsHTML = `<div class="prob-row"><input type="text" class="prob-input" placeholder="Ответ (число)" value="${a ? (a.userAnswer ?? '') : ''}" ${a ? 'disabled' : ''}><button class="prob-check" data-check-short="${id}" ${a ? 'disabled' : ''}>Ответить</button></div>`;
   } else {
-    optionsHTML = `<div class="options">
-      ${q.options.map((o, idx) => {
-        let cls = 'opt';
-        if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
-        return `<button class="${cls}" data-opt="${idx}" ${a ? 'disabled' : ''}>${o}</button>`;
-      }).join('')}
-    </div>`;
+    optionsHTML = `<div class="options">${q.options.map((o, idx) => {
+      let cls = 'opt';
+      if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
+      return `<button class="${cls}" data-opt="${idx}" ${a ? 'disabled' : ''}>${o}</button>`;
+    }).join('')}</div>`;
   }
 
-  return `
-  <div class="q ${a && a.correct ? 'solved' : ''}" id="q-card-${i}" data-qid="${id}" data-topic="${topic.id}">
+  return `<div class="q ${a && a.correct ? 'solved' : ''}" id="q-card-${i}" data-qid="${id}" data-topic="${topic.id}">
     <div class="q-head"><span class="lvl lvl-${q.level}">Задание ${i+1}</span></div>
     <div class="q-text">${q.q}</div>
     ${q.chart ? `<div class="chart-wrap">${renderChart(q.chart)}</div>` : ''}
@@ -1201,101 +1048,59 @@ function questionHTML(topic, q, i){
 }
 
 function feedbackText(q, a){
-  let correctAns = q.correct;
-  if (q.type === 'match') correctAns = q.correct.join('');
-  if (q.type === 'choice') correctAns = q.options[q.correct];
-  
-  return a.correct ? `<div class="fb-ok">✅ Верно! ${q.explain}</div>`
-    : `<div class="fb-no">❌ Неверно. Правильный ответ: <b>${correctAns}</b><br>${q.explain}</div>`;
+  let correctAns = q.type === 'match' ? q.correct.join('') : (q.type === 'choice' ? q.options[q.correct] : q.correct);
+  return a.correct ? `<div class="fb-ok">✅ Верно! ${q.explain}</div>` : `<div class="fb-no">❌ Неверно. Правильный ответ: <b>${correctAns}</b><br>${q.explain}</div>`;
 }
 
 /* =========================================================
-   ЛИЧНЫЙ КАБИНЕТ И РЕЙТИНГ
+   МОДАЛКИ КАБИНЕТА И РЕЙТИНГА
 ========================================================= */
-document.getElementById('btnCabinet').addEventListener('click', () => {
-  renderCabinet();
-  document.getElementById('cabinetModal').classList.remove('hidden');
-});
+document.getElementById('btnCabinet').addEventListener('click', () => { renderCabinet(); document.getElementById('cabinetModal').classList.remove('hidden'); });
+document.getElementById('btnLeaderboard').addEventListener('click', () => { renderLeaderboard(); document.getElementById('leaderboardModal').classList.remove('hidden'); });
 
 function renderCabinet(){
-  const xp = calcXP();
-  const title = getTitle(xp);
-  const correct = countCorrect();
-  const readCount = ALL_TOPICS.filter(t => state.theory[t.id]).length;
-  const totalAttempts = Object.keys(state.answers).length;
+  const xp = calcXP(), title = getTitle(xp), correct = countCorrect(), readCount = ALL_TOPICS.filter(t => state.theory[t.id]).length;
   const joined = new Date(currentUser.createdAt).toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
-
   const sectionBars = DATA.map(s => {
     let done = 0, total = s.topics.length;
-    s.topics.forEach(t => {
-      if(state.theory[t.id]) done++;
-      (t.questions || []).forEach((q, i) => { total++; const a = state.answers[qid(t.id, i)]; if(a && a.correct) done++; });
-    });
+    s.topics.forEach(t => { if(state.theory[t.id]) done++; (t.questions || []).forEach((q, i) => { total++; const a = state.answers[qid(t.id, i)]; if(a && a.correct) done++; }); });
     const pct = Math.round(done / total * 100);
-    return `<div class="cab-progress-item">
-      <div class="cab-progress-head"><span>${s.icon} ${s.title}</span><b style="color:${s.color}">${pct}%</b></div>
-      <div class="cab-progress-bar"><div class="cab-progress-fill" style="width:${pct}%;background:${s.color}"></div></div>
-    </div>`;
+    return `<div style="margin-bottom:14px"><div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px"><span>${s.icon} ${s.title}</span><b style="color:${s.color}">${pct}%</b></div><div style="height:8px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden"><div style="height:100%; width:${pct}%; border-radius:6px; background:${s.color}"></div></div></div>`;
   }).join('');
 
   document.getElementById('cabinetBody').innerHTML = `
-    <div class="cab-hero">
-      <div class="cab-avatar">${currentUser.username.charAt(0).toUpperCase()}</div>
-      <div class="cab-info">
-        <div class="cab-email">${currentUser.email}</div>
-        <div class="cab-title" style="color:${title.current.color}">${title.current.icon} ${title.current.name}</div>
-        <div class="cab-joined">В академии с ${joined}</div>
-      </div>
+    <div style="display:flex; gap:18px; align-items:center; margin-bottom:24px; padding:20px; border-radius:14px; background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(34,211,238,.08)); border:1px solid rgba(168,85,247,.25)">
+      <div style="width:70px; height:70px; border-radius:50%; flex:none; background:linear-gradient(135deg,#a855f7,#22d3ee); display:grid; place-items:center; font-size:30px; font-weight:800; color:#fff; box-shadow:0 0 30px rgba(168,85,247,.5)">${currentUser.username.charAt(0).toUpperCase()}</div>
+      <div style="flex:1; min-width:0"><div style="font-size:14px; color:var(--muted); word-break:break-all">${currentUser.email}</div><div style="font-size:22px; font-weight:800; margin:4px 0; letter-spacing:.3px; color:${title.current.color}">${title.current.icon} ${title.current.name}</div><div style="font-size:11.5px; color:var(--muted)">В академии с ${joined}</div></div>
     </div>
-    <div class="cab-stats">
-      <div class="cab-stat"><div class="cab-stat-val">${xp}</div><div class="cab-stat-lbl">Опыт (XP)</div></div>
-      <div class="cab-stat"><div class="cab-stat-val">${correct}</div><div class="cab-stat-lbl">Верных</div></div>
-      <div class="cab-stat"><div class="cab-stat-val">${readCount}</div><div class="cab-stat-lbl">Тем изучено</div></div>
-      <div class="cab-stat"><div class="cab-stat-val">${totalAttempts}</div><div class="cab-stat-lbl">Попыток</div></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:24px">
+      <div style="padding:16px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid var(--line); text-align:center"><div style="font-size:24px; font-weight:800; color:var(--cyan)">${xp}</div><div style="font-size:11px; color:var(--muted)">Опыт (XP)</div></div>
+      <div style="padding:16px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid var(--line); text-align:center"><div style="font-size:24px; font-weight:800; color:var(--cyan)">${correct}</div><div style="font-size:11px; color:var(--muted)">Верных</div></div>
+      <div style="padding:16px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid var(--line); text-align:center"><div style="font-size:24px; font-weight:800; color:var(--cyan)">${readCount}</div><div style="font-size:11px; color:var(--muted)">Тем изучено</div></div>
     </div>
-    <h3 class="cab-section-title">📊 Прогресс по разделам</h3>
-    ${sectionBars}
+    <h3 style="font-size:14px; font-weight:700; margin:0 0 12px; color:var(--cyan)">📊 Прогресс по разделам</h3>${sectionBars}
   `;
 }
-
-document.getElementById('btnLeaderboard').addEventListener('click', () => {
-  renderLeaderboard();
-  document.getElementById('leaderboardModal').classList.remove('hidden');
-});
 
 async function renderLeaderboard(){
   const box = document.getElementById('leaderboardBody');
   box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted)">Загрузка рейтинга…</div>';
-
   try {
     const { leaderboard, myRank } = await apiCall('GET', '/api/leaderboard?limit=100');
     if (!leaderboard.length) { box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted)">Пока нет пользователей</div>'; return; }
-
     const rows = leaderboard.map((e, idx) => {
-      const title = getTitle(e.xp).current;
-      const pos = e.rank;
+      const title = getTitle(e.xp).current, pos = e.rank;
       const posCls = pos === 1 ? 'gold' : pos === 2 ? 'silver' : pos === 3 ? 'bronze' : '';
-
-      return `
-      <div class="lb-row ${e.isMe ? 'current-user' : ''}">
-        <div class="lb-pos ${posCls}">${pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos}</div>
-        <div class="lb-name">
-          <div class="lb-avatar">${e.username.charAt(0).toUpperCase()}</div>
-          <div style="min-width:0"><div class="lb-name-text">${e.username} ${e.isMe ? '<span class="lb-you">ВЫ</span>' : ''}</div></div>
-        </div>
-        <div class="lb-title" style="color:${title.color}">${title.icon} ${title.name}</div>
-        <div class="lb-xp">${e.xp} XP</div>
-        <div style="font-size:11px;color:var(--muted);text-align:right">👤</div>
+      return `<div class="lb-row ${e.isMe ? 'current-user' : ''}" style="display:grid; grid-template-columns:50px 1fr 90px 130px 80px; gap:12px; align-items:center; padding:14px 16px; border-radius:11px; margin-bottom:8px; background:rgba(255,255,255,.025); border:1px solid var(--line);">
+        <div class="lb-pos ${posCls}" style="font-size:18px; font-weight:800; text-align:center; color:var(--muted)">${pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos}</div>
+        <div style="display:flex; align-items:center; gap:10px; min-width:0"><div style="width:34px; height:34px; border-radius:50%; flex:none; background:linear-gradient(135deg,#a855f7,#22d3ee); display:grid; place-items:center; font-size:14px; font-weight:800; color:#fff">${e.username.charAt(0).toUpperCase()}</div><div style="min-width:0"><div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px">${e.username} ${e.isMe ? '<span class="lb-you" style="font-size:10px; padding:2px 8px; border-radius:999px; background:rgba(168,85,247,.25); color:#e9d5ff; font-weight:700">ВЫ</span>' : ''}</div></div></div>
+        <div style="font-size:12.5px; font-weight:700; text-align:right; letter-spacing:.3px; color:${title.color}">${title.icon} ${title.name}</div>
+        <div style="font-size:14px; font-weight:800; text-align:right; color:var(--cyan)">${e.xp} XP</div>
+        <div style="font-size:11px; color:var(--muted); text-align:right">👤</div>
       </div>`;
     }).join('');
-
-    box.innerHTML = `
-      <div style="margin-bottom:16px;padding:12px 16px;border-radius:11px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);font-size:13px">
-        🎯 Ваше место: <b style="color:var(--cyan)">#${myRank ?? '—'}</b> из ${leaderboard.length}
-      </div>
-      ${rows}
-    `;
-  } catch (e) { box.innerHTML = `<div class="auth-msg err" style="margin:0">Ошибка: ${e.message}</div>`; }
+    box.innerHTML = `<div style="margin-bottom:16px;padding:12px 16px;border-radius:11px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);font-size:13px">🎯 Ваше место: <b style="color:var(--cyan)">#${myRank ?? '—'}</b> из ${leaderboard.length}</div>${rows}`;
+  } catch (e) { box.innerHTML = `<div class="auth-msg err">Ошибка: ${e.message}</div>`; }
 }
 
 document.addEventListener('click', e => {
@@ -1305,49 +1110,33 @@ document.addEventListener('click', e => {
 });
 
 /* =========================================================
-   ГЛОБАЛЬНЫЕ ФУНКЦИИ ЭКЗАМЕНА
+   УПРАВЛЕНИЕ ЭКЗАМЕНОМ
 ========================================================= */
 window.changeExamVariant = function(variantId) {
-  if(!confirm('Сменить вариант? Несохранённые ответы в текущем варианте останутся.')) return;
+  if(!confirm('Сменить вариант?')) return;
   state.shuffled['active_exam_variant'] = variantId;
   saveProgress();
-  
   const oldEl = document.getElementById('sec-oge_exam');
-  if(oldEl) {
-    const w = document.createElement('div');
-    w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam'));
-    oldEl.replaceWith(w.firstElementChild);
-  }
+  if(oldEl) { const w = document.createElement('div'); w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); oldEl.replaceWith(w.firstElementChild); }
   updateStats();
 };
 
 window.scrollToQuestion = function(idx) {
   const card = document.getElementById(`q-card-${idx}`);
-  if(card) {
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    document.querySelectorAll('.exam-nav-btn').forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(`nav-btn-${idx}`);
-    if(btn) btn.classList.add('active');
-  }
+  if(card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.querySelectorAll('.exam-nav-btn').forEach(b => b.classList.remove('active')); const btn = document.getElementById(`nav-btn-${idx}`); if(btn) btn.classList.add('active'); }
 };
 
 window.startExam = function() {
-  if (examEndTime && Date.now() < examEndTime) {
-    if(!confirm('Экзамен уже идёт. Вы уверены, что хотите начать заново? (Время сбросится)')) return;
-  }
-  
+  if (examEndTime && Date.now() < examEndTime) { if(!confirm('Начать заново?')) return; }
   let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
   const examTopic = DATA.find(s => s.id === 'oge_exam').topics.find(t => t.id === activeVariantId);
-  
   examTopic.questions.forEach((q, i) => { delete state.answers[qid(examTopic.id, i)]; });
   saveProgress();
-  
   examEndTime = Date.now() + EXAM_DURATION;
   localStorage.setItem('oge_exam_end', examEndTime);
   startExamTimerUI();
-  
   changeExamVariant(activeVariantId);
-  showToast('🚀 Экзамен начался! Удачи!');
+  showToast('🚀 Экзамен начался!');
 };
 
 /* =========================================================
@@ -1355,150 +1144,163 @@ window.startExam = function() {
 ========================================================= */
 document.addEventListener('click', e => {
   if(!currentUser) return;
-
+  
+  // Навигация по левому меню
   const navBtn = e.target.closest('[data-goto]');
-  if(navBtn){ document.getElementById(navBtn.dataset.goto).scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+  if(navBtn){ 
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    navBtn.classList.add('active');
+    document.getElementById(navBtn.dataset.goto).scrollIntoView({ behavior:'smooth', block:'start' }); 
+    return; 
+  }
 
+  // Переключение вкладок (Теория / Практика)
   const tab = e.target.closest('[data-tab]');
-  if(tab){
-    const sec = tab.closest('.section');
-    sec.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
-    sec.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.classList.contains('panel-' + tab.dataset.tab)));
-    return;
+  if(tab){ 
+    const sec = tab.closest('.section'); 
+    sec.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab)); 
+    sec.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.classList.contains('panel-' + tab.dataset.tab))); 
+    return; 
   }
 
+  // Фильтры по сложности
   const filter = e.target.closest('.filter');
-  if(filter && !filter.hasAttribute('onclick')){
-    const panel = filter.closest('.panel');
-    panel.querySelectorAll('.filter').forEach(f => f.classList.toggle('active', f === filter));
-    const val = filter.dataset.filter;
-    panel.querySelectorAll('.q').forEach(q => q.style.display = (val === 'all' || q.dataset.level === val) ? '' : 'none');
-    panel.querySelectorAll('.pt-group').forEach(g => {
-      const any = [...g.querySelectorAll('.q')].some(q => q.style.display !== 'none');
-      g.style.display = any ? '' : 'none';
-    });
-    return;
+  if(filter && !filter.hasAttribute('onclick')){ 
+    const panel = filter.closest('.panel'); 
+    panel.querySelectorAll('.filter').forEach(f => f.classList.toggle('active', f === filter)); 
+    const val = filter.dataset.filter; 
+    panel.querySelectorAll('.q').forEach(q => q.style.display = (val === 'all' || q.dataset.level === val) ? '' : 'none'); 
+    panel.querySelectorAll('.pt-group').forEach(g => { const any = [...g.querySelectorAll('.q')].some(q => q.style.display !== 'none'); g.style.display = any ? '' : 'none'; }); 
+    return; 
   }
 
+  // Аккордеон теории
   const topicHead = e.target.closest('.topic-head');
   if(topicHead){ topicHead.closest('.topic').classList.toggle('open'); return; }
 
+  // Отметка "Изучено"
   const readBtn = e.target.closest('[data-read]');
-  if(readBtn){
-    const id = readBtn.dataset.read;
-    if(state.theory[id]) return;
-    state.theory[id] = true;
-    saveProgress();
-    readBtn.classList.add('done');
-    readBtn.textContent = '✓ Изучено';
-    readBtn.closest('.topic').querySelector('.topic-status').textContent = '✓ изучено';
-    updateStats();
-    return;
+  if(readBtn){ 
+    const id = readBtn.dataset.read; 
+    if(state.theory[id]) return; 
+    state.theory[id] = true; 
+    saveProgress(); 
+    readBtn.classList.add('done'); 
+    readBtn.textContent = '✓ Изучено'; 
+    readBtn.closest('.topic').querySelector('.topic-status').textContent = '✓ изучено'; 
+    updateStats(); 
+    return; 
   }
 
+  // Проверка ответов (Выбор варианта)
   const checkChoice = e.target.closest('.opt');
-  if(checkChoice && !checkChoice.disabled){
-    const card = checkChoice.closest('.q');
-    const id = card.dataset.qid;
-    if(state.answers[id]) return;
-    const q = findQuestion(card.dataset.topic, id);
-    const chosen = Number(checkChoice.dataset.opt);
-    state.answers[id] = { chosen, correct: chosen === q.correct, level: q.level };
-    saveProgress();
-    card.outerHTML = questionHTML(findTopic(card.dataset.topic), q, Number(id.split('_').pop()));
-    updateStats();
-    return;
+  if(checkChoice && !checkChoice.disabled){ 
+    const card = checkChoice.closest('.q'); 
+    const id = card.dataset.qid; 
+    if(state.answers[id]) return; 
+    const q = findQuestion(card.dataset.topic, id); 
+    const chosen = Number(checkChoice.dataset.opt); 
+    state.answers[id] = { chosen, correct: chosen === q.correct, level: q.level }; 
+    saveProgress(); 
+    card.outerHTML = questionHTML(findTopic(card.dataset.topic), q, Number(id.split('_').pop())); 
+    updateStats(); 
+    return; 
   }
 
+  // Проверка краткого ответа (Число)
   const checkShortBtn = e.target.closest('[data-check-short]');
-  if(checkShortBtn && !checkShortBtn.disabled){
-    const card = checkShortBtn.closest('.q');
-    const id = card.dataset.qid;
-    const q = findQuestion(card.dataset.topic, id);
-    const raw = card.querySelector('.prob-input').value.trim().replace(',', '.');
-    if(raw === ''){ card.querySelector('.prob-input').classList.add('prob-input-error'); setTimeout(()=>card.querySelector('.prob-input').classList.remove('prob-input-error'),700); return; }
-    
-    state.answers[id] = { userAnswer: raw, correct: raw === q.correct, level: q.level };
-    saveProgress();
-    card.outerHTML = questionHTML(findTopic(card.dataset.topic), q, Number(id.split('_').pop()));
-    updateStats();
-    return;
+  if(checkShortBtn && !checkShortBtn.disabled){ 
+    const card = checkShortBtn.closest('.q'); 
+    const id = card.dataset.qid; 
+    const q = findQuestion(card.dataset.topic, id); 
+    const raw = card.querySelector('.prob-input').value.trim().replace(',', '.'); 
+    if(raw === ''){ 
+      card.querySelector('.prob-input').classList.add('prob-input-error'); 
+      setTimeout(()=>card.querySelector('.prob-input').classList.remove('prob-input-error'),700); 
+      return; 
+    } 
+    state.answers[id] = { userAnswer: raw, correct: raw === q.correct, level: q.level }; 
+    saveProgress(); 
+    card.outerHTML = questionHTML(findTopic(card.dataset.topic), q, Number(id.split('_').pop())); 
+    updateStats(); 
+    return; 
   }
 
+  // Проверка таблицы соответствий
   const checkMatchBtn = e.target.closest('[data-check-match]');
-  if(checkMatchBtn && !checkMatchBtn.disabled){
-    const card = checkMatchBtn.closest('.q');
-    const id = card.dataset.qid;
-    const q = findQuestion(card.dataset.topic, id);
-    
-    const inputs = [...card.querySelectorAll('.match-input')];
-    const userAns = inputs.map(inp => inp.value.trim().toUpperCase());
-    if(userAns.some(v => v === '')){ showToast('Заполните все ячейки таблицы!'); return; }
-    
-    const isCorrect = userAns.every((val, idx) => val === q.correct[idx]);
-    state.answers[id] = { userAnswer: userAns, correct: isCorrect, level: q.level };
-    saveProgress();
-    card.outerHTML = questionHTML(findTopic(card.dataset.topic), q, Number(id.split('_').pop()));
-    updateStats();
-    return;
+  if(checkMatchBtn && !checkMatchBtn.disabled){ 
+    const card = checkMatchBtn.closest('.q'); 
+    const id = card.dataset.qid; 
+    const q = findQuestion(card.dataset.topic, id); 
+    const inputs = [...card.querySelectorAll('.match-input')]; 
+    const userAns = inputs.map(inp => inp.value.trim().toUpperCase()); 
+    if(userAns.some(v => v === '')){ showToast('Заполните все ячейки!'); return; } 
+    const isCorrect = userAns.every((val, idx) => val === q.correct[idx]); 
+    state.answers[id] = { userAnswer: userAns, correct: isCorrect, level: q.level }; 
+    saveProgress(); 
+    card.outerHTML = questionHTML(findTopic(card.dataset.topic), q, Number(id.split('_').pop())); 
+    updateStats(); 
+    return; 
   }
 
+  // Сохранение развернутого ответа
   const checkExtBtn = e.target.closest('[data-check-ext]');
-  if(checkExtBtn && !checkExtBtn.disabled){
-    const card = checkExtBtn.closest('.q');
-    const id = card.dataset.qid;
-    const q = findQuestion(card.dataset.topic, id);
-    const text = card.querySelector('.ext-input').value.trim();
-    state.answers[id] = { userAnswer: text, correct: false, level: q.level };
-    saveProgress();
-    checkExtBtn.textContent = '✓ Сохранено';
-    checkExtBtn.disabled = true;
-    showToast('Ответ сохранён. Его проверит эксперт.');
-    updateStats();
-    return;
+  if(checkExtBtn && !checkExtBtn.disabled){ 
+    const card = checkExtBtn.closest('.q'); 
+    const id = card.dataset.qid; 
+    const q = findQuestion(card.dataset.topic, id); 
+    const text = card.querySelector('.ext-input').value.trim(); 
+    state.answers[id] = { userAnswer: text, correct: false, level: q.level }; 
+    saveProgress(); 
+    checkExtBtn.textContent = '✓ Сохранено'; 
+    checkExtBtn.disabled = true; 
+    showToast('Ответ сохранён.'); 
+    updateStats(); 
+    return; 
   }
 
+  // Кнопка "Повторить"
   const retry = e.target.closest('[data-retry]');
-  if(retry){
-    const qEl = retry.closest('.q');
-    delete state.answers[qEl.dataset.qid];
-    saveProgress();
-    const q = findQuestion(qEl.dataset.topic, qEl.dataset.qid);
-    qEl.outerHTML = questionHTML(findTopic(qEl.dataset.topic), q, Number(qEl.dataset.qid.split('_').pop()));
-    updateStats();
-    return;
+  if(retry){ 
+    const qEl = retry.closest('.q'); 
+    delete state.answers[qEl.dataset.qid]; 
+    saveProgress(); 
+    const q = findQuestion(qEl.dataset.topic, qEl.dataset.qid); 
+    qEl.outerHTML = questionHTML(findTopic(qEl.dataset.topic), q, Number(qEl.dataset.qid.split('_').pop())); 
+    updateStats(); 
+    return; 
   }
 });
 
-document.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && (e.target.classList.contains('prob-input') || e.target.classList.contains('match-input'))){
-    const card = e.target.closest('.q');
-    const btn = card.querySelector('.prob-check');
-    if(btn && !btn.disabled) btn.click();
-  }
+document.addEventListener('keydown', e => { 
+  if(e.key === 'Enter' && (e.target.classList.contains('prob-input') || e.target.classList.contains('match-input'))){ 
+    const card = e.target.closest('.q'); 
+    const btn = card.querySelector('.prob-check'); 
+    if(btn && !btn.disabled) btn.click(); 
+  } 
 });
 
-document.getElementById('resetBtn').addEventListener('click', () => {
-  if(!currentUser) return;
-  if(!confirm('Сбросить весь прогресс? Это действие нельзя отменить.')) return;
-  state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} };
-  saveProgress();
-  initCalcProblems();
-  lastTitleName = null;
-  stopExamTimer();
-  buildApp();
-  window.scrollTo({ top:0, behavior:'smooth' });
+document.getElementById('resetBtn').addEventListener('click', () => { 
+  if(!currentUser) return; 
+  if(!confirm('Сбросить прогресс?')) return; 
+  state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} }; 
+  saveProgress(); 
+  initCalcProblems(); 
+  lastTitleName = null; 
+  stopExamTimer(); 
+  buildApp(); 
+  window.scrollTo({ top:0, behavior:'smooth' }); 
 });
 
 /* =========================================================
-   ИНИЦИАЛИЗАЦИЯ
+   ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
 ========================================================= */
 (async function init() {
-  try {
-    const me = await apiCall('GET', '/api/auth/me');
-    await enterApp(me.user, me.progress);
-  } catch {
-    // Не авторизован
+  try { 
+    const me = await apiCall('GET', '/api/auth/me'); 
+    await enterApp(me.user, me.progress); 
+  } catch (e) {
+    // Если не авторизован, показываем экран входа (он уже виден по умолчанию)
   }
 })();
 </script>
