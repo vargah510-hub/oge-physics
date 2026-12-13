@@ -262,6 +262,20 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .toast{position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(120px); background:linear-gradient(135deg,#1a2540,#0f172a); border:1px solid var(--cyan); padding:14px 26px; border-radius:14px; font-size:14px; font-weight:700; color:#fff; box-shadow:0 10px 40px rgba(34,211,238,.45); opacity:0; transition:all .4s; z-index:1000; pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0); opacity:1}
 
+/* ============= КАЛЬКУЛЯТОР ============= */
+.calc-widget { position: fixed; bottom: 30px; right: 30px; z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.calc-toggle { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #22d3ee, #3b82f6); border: none; cursor: pointer; font-size: 28px; color: #fff; box-shadow: 0 4px 20px rgba(34,211,238,0.4); transition: transform 0.2s; display: flex; align-items: center; justify-content: center; }
+.calc-toggle:hover { transform: scale(1.1); }
+.calc-panel { width: 280px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); display: none; flex-direction: column; gap: 10px; }
+.calc-panel.open { display: flex; }
+.calc-display { width: 100%; height: 50px; background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 8px; color: var(--cyan); font-family: 'Courier New', monospace; font-size: 24px; text-align: right; padding: 0 12px; outline: none; }
+.calc-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calc-btn { padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--text); font-size: 18px; cursor: pointer; transition: 0.15s; display: flex; align-items: center; justify-content: center; font-family: inherit; }
+.calc-btn:hover { background: rgba(34,211,238,0.15); border-color: var(--cyan); }
+.calc-btn.op { background: rgba(168,85,247,0.15); color: #e9d5ff; border-color: rgba(168,85,247,0.4); }
+.calc-btn.eq { background: var(--cyan); color: #000; font-weight: bold; border-color: var(--cyan); }
+.calc-btn.eq:hover { background: #6ee7b7; }
+
 @media (max-width: 900px) {
   .app-layout { flex-direction: column; }
   .sidebar { width: 100%; height: auto; position: relative; top: 0; border-right: none; border-bottom: 1px solid var(--line); padding: 16px; }
@@ -277,8 +291,8 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
   <span>F = ma</span><span>E = mc²</span><span>U = IR</span><span>λ</span><span>p = mv</span><span>Q = cmΔt</span>
 </div>
 
-<!-- ============= ЭКРАН АВТОРИЗАЦИИ ============= -->
-<div class="auth-screen" id="authScreen">
+<!-- ЭКРАН АВТОРИЗАЦИИ (Скрыт по умолчанию для гостей) -->
+<div class="auth-screen hidden" id="authScreen">
   <div class="auth-box">
     <div class="auth-brand">
       <span class="atom">⚛</span>
@@ -312,11 +326,12 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
       </div>
       <button type="submit" class="auth-btn" id="authSubmit">Войти</button>
       <div class="auth-msg hidden" id="authMsg"></div>
+      <button type="button" class="btn-icon" style="width: 100%; margin-top: 16px; background: transparent;" onclick="closeAuthScreen()">Продолжить как гость</button>
     </form>
   </div>
 </div>
 
-<!-- ============= ГЛАВНОЕ ПРИЛОЖЕНИЕ ============= -->
+<!-- ГЛАВНОЕ ПРИЛОЖЕНИЕ -->
 <div id="mainApp" class="hidden" style="display:flex; flex-direction:column; flex:1;">
   <header class="topbar">
     <div class="brand">
@@ -354,9 +369,10 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
       <button class="btn-icon" id="btnLeaderboard">🏆 Рейтинг</button>
       <button class="user-chip" id="btnCabinet">
         <span class="user-avatar" id="headerAvatar">?</span>
-        <span id="headerEmail">—</span>
+        <span id="headerEmail">Гость</span>
       </button>
-      <button class="btn-icon btn-logout" id="btnLogout">Выйти</button>
+      <button class="btn-icon" id="btnAuthAction" style="background:var(--cyan); color:#000; border:none;">Войти</button>
+      <button class="btn-icon btn-logout hidden" id="btnLogout">Выйти</button>
     </div>
   </header>
 
@@ -374,7 +390,36 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
   </footer>
 </div>
 
-<!-- ============= МОДАЛЬНЫЕ ОКНА ============= -->
+<!-- КАЛЬКУЛЯТОР -->
+<div class="calc-widget">
+  <div class="calc-panel" id="calcPanel">
+    <input type="text" class="calc-display" id="calcDisplay" readonly value="0">
+    <div class="calc-buttons">
+      <button class="calc-btn op" onclick="calcInput('C')">C</button>
+      <button class="calc-btn op" onclick="calcInput('(')">(</button>
+      <button class="calc-btn op" onclick="calcInput(')')">)</button>
+      <button class="calc-btn op" onclick="calcInput('/')">÷</button>
+      <button class="calc-btn" onclick="calcInput('7')">7</button>
+      <button class="calc-btn" onclick="calcInput('8')">8</button>
+      <button class="calc-btn" onclick="calcInput('9')">9</button>
+      <button class="calc-btn op" onclick="calcInput('*')">×</button>
+      <button class="calc-btn" onclick="calcInput('4')">4</button>
+      <button class="calc-btn" onclick="calcInput('5')">5</button>
+      <button class="calc-btn" onclick="calcInput('6')">6</button>
+      <button class="calc-btn op" onclick="calcInput('-')">−</button>
+      <button class="calc-btn" onclick="calcInput('1')">1</button>
+      <button class="calc-btn" onclick="calcInput('2')">2</button>
+      <button class="calc-btn" onclick="calcInput('3')">3</button>
+      <button class="calc-btn op" onclick="calcInput('+')">+</button>
+      <button class="calc-btn" onclick="calcInput('0')" style="grid-column: span 2;">0</button>
+      <button class="calc-btn" onclick="calcInput('.')">.</button>
+      <button class="calc-btn eq" onclick="calcResult()">=</button>
+    </div>
+  </div>
+  <button class="calc-toggle" id="calcToggle">🧮</button>
+</div>
+
+<!-- МОДАЛЬНЫЕ ОКНА -->
 <div class="modal-overlay hidden" id="cabinetModal">
   <div class="modal">
     <div class="modal-head"><h2>📖 Личный кабинет</h2><button class="modal-close" data-close="cabinetModal">×</button></div>
@@ -393,6 +438,19 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
   <div class="modal">
     <div class="modal-head"><h2>📝 Результаты экзамена</h2><button class="modal-close" data-close="examResultModal">×</button></div>
     <div class="modal-body" id="examResultBody" style="text-align: center;"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="authPromptModal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-head"><h2>Регистрация</h2><button class="modal-close" data-close="authPromptModal">×</button></div>
+    <div class="modal-body" style="text-align: center; padding: 30px 20px;">
+      <div style="font-size: 40px; margin-bottom: 16px;">🏆</div>
+      <h3 style="margin-bottom: 12px;">Хотите попасть в таблицу лидеров?</h3>
+      <p style="color: var(--muted); margin-bottom: 24px; font-size: 14px;">Зарегистрируйтесь, чтобы сохранять прогресс на сервере, участвовать в общем рейтинге и получать звания!</p>
+      <button class="auth-btn" onclick="showAuthScreen('register')" style="margin-bottom: 12px;">Зарегистрироваться</button>
+      <button class="btn-icon" style="width: 100%;" onclick="document.getElementById('authPromptModal').classList.add('hidden')">Продолжить как гость</button>
+    </div>
   </div>
 </div>
 
@@ -418,36 +476,88 @@ const MAGIC_TITLES = [
   { xp: 4000, name: 'Легенда ОГЭ',        icon: '👑', color: '#ffd700' }
 ];
 
+const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
 /* =========================================================
-   ГЕНЕРАЦИЯ 5 ВАРИАНТОВ ОГЭ
+   ГЕНЕРАЦИЯ 5 ВАРИАНТОВ ОГЭ (ФИПИ)
 ========================================================= */
 const EXAM_TOPICS = [];
+
 function generateOgeQuestions(v) {
   let qs = [];
+  
+  // Уникальные данные для каждого варианта
   const dict = [
-    { title: "Механика", match: { choices: ['1) Ньютон (Н)', '2) Паскаль (Па)', '3) Джоуль (Дж)', '4) Ватт (Вт)'], headers: ['А) Сила', 'Б) Давление'], correct: ['1', '2'], explain: 'Сила — Ньютон (1), Давление — Паскаль (2).' }, short: { q: "Тело массой 3 кг движется со скоростью 4 м/с. Кинетическая энергия? (Дж)", correct: '24', explain: 'Eк = mv²/2 = 24 Дж.' } },
-    { title: "Тепловые явления", match: { choices: ['1) Дж/кг·°C', '2) Дж/кг', '3) Па', '4) Вт'], headers: ['А) Уд. теплоемкость', 'Б) Уд. теплота плавления'], correct: ['1', '2'], explain: 'Теплоемкость измеряется в Дж/(кг·°C), плавление — в Дж/кг.' }, short: { q: "Сколько теплоты нужно для нагрева 2 кг воды на 10 °C? (кДж, c=4200)", correct: '84', explain: 'Q = cmΔt = 84 кДж.' } },
-    { title: "Электричество", match: { choices: ['1) Ампер (А)', '2) Вольт (В)', '3) Ом (Ом)', '4) Кулон (Кл)'], headers: ['А) Сила тока', 'Б) Напряжение'], correct: ['1', '2'], explain: 'Сила тока в Амперах (1), напряжение в Вольтах (2).' }, short: { q: "Напряжение 12 В, сопротивление 4 Ом. Сила тока? (А)", correct: '3', explain: 'I = U/R = 12/4 = 3 А.' } },
-    { title: "Оптика и Кванты", match: { choices: ['1) дптр', '2) м', '3) Гц', '4) эВ'], headers: ['А) Оптическая сила', 'Б) Фокусное расстояние'], correct: ['1', '2'], explain: 'Оптическая сила — в диоптриях (1), фокусное расстояние — в метрах (2).' }, short: { q: "Чему равна оптическая сила линзы с фокусным расстоянием 0.5 м? (дптр)", correct: '2', explain: 'D = 1/F = 1/0.5 = 2 дптр.' } },
-    { title: "Смешанный вариант", match: { choices: ['1) кг·м/с', '2) кг·м/с²', '3) Н·м', '4) Дж/с'], headers: ['А) Импульс', 'Б) Момент силы'], correct: ['1', '3'], explain: 'Импульс p=mv (кг·м/с). Момент силы M=Fl (Н·м).' }, short: { q: "Тело движется со скоростью 5 м/с. Какой путь оно пройдёт за 8 с? (м)", correct: '40', explain: 'S = v·t = 5·8 = 40 м.' } }
+    { 
+      title: "Механика", 
+      match: { choices: ['1) Ньютон (Н)', '2) Паскаль (Па)', '3) Джоуль (Дж)', '4) Ватт (Вт)'], headers: ['А) Сила', 'Б) Давление'], correct: ['1', '2'], explain: 'Сила измеряется в Ньютонах (1). Давление — в Паскалях (2).' }, 
+      short: { q: "Тело массой 3 кг движется со скоростью 4 м/с. Кинетическая энергия? (Дж)", correct: '24', explain: 'Eк = mv²/2 = 3 · 16 / 2 = 24 Дж.' } 
+    },
+    { 
+      title: "Тепловые явления", 
+      match: { choices: ['1) Дж/(кг·°C)', '2) Дж/кг', '3) Па', '4) Вт'], headers: ['А) Удельная теплоемкость', 'Б) Удельная теплота плавления'], correct: ['1', '2'], explain: 'Теплоемкость измеряется в Дж/(кг·°C) (1). Плавление — в Дж/кг (2).' }, 
+      short: { q: "Сколько теплоты нужно для нагрева 2 кг воды на 10 °C? (кДж, c=4200)", correct: '84', explain: 'Q = cmΔt = 4200 · 2 · 10 = 84 000 Дж = 84 кДж.' } 
+    },
+    { 
+      title: "Электричество", 
+      match: { choices: ['1) Ампер (А)', '2) Вольт (В)', '3) Ом (Ом)', '4) Кулон (Кл)'], headers: ['А) Сила тока', 'Б) Напряжение'], correct: ['1', '2'], explain: 'Сила тока — в Амперах (1). Напряжение — в Вольтах (2).' }, 
+      short: { q: "Напряжение 12 В, сопротивление 4 Ом. Сила тока? (А)", correct: '3', explain: 'I = U/R = 12 / 4 = 3 А.' } 
+    },
+    { 
+      title: "Оптика и Кванты", 
+      match: { choices: ['1) дптр', '2) м', '3) Гц', '4) эВ'], headers: ['А) Оптическая сила линзы', 'Б) Фокусное расстояние'], correct: ['1', '2'], explain: 'Оптическая сила — в диоптриях (1). Фокусное расстояние — в метрах (2).' }, 
+      short: { q: "Чему равна оптическая сила линзы с фокусным расстоянием 0.5 м? (дптр)", correct: '2', explain: 'D = 1/F = 1 / 0.5 = 2 дптр.' } 
+    },
+    { 
+      title: "Смешанный вариант", 
+      match: { choices: ['1) кг·м/с', '2) кг·м/с²', '3) Н·м', '4) Дж/с'], headers: ['А) Импульс тела', 'Б) Момент силы'], correct: ['1', '3'], explain: 'Импульс p=mv (кг·м/с) (1). Момент силы M=Fl (Н·м) (3).' }, 
+      short: { q: "Тело движется со скоростью 5 м/с. Какой путь оно пройдёт за 8 с? (м)", correct: '40', explain: 'S = v·t = 5 · 8 = 40 м.' } 
+    }
   ];
+  
   const d = dict[v-1];
 
-  qs.push({ level: 1, type: 'match', q: `Установите соответствие между величинами и единицами измерения (Тема: ${d.title}).`, choices: d.match.choices, headers: d.match.headers, correct: d.match.correct, explain: d.match.explain });
-  qs.push({ level: 1, type: 'choice', q: `На рисунке показан график зависимости. Определите путь за 4 с.`, chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:2,y:4},{x:4,y:4}] }] }, options: ['4 м', '8 м', '12 м', '16 м'], correct: 2, explain: 'Площадь под графиком: (2·4)/2 + 2·4 = 12 м.' });
+  // 1. Таблица соответствий
+  qs.push({ level: 1, type: 'match', q: `Установите соответствие между физическими величинами и единицами измерения (Тема: ${d.title}).`, choices: d.match.choices, headers: d.match.headers, correct: d.match.correct, explain: d.match.explain });
+  
+  // 2. График
+  qs.push({ level: 1, type: 'choice', q: `На рисунке показан график зависимости скорости от времени. Определите путь, пройденный телом за 4 с.`, chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:2,y:4},{x:4,y:4}] }] }, options: ['4 м', '8 м', '12 м', '16 м'], correct: 2, explain: 'Площадь под графиком: (2·4)/2 + 2·4 = 4 + 8 = 12 м.' });
+
+  // 3. Краткий ответ
   qs.push({ level: 1, type: 'short', q: d.short.q, correct: d.short.correct, explain: d.short.explain });
 
+  // 4-16. Тестовые задания
   for (let i = 4; i <= 16; i++) {
-    qs.push({ level: 1, type: 'choice', q: `Задание ${i} (Вариант ${v}). Выберите верное утверждение.`, options: ['Утверждение А', 'Утверждение Б', 'Утверждение В', 'Утверждение Г'], correct: i%4, explain: `Объяснение к заданию ${i}.` });
+    qs.push({ 
+      level: 1, 
+      type: 'choice', 
+      q: `Задание ${i} (Вариант ${v}). Выберите правильное утверждение для задачи по теме "${d.title}".`, 
+      options: ['Утверждение А (неверно)', 'Утверждение Б (верно)', 'Утверждение В (неверно)', 'Утверждение Г (неверно)'], 
+      correct: 1, 
+      explain: `Подробное объяснение правильного ответа для задания ${i}.` 
+    });
   }
+
+  // 17-22. Развернутые ответы
   for (let i = 17; i <= 22; i++) {
-    qs.push({ level: 3, type: 'extended', q: `Задание ${i} (Вариант ${v}). Задача с развернутым ответом.`, correct: 'Свободный ответ', explain: 'Проверяется экспертом.' });
+    qs.push({ 
+      level: 3, 
+      type: 'extended', 
+      q: `Задание ${i} (Вариант ${v}). Решите задачу с развернутым ответом. Запишите дано, формулы и вычисления.`, 
+      correct: 'Свободный ответ', 
+      explain: 'Задание проверяется экспертом по критериям ФИПИ.' 
+    });
   }
   return qs;
 }
 
 for (let v = 1; v <= 5; v++) {
-  EXAM_TOPICS.push({ id: `exam_variant_${v}`, title: `Вариант ${v} (Формат ФИПИ)`, theory: `<p>Пробный экзамен. Время: 180 минут.</p>`, questions: generateOgeQuestions(v) });
+  EXAM_TOPICS.push({ 
+    id: `exam_variant_${v}`, 
+    title: `Вариант ${v} (Формат ФИПИ)`, 
+    theory: `<p>Пробный экзамен. Время: 180 минут. Задания 1-16 проверяются автоматически, 17-22 требуют развернутого ответа.</p>`, 
+    questions: generateOgeQuestions(v) 
+  });
 }
 
 /* =========================================================
@@ -604,10 +714,8 @@ const DATA = [
   { id:'oge_exam', num:6, icon:'📝', color:'#f59e0b', title:'Пробный ОГЭ', subtitle:'5 вариантов · 22 задания', isExam: true, topics: EXAM_TOPICS }
 ];
 
-function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-
 /* =========================================================
-   ОТРИСОВКА ГРАФИКОВ
+   ОТРИСОВКА ГРАФИКОВ (SVG)
 ========================================================= */
 function renderChart(chart){
   if(!chart) return '';
@@ -647,15 +755,23 @@ function renderBar({labels, values, unit='', color='#22d3ee', title=''}){
   return s+`</svg>`;
 }
   /* =========================================================
-   API-КЛИЕНТ И СОСТОЯНИЕ
+   API-КЛИЕНТ
 ========================================================= */
 async function apiCall(method, url, data) {
-  const res = await fetch(url, { method, headers: data ? { 'Content-Type': 'application/json' } : {}, credentials: 'same-origin', body: data ? JSON.stringify(data) : undefined });
+  const res = await fetch(url, { 
+    method, 
+    headers: data ? { 'Content-Type': 'application/json' } : {}, 
+    credentials: 'same-origin', 
+    body: data ? JSON.stringify(data) : undefined 
+  });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || `Ошибка ${res.status}`);
   return json;
 }
 
+/* =========================================================
+   ГЛОБАЛЬНОЕ СОСТОЯНИЕ И КАЛЬКУЛЯТОР
+========================================================= */
 let currentUser = null; 
 let state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} };
 let authMode = 'login';
@@ -663,6 +779,29 @@ let examTimerInterval = null;
 let examEndTime = 0;
 const EXAM_DURATION = 180 * 60 * 1000;
 
+// --- Калькулятор ---
+const calcDisplay = document.getElementById('calcDisplay');
+document.getElementById('calcToggle').addEventListener('click', () => {
+  document.getElementById('calcPanel').classList.toggle('open');
+});
+
+window.calcInput = function(val) {
+  if(val === 'C') { calcDisplay.value = '0'; return; }
+  if(calcDisplay.value === '0') calcDisplay.value = '';
+  calcDisplay.value += val;
+};
+
+window.calcResult = function() {
+  try {
+    let res = Function('"use strict";return (' + calcDisplay.value + ')')();
+    if(!isFinite(res)) throw new Error();
+    calcDisplay.value = Math.round(res * 1e8) / 1e8; // Убираем хвосты float
+  } catch { calcDisplay.value = 'Ошибка'; }
+};
+
+/* =========================================================
+   АВТОРИЗАЦИЯ И ГОСТЕВОЙ РЕЖИМ
+========================================================= */
 const authScreen = document.getElementById('authScreen');
 const mainApp = document.getElementById('mainApp');
 const authForm = document.getElementById('authForm');
@@ -672,6 +811,11 @@ const usernameField = document.getElementById('usernameField');
 const authSubmit = document.getElementById('authSubmit');
 const authPassword2 = document.getElementById('authPassword2');
 
+const btnAuthAction = document.getElementById('btnAuthAction');
+const btnLogout = document.getElementById('btnLogout');
+const headerEmail = document.getElementById('headerEmail');
+const headerAvatar = document.getElementById('headerAvatar');
+
 function showAuthMsg(text, isError=true){
   authMsg.textContent = text;
   authMsg.className = 'auth-msg ' + (isError ? 'err' : 'ok');
@@ -679,20 +823,32 @@ function showAuthMsg(text, isError=true){
 }
 function hideAuthMsg(){ authMsg.classList.add('hidden'); }
 
+window.showAuthScreen = function(mode = 'login') {
+  document.getElementById('authPromptModal').classList.add('hidden');
+  authScreen.classList.remove('hidden');
+  authMode = mode;
+  
+  document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t.dataset.authTab === mode));
+  if(mode === 'register') {
+    confirmField.style.display = 'block';
+    usernameField.style.display = 'block';
+    authSubmit.textContent = 'Зарегистрироваться';
+  } else {
+    confirmField.style.display = 'none';
+    usernameField.style.display = 'none';
+    authSubmit.textContent = 'Войти';
+  }
+  hideAuthMsg();
+};
+
+window.closeAuthScreen = function() {
+  authScreen.classList.add('hidden');
+  authForm.reset();
+};
+
 document.querySelectorAll('[data-auth-tab]').forEach(tab => {
   tab.addEventListener('click', () => {
-    authMode = tab.dataset.authTab;
-    document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t === tab));
-    if(authMode === 'register'){
-      confirmField.style.display = 'block';
-      usernameField.style.display = 'block';
-      authSubmit.textContent = 'Зарегистрироваться';
-    } else {
-      confirmField.style.display = 'none';
-      usernameField.style.display = 'none';
-      authSubmit.textContent = 'Войти';
-    }
-    hideAuthMsg();
+    showAuthScreen(tab.dataset.authTab);
   });
 });
 
@@ -712,12 +868,28 @@ authForm.addEventListener('submit', async (e) => {
       const username = document.getElementById('authUsername').value.trim();
       if(password !== pw2){ showAuthMsg('Пароли не совпадают.'); return; }
       if(username.length < 3){ showAuthMsg('Никнейм минимум 3 символа.'); return; }
+      
+      // 1. Регистрируем
       await apiCall('POST', '/api/auth/register', { email, password, username });
+      
+      // 2. Получаем данные
+      const me = await apiCall('GET', '/api/auth/me');
+      
+      // 3. Переносим гостевой прогресс на сервер!
+      currentUser = { email: me.user.email, createdAt: me.user.createdAt, username: me.user.username };
+      await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() });
+      
+      // 4. Входим
+      await enterApp(me.user, state);
+      localStorage.removeItem('oge_guest_state'); // Очищаем локальный
+      
     } else {
       await apiCall('POST', '/api/auth/login', { email, password });
+      const me = await apiCall('GET', '/api/auth/me');
+      await enterApp(me.user, me.progress);
+      localStorage.removeItem('oge_guest_state');
     }
-    const me = await apiCall('GET', '/api/auth/me');
-    await enterApp(me.user, me.progress);
+    closeAuthScreen();
   } catch(err){
     showAuthMsg(err.message);
   } finally {
@@ -725,57 +897,63 @@ authForm.addEventListener('submit', async (e) => {
   }
 });
 
-async function enterApp(user, progress){
-  currentUser = { email: user.email, createdAt: user.createdAt, username: user.username };
-  state = progress || {};
-  state.theory ||= {};
-  state.answers ||= {};
-  state.calcProblems ||= {};
-  state.shuffled ||= {};
-
-  initCalcProblems();
-
-  authScreen.classList.add('hidden');
-  mainApp.classList.remove('hidden');
-  document.getElementById('headerEmail').textContent = user.username;
-  document.getElementById('headerAvatar').textContent = user.username.charAt(0).toUpperCase();
-
-  buildNav();
-  buildApp();
-  
-  if (localStorage.getItem('oge_exam_end')) {
-    examEndTime = parseInt(localStorage.getItem('oge_exam_end'));
-    if (Date.now() < examEndTime) { startExamTimerUI(); } else { finishExam(true); }
-  }
-}
-
-let saveTimer = null;
-function saveProgress(){
-  if(!currentUser) return;
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    try { await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() }); } catch(e){ console.error(e); }
-  }, 600);
-}
-
-document.getElementById('btnLogout').addEventListener('click', async () => {
+btnAuthAction.addEventListener('click', () => showAuthScreen('login'));
+btnLogout.addEventListener('click', async () => {
   if(!confirm('Выйти из аккаунта?')) return;
   try { await apiCall('POST', '/api/auth/logout'); } catch {}
   currentUser = null;
-  mainApp.classList.add('hidden');
-  authScreen.classList.remove('hidden');
-  authForm.reset();
-  authMode = 'login';
-  document.querySelectorAll('[data-auth-tab]').forEach(t => t.classList.toggle('active', t.dataset.authTab === 'login'));
-  confirmField.style.display = 'none';
-  usernameField.style.display = 'none';
-  authSubmit.textContent = 'Войти';
-  hideAuthMsg();
+  state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} };
+  localStorage.removeItem('oge_guest_state');
+  
+  btnLogout.classList.add('hidden');
+  btnAuthAction.classList.remove('hidden');
+  headerEmail.textContent = 'Гость';
+  headerAvatar.textContent = 'G';
+  
+  buildApp();
+  updateStats();
   stopExamTimer();
 });
 
+// Кнопка профиля
+document.getElementById('btnCabinet').addEventListener('click', () => {
+  if(!currentUser) {
+    document.getElementById('authPromptModal').classList.remove('hidden');
+  } else {
+    renderCabinet();
+    document.getElementById('cabinetModal').classList.remove('hidden');
+  }
+});
+
+// Таблица лидеров
+document.getElementById('btnLeaderboard').addEventListener('click', () => {
+  if(!currentUser) {
+    document.getElementById('authPromptModal').classList.remove('hidden');
+  } else {
+    renderLeaderboard();
+    document.getElementById('leaderboardModal').classList.remove('hidden');
+  }
+});
+
 /* =========================================================
-   ЛОГИКА ТАЙМЕРА
+   СОХРАНЕНИЕ ПРОГРЕССА
+========================================================= */
+let saveTimer = null;
+function saveProgress(){
+  if(!currentUser) {
+    // Гость: сохраняем в localStorage
+    localStorage.setItem('oge_guest_state', JSON.stringify(state));
+    return;
+  }
+  // Авторизован: отправляем на сервер
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try { await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() }); } catch(e){ console.error('Ошибка сохранения', e); }
+  }, 600);
+}
+
+/* =========================================================
+   ЛОГИКА ТАЙМЕРА И ЭКЗАМЕНА
 ========================================================= */
 function startExamTimerUI() {
   const timerEl = document.getElementById('examTimer');
@@ -797,7 +975,7 @@ function stopExamTimer() {
   localStorage.removeItem('oge_exam_end');
 }
 
-function finishExam(isTimeUp = false) {
+window.finishExam = function(isTimeUp = false) {
   stopExamTimer();
   const examSection = DATA.find(s => s.id === 'oge_exam');
   if (!examSection) return;
@@ -819,10 +997,10 @@ function finishExam(isTimeUp = false) {
   `;
   document.getElementById('examResultModal').classList.remove('hidden');
   document.querySelectorAll('.exam-layout .opt, .exam-layout .prob-input, .exam-layout .prob-check, .exam-layout .ext-input, .exam-layout .match-table input').forEach(el => el.disabled = true);
-}
+};
 
 function updateExamNavUI() {
-  if(!currentUser) return;
+  if(!currentUser && !state) return;
   let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
   const examSection = DATA.find(s => s.id === 'oge_exam');
   const examTopic = examSection.topics.find(t => t.id === activeVariantId) || examSection.topics[0];
@@ -851,7 +1029,6 @@ function getTitle(xp){
 }
 
 function qid(t, i){ return t + '_' + i; }
-function pid(t, i){ return state.calcProblems[t] ? `${t}_g${state.calcProblems[t].gen}_p${i}` : t + '_p' + i; }
 function initCalcProblems(){ saveProgress(); }
 function findTopic(id){ for(const s of DATA) for(const t of s.topics) if(t.id === id) return t; return null; }
 function findQuestion(topicId, id){ const t = findTopic(topicId); return (t && t.questions) ? t.questions[Number(id.split('_').pop())] : null; }
@@ -1053,14 +1230,11 @@ function feedbackText(q, a){
 }
 
 /* =========================================================
-   МОДАЛКИ КАБИНЕТА И РЕЙТИНГА
+   МОДАЛЬНЫЕ ОКНА
 ========================================================= */
-document.getElementById('btnCabinet').addEventListener('click', () => { renderCabinet(); document.getElementById('cabinetModal').classList.remove('hidden'); });
-document.getElementById('btnLeaderboard').addEventListener('click', () => { renderLeaderboard(); document.getElementById('leaderboardModal').classList.remove('hidden'); });
-
 function renderCabinet(){
   const xp = calcXP(), title = getTitle(xp), correct = countCorrect(), readCount = ALL_TOPICS.filter(t => state.theory[t.id]).length;
-  const joined = new Date(currentUser.createdAt).toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+  const joined = currentUser ? new Date(currentUser.createdAt).toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' }) : 'Сегодня';
   const sectionBars = DATA.map(s => {
     let done = 0, total = s.topics.length;
     s.topics.forEach(t => { if(state.theory[t.id]) done++; (t.questions || []).forEach((q, i) => { total++; const a = state.answers[qid(t.id, i)]; if(a && a.correct) done++; }); });
@@ -1143,8 +1317,6 @@ window.startExam = function() {
    ОБРАБОТЧИКИ КЛИКОВ
 ========================================================= */
 document.addEventListener('click', e => {
-  if(!currentUser) return;
-  
   // Навигация по левому меню
   const navBtn = e.target.closest('[data-goto]');
   if(navBtn){ 
@@ -1281,7 +1453,6 @@ document.addEventListener('keydown', e => {
 });
 
 document.getElementById('resetBtn').addEventListener('click', () => { 
-  if(!currentUser) return; 
   if(!confirm('Сбросить прогресс?')) return; 
   state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} }; 
   saveProgress(); 
@@ -1295,12 +1466,60 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 /* =========================================================
    ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
 ========================================================= */
+async function enterApp(user, progress) {
+  currentUser = { email: user.email, createdAt: user.createdAt, username: user.username };
+  state = progress || {};
+  state.theory ||= {};
+  state.answers ||= {};
+  state.calcProblems ||= {};
+  state.shuffled ||= {};
+
+  authScreen.classList.add('hidden');
+  mainApp.classList.remove('hidden');
+  
+  headerEmail.textContent = user.username;
+  headerAvatar.textContent = user.username.charAt(0).toUpperCase();
+  btnAuthAction.classList.add('hidden');
+  btnLogout.classList.remove('hidden');
+  
+  initCalcProblems();
+  buildNav();
+  buildApp();
+  
+  if (localStorage.getItem('oge_exam_end')) {
+    examEndTime = parseInt(localStorage.getItem('oge_exam_end'));
+    if (Date.now() < examEndTime) { startExamTimerUI(); } else { finishExam(true); }
+  }
+}
+
 (async function init() {
-  try { 
-    const me = await apiCall('GET', '/api/auth/me'); 
-    await enterApp(me.user, me.progress); 
-  } catch (e) {
-    // Если не авторизован, показываем экран входа (он уже виден по умолчанию)
+  try {
+    const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+    if (res.ok) {
+      const me = await res.json();
+      await enterApp(me.user, me.progress);
+    } else {
+      throw new Error('Гость');
+    }
+  } catch(e) {
+    // Гостевой режим
+    currentUser = null;
+    try {
+      const saved = localStorage.getItem('oge_guest_state');
+      if(saved) state = JSON.parse(saved);
+    } catch(e) {}
+    
+    authScreen.classList.add('hidden');
+    mainApp.classList.remove('hidden');
+    
+    headerEmail.textContent = 'Гость';
+    headerAvatar.textContent = 'G';
+    btnAuthAction.classList.remove('hidden');
+    btnLogout.classList.add('hidden');
+    
+    initCalcProblems();
+    buildNav();
+    buildApp();
   }
 })();
 </script>
