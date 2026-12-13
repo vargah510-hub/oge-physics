@@ -29,6 +29,7 @@ body{
 }
 .hidden{display:none !important}
 
+/* Фон с формулами */
 .bg-formulas{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
 .bg-formulas span{position:absolute; font-family:'Courier New',monospace; font-weight:700; color:rgba(34,211,238,.055); user-select:none; white-space:nowrap}
 .bg-formulas span:nth-child(1){top:12%; left:4%;  font-size:72px; transform:rotate(-8deg)}
@@ -82,6 +83,8 @@ body{
 .auth-msg{margin-top:12px; padding:10px 14px; border-radius:9px; font-size:13px; line-height:1.5}
 .auth-msg.err{background:rgba(248,113,113,.1); border-left:3px solid var(--red); color:#fecaca}
 .auth-msg.ok{background:rgba(52,211,153,.1); border-left:3px solid var(--green); color:#bbf7d0}
+.link-btn{background:none; border:none; color:var(--cyan); cursor:pointer; font-size:12.5px; text-decoration:underline; margin-top:12px; font-family:inherit; display:block; width:100%; text-align:center;}
+.link-btn:hover{color:#7dd3fc;}
 
 /* ============= TOPBAR ============= */
 .topbar{
@@ -174,7 +177,7 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .exam-sidebar { position: sticky; top: 90px; background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-height: calc(100vh - 110px); overflow-y: auto; }
 .exam-sidebar-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; display: flex; justify-content: space-between; }
 .exam-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px; }
-.exam-nav-btn { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; transition: .18s; }
+.exam-nav-btn { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; transition: .18s; font-family: inherit;}
 .exam-nav-btn:hover { border-color: var(--amber); background: rgba(245,158,11,.15); }
 .exam-nav-btn.answered { background: rgba(52,211,153,.15); border-color: var(--green); color: #a7f3d0; }
 .exam-nav-btn.active { box-shadow: 0 0 10px rgba(245,158,11,.5); border-color: var(--amber); background: rgba(245,158,11,.2); }
@@ -186,6 +189,15 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .tab.active{background:color-mix(in srgb,var(--accent) 16%, transparent); color:#fff; border-color:var(--accent)}
 .panel{display:none}
 .panel.active{display:block}
+
+/* ИСПРАВЛЕНИЕ БЕЛЫХ КНОПОК ФИЛЬТРОВ */
+.filter{
+  padding:8px 18px; border-radius:999px; font-size:13.5px; cursor:pointer; font-family:inherit;
+  background: rgba(255,255,255,.05) !important; border:1px solid var(--line) !important; 
+  color: var(--text) !important; transition:.18s; display: inline-flex; align-items: center; justify-content: center;
+}
+.filter:hover{ background: rgba(255,255,255,.1) !important; border-color: var(--cyan) !important; }
+.filter.active{ background: rgba(34,211,238,.15) !important; border-color: var(--cyan) !important; color: #a5f3fc !important; font-weight: 600; }
 
 .topic{border:1px solid var(--line); border-radius:12px; margin-bottom:12px; background:rgba(255,255,255,.02); overflow:hidden}
 .topic:hover{border-color:color-mix(in srgb,var(--accent) 50%, transparent)}
@@ -245,9 +257,11 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .fb-ok{background:rgba(52,211,153,.1); border-left:4px solid var(--green); color:#bbf7d0}
 .fb-no{background:rgba(248,113,113,.1); border-left:4px solid var(--red); color:#fecaca}
 
+/* Скрываем правильные ответы во время экзамена */
 .exam-mode .q-feedback { display: none !important; }
 .exam-mode .opt.correct, .exam-mode .opt.wrong { background:rgba(255,255,255,.03); border-color:var(--line); color:var(--text); }
 .exam-mode .opt.selected { background:rgba(245, 158, 11, 0.2); border-color: #f59e0b; font-weight: 600; }
+.exam-mode .btn-retry { display: none !important; }
 
 .btn-retry{margin-top:12px; padding:10px 20px; border-radius:10px; cursor:pointer; font-size:13px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.45); color:#fcd34d; font-family:inherit}
 
@@ -302,7 +316,7 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
       </div>
     </div>
 
-    <div class="auth-tabs">
+    <div class="auth-tabs" id="authTabs">
       <button class="auth-tab active" data-auth-tab="login">Вход</button>
       <button class="auth-tab" data-auth-tab="register">Регистрация</button>
     </div>
@@ -325,9 +339,39 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
         <input type="password" id="authPassword" class="auth-input" placeholder="Минимум 8 символов" required minlength="8" autocomplete="current-password">
       </div>
       <button type="submit" class="auth-btn" id="authSubmit">Войти</button>
+      <button type="button" class="link-btn hidden" id="btnForgotPassword" onclick="showForgotModal()">Забыли пароль?</button>
       <div class="auth-msg hidden" id="authMsg"></div>
       <button type="button" class="btn-icon" style="width: 100%; margin-top: 16px; background: transparent;" onclick="closeAuthScreen()">Продолжить как гость</button>
     </form>
+  </div>
+</div>
+
+<!-- МОДАЛКА ВОССТАНОВЛЕНИЯ ПАРОЛЯ (Запрос email) -->
+<div class="modal-overlay hidden" id="forgotModal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-head"><h2>Восстановление пароля</h2><button class="modal-close" data-close="forgotModal">×</button></div>
+    <div class="modal-body">
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Введите свой email, и мы отправим ссылку для сброса пароля.</p>
+      <div class="auth-field">
+        <input type="email" id="forgotEmail" class="auth-input" placeholder="you@example.com">
+      </div>
+      <button class="auth-btn" onclick="submitForgot()" id="btnSubmitForgot">Отправить ссылку</button>
+      <button class="link-btn" style="margin-top:16px;" onclick="document.getElementById('forgotModal').classList.add('hidden')">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА СБРОСА ПАРОЛЯ (Ввод нового) -->
+<div class="modal-overlay hidden" id="resetModal">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-head"><h2>Новый пароль</h2><button class="modal-close" data-close="resetModal">×</button></div>
+    <div class="modal-body">
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Придумайте новый надежный пароль.</p>
+      <div class="auth-field">
+        <input type="password" id="resetNewPassword" class="auth-input" placeholder="Минимум 8 символов">
+      </div>
+      <button class="auth-btn" onclick="submitReset()" id="btnSubmitReset">Сменить пароль</button>
+    </div>
   </div>
 </div>
 
@@ -713,8 +757,7 @@ const DATA = [
   },
   { id:'oge_exam', num:6, icon:'📝', color:'#f59e0b', title:'Пробный ОГЭ', subtitle:'5 вариантов · 22 задания', isExam: true, topics: EXAM_TOPICS }
 ];
-
-/* =========================================================
+  /* =========================================================
    ОТРИСОВКА ГРАФИКОВ (SVG)
 ========================================================= */
 function renderChart(chart){
@@ -723,6 +766,7 @@ function renderChart(chart){
   if(chart.type === 'bar') return renderBar(chart);
   return '';
 }
+
 function renderLine({series, xLabel='', yLabel='', title=''}){
   const W=440, H=300, padL=55, padR=20, padT=title?42:25, padB=60;
   const iW=W-padL-padR, iH=H-padT-padB;
@@ -742,6 +786,7 @@ function renderLine({series, xLabel='', yLabel='', title=''}){
   if(yLabel) s+=`<text x="16" y="${padT+iH/2}" text-anchor="middle" fill="#8b9bb4" font-size="11" transform="rotate(-90 16 ${padT+iH/2})">${yLabel}</text>`;
   return s+`</svg>`;
 }
+
 function renderBar({labels, values, unit='', color='#22d3ee', title=''}){
   const W=440, H=280, padL=55, padR=20, padT=title?42:25, padB=55;
   const iW=W-padL-padR, iH=H-padT-padB, maxV=Math.max(...values,1), sc=iH/maxV;
@@ -754,8 +799,9 @@ function renderBar({labels, values, unit='', color='#22d3ee', title=''}){
   values.forEach((v,i)=>{ const x=padL+i*gap+(gap-barW)/2, h=v*sc, y=padT+iH-h; s+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${color}" opacity="0.78" rx="3"/><text x="${x+barW/2}" y="${y-6}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">${v}${unit}</text><text x="${x+barW/2}" y="${padT+iH+18}" text-anchor="middle" fill="#8b9bb4" font-size="10.5">${labels[i]}</text>`; });
   return s+`</svg>`;
 }
-  /* =========================================================
-   API-КЛИЕНТ
+
+/* =========================================================
+   API-КЛИЕНТ И СОСТОЯНИЕ
 ========================================================= */
 async function apiCall(method, url, data) {
   const res = await fetch(url, { 
@@ -769,17 +815,31 @@ async function apiCall(method, url, data) {
   return json;
 }
 
-/* =========================================================
-   ГЛОБАЛЬНОЕ СОСТОЯНИЕ И КАЛЬКУЛЯТОР
-========================================================= */
 let currentUser = null; 
 let state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} };
 let authMode = 'login';
 let examTimerInterval = null;
 let examEndTime = 0;
+let examActive = false; // Флаг, идет ли экзамен прямо сейчас
 const EXAM_DURATION = 180 * 60 * 1000;
 
-// --- Калькулятор ---
+const authScreen = document.getElementById('authScreen');
+const mainApp = document.getElementById('mainApp');
+const authForm = document.getElementById('authForm');
+const authMsg = document.getElementById('authMsg');
+const confirmField = document.getElementById('confirmField');
+const usernameField = document.getElementById('usernameField');
+const authSubmit = document.getElementById('authSubmit');
+const authPassword2 = document.getElementById('authPassword2');
+
+const btnAuthAction = document.getElementById('btnAuthAction');
+const btnLogout = document.getElementById('btnLogout');
+const headerEmail = document.getElementById('headerEmail');
+const headerAvatar = document.getElementById('headerAvatar');
+
+/* =========================================================
+   ЛОГИКА КАЛЬКУЛЯТОРА
+========================================================= */
 const calcDisplay = document.getElementById('calcDisplay');
 document.getElementById('calcToggle').addEventListener('click', () => {
   document.getElementById('calcPanel').classList.toggle('open');
@@ -795,27 +855,13 @@ window.calcResult = function() {
   try {
     let res = Function('"use strict";return (' + calcDisplay.value + ')')();
     if(!isFinite(res)) throw new Error();
-    calcDisplay.value = Math.round(res * 1e8) / 1e8; // Убираем хвосты float
+    calcDisplay.value = Math.round(res * 1e8) / 1e8;
   } catch { calcDisplay.value = 'Ошибка'; }
 };
 
 /* =========================================================
-   АВТОРИЗАЦИЯ И ГОСТЕВОЙ РЕЖИМ
+   АВТОРИЗАЦИЯ, ГОСТЕВОЙ РЕЖИМ, ВОССТАНОВЛЕНИЕ ПАРОЛЯ
 ========================================================= */
-const authScreen = document.getElementById('authScreen');
-const mainApp = document.getElementById('mainApp');
-const authForm = document.getElementById('authForm');
-const authMsg = document.getElementById('authMsg');
-const confirmField = document.getElementById('confirmField');
-const usernameField = document.getElementById('usernameField');
-const authSubmit = document.getElementById('authSubmit');
-const authPassword2 = document.getElementById('authPassword2');
-
-const btnAuthAction = document.getElementById('btnAuthAction');
-const btnLogout = document.getElementById('btnLogout');
-const headerEmail = document.getElementById('headerEmail');
-const headerAvatar = document.getElementById('headerAvatar');
-
 function showAuthMsg(text, isError=true){
   authMsg.textContent = text;
   authMsg.className = 'auth-msg ' + (isError ? 'err' : 'ok');
@@ -833,10 +879,12 @@ window.showAuthScreen = function(mode = 'login') {
     confirmField.style.display = 'block';
     usernameField.style.display = 'block';
     authSubmit.textContent = 'Зарегистрироваться';
+    document.getElementById('btnForgotPassword').classList.add('hidden');
   } else {
     confirmField.style.display = 'none';
     usernameField.style.display = 'none';
     authSubmit.textContent = 'Войти';
+    document.getElementById('btnForgotPassword').classList.remove('hidden');
   }
   hideAuthMsg();
 };
@@ -847,9 +895,7 @@ window.closeAuthScreen = function() {
 };
 
 document.querySelectorAll('[data-auth-tab]').forEach(tab => {
-  tab.addEventListener('click', () => {
-    showAuthScreen(tab.dataset.authTab);
-  });
+  tab.addEventListener('click', () => showAuthScreen(tab.dataset.authTab));
 });
 
 authForm.addEventListener('submit', async (e) => {
@@ -868,21 +914,12 @@ authForm.addEventListener('submit', async (e) => {
       const username = document.getElementById('authUsername').value.trim();
       if(password !== pw2){ showAuthMsg('Пароли не совпадают.'); return; }
       if(username.length < 3){ showAuthMsg('Никнейм минимум 3 символа.'); return; }
-      
-      // 1. Регистрируем
       await apiCall('POST', '/api/auth/register', { email, password, username });
-      
-      // 2. Получаем данные
       const me = await apiCall('GET', '/api/auth/me');
-      
-      // 3. Переносим гостевой прогресс на сервер!
       currentUser = { email: me.user.email, createdAt: me.user.createdAt, username: me.user.username };
       await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() });
-      
-      // 4. Входим
       await enterApp(me.user, state);
-      localStorage.removeItem('oge_guest_state'); // Очищаем локальный
-      
+      localStorage.removeItem('oge_guest_state');
     } else {
       await apiCall('POST', '/api/auth/login', { email, password });
       const me = await apiCall('GET', '/api/auth/me');
@@ -897,6 +934,41 @@ authForm.addEventListener('submit', async (e) => {
   }
 });
 
+// Модалка "Забыли пароль"
+window.showForgotModal = function() {
+  document.getElementById('forgotModal').classList.remove('hidden');
+};
+window.submitForgot = async function() {
+  const email = document.getElementById('forgotEmail').value.trim();
+  if(!email) return alert('Введите email');
+  const btn = document.getElementById('btnSubmitForgot');
+  btn.disabled = true; btn.textContent = 'Отправка...';
+  try {
+    await apiCall('POST', '/api/auth/forgot-password', { email });
+    alert('Если аккаунт существует, ссылка для сброса отправлена на почту (или выведена в логи сервера).');
+    document.getElementById('forgotModal').classList.add('hidden');
+  } catch(e) { alert(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Отправить ссылку'; }
+};
+
+// Модалка сброса пароля (из ссылки)
+window.submitReset = async function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('reset_token');
+  const newPassword = document.getElementById('resetNewPassword').value;
+  if(!token || newPassword.length < 8) return alert('Пароль минимум 8 символов');
+  const btn = document.getElementById('btnSubmitReset');
+  btn.disabled = true; btn.textContent = 'Смена...';
+  try {
+    await apiCall('POST', '/api/auth/reset-password', { token, newPassword });
+    alert('Пароль успешно изменен! Теперь вы можете войти.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+    document.getElementById('resetModal').classList.add('hidden');
+    showAuthScreen('login');
+  } catch(e) { alert(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Сменить пароль'; }
+};
+
 btnAuthAction.addEventListener('click', () => showAuthScreen('login'));
 btnLogout.addEventListener('click', async () => {
   if(!confirm('Выйти из аккаунта?')) return;
@@ -904,35 +976,23 @@ btnLogout.addEventListener('click', async () => {
   currentUser = null;
   state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} };
   localStorage.removeItem('oge_guest_state');
-  
   btnLogout.classList.add('hidden');
   btnAuthAction.classList.remove('hidden');
   headerEmail.textContent = 'Гость';
   headerAvatar.textContent = 'G';
-  
   buildApp();
   updateStats();
   stopExamTimer();
 });
 
-// Кнопка профиля
 document.getElementById('btnCabinet').addEventListener('click', () => {
-  if(!currentUser) {
-    document.getElementById('authPromptModal').classList.remove('hidden');
-  } else {
-    renderCabinet();
-    document.getElementById('cabinetModal').classList.remove('hidden');
-  }
+  if(!currentUser) { document.getElementById('authPromptModal').classList.remove('hidden'); }
+  else { renderCabinet(); document.getElementById('cabinetModal').classList.remove('hidden'); }
 });
 
-// Таблица лидеров
 document.getElementById('btnLeaderboard').addEventListener('click', () => {
-  if(!currentUser) {
-    document.getElementById('authPromptModal').classList.remove('hidden');
-  } else {
-    renderLeaderboard();
-    document.getElementById('leaderboardModal').classList.remove('hidden');
-  }
+  if(!currentUser) { document.getElementById('authPromptModal').classList.remove('hidden'); }
+  else { renderLeaderboard(); document.getElementById('leaderboardModal').classList.remove('hidden'); }
 });
 
 /* =========================================================
@@ -941,83 +1001,17 @@ document.getElementById('btnLeaderboard').addEventListener('click', () => {
 let saveTimer = null;
 function saveProgress(){
   if(!currentUser) {
-    // Гость: сохраняем в localStorage
     localStorage.setItem('oge_guest_state', JSON.stringify(state));
     return;
   }
-  // Авторизован: отправляем на сервер
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
-    try { await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() }); } catch(e){ console.error('Ошибка сохранения', e); }
+    try { await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() }); } catch(e){ console.error(e); }
   }, 600);
 }
 
 /* =========================================================
-   ЛОГИКА ТАЙМЕРА И ЭКЗАМЕНА
-========================================================= */
-function startExamTimerUI() {
-  const timerEl = document.getElementById('examTimer');
-  timerEl.classList.remove('hidden');
-  document.body.classList.add('exam-mode');
-  if (examTimerInterval) clearInterval(examTimerInterval);
-  examTimerInterval = setInterval(() => {
-    const diff = examEndTime - Date.now();
-    if (diff <= 0) { finishExam(false); return; }
-    const m = Math.floor(diff / 60000), s = Math.floor((diff % 60000) / 1000);
-    document.getElementById('timerText').textContent = `${m}:${s.toString().padStart(2, '0')}`;
-  }, 1000);
-}
-
-function stopExamTimer() {
-  clearInterval(examTimerInterval);
-  document.getElementById('examTimer').classList.add('hidden');
-  document.body.classList.remove('exam-mode');
-  localStorage.removeItem('oge_exam_end');
-}
-
-window.finishExam = function(isTimeUp = false) {
-  stopExamTimer();
-  const examSection = DATA.find(s => s.id === 'oge_exam');
-  if (!examSection) return;
-  let score = 0, maxScore = 0, activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
-  const examTopic = examSection.topics.find(t => t.id === activeVariantId) || examSection.topics[0];
-
-  examTopic.questions.forEach((q, i) => {
-    if (q.type === 'extended') return;
-    maxScore++;
-    const a = state.answers[qid(examTopic.id, i)];
-    if (a && a.correct) score++;
-  });
-  
-  document.getElementById('examResultBody').innerHTML = `
-    <h3 style="font-size: 24px; color: var(--amber); margin-bottom: 10px;">${isTimeUp ? '⏰ Время вышло!' : '✅ Экзамен завершён!'}</h3>
-    <p style="font-size: 16px; margin-bottom: 20px;">Результат по автоматической части:</p>
-    <div style="font-size: 48px; font-weight: 800; color: var(--cyan); margin-bottom: 20px;">${score} <span style="font-size: 24px; color: var(--muted);">/ ${maxScore}</span></div>
-    <button class="auth-btn" onclick="document.getElementById('examResultModal').classList.add('hidden')">Закрыть</button>
-  `;
-  document.getElementById('examResultModal').classList.remove('hidden');
-  document.querySelectorAll('.exam-layout .opt, .exam-layout .prob-input, .exam-layout .prob-check, .exam-layout .ext-input, .exam-layout .match-table input').forEach(el => el.disabled = true);
-};
-
-function updateExamNavUI() {
-  if(!currentUser && !state) return;
-  let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
-  const examSection = DATA.find(s => s.id === 'oge_exam');
-  const examTopic = examSection.topics.find(t => t.id === activeVariantId) || examSection.topics[0];
-
-  let answeredCount = 0;
-  examTopic.questions.forEach((q, i) => {
-    const btn = document.getElementById(`nav-btn-${i}`);
-    if(!btn) return;
-    const a = state.answers[qid(examTopic.id, i)];
-    if (a) { btn.classList.add('answered'); answeredCount++; } else btn.classList.remove('answered');
-  });
-  const counterEl = document.querySelector('.exam-sidebar-title span:last-child');
-  if(counterEl) counterEl.textContent = `${answeredCount}/22`;
-}
-
-/* =========================================================
-   ПРОГРЕСС И РАНГИ
+   ПРОГРЕСС, РАНГИ И ЭКЗАМЕН
 ========================================================= */
 const ALL_TOPICS = DATA.flatMap(s => s.topics);
 
@@ -1085,7 +1079,7 @@ function updateStats(){
 }
 
 /* =========================================================
-   РЕНДЕР ИНТЕРФЕЙСА
+   ОТРИСОВКА ИНТЕРФЕЙСА
 ========================================================= */
 const app = document.getElementById('app');
 const nav = document.getElementById('sectionNav');
@@ -1109,42 +1103,49 @@ function sectionHTML(section){
   let innerContent = '';
 
   if (section.isExam) {
-    let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
-    const currentTopic = section.topics.find(t => t.id === activeVariantId) || section.topics[0];
-
-    let variantSelector = `<div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">`;
-    section.topics.forEach(t => {
-      let isActive = t.id === activeVariantId;
-      variantSelector += `<button class="filter ${isActive?'active':''}" onclick="changeExamVariant('${t.id}')" style="padding:10px 20px; font-size:14px;">${t.title}</button>`;
-    });
-    variantSelector += `</div>`;
-
-    let sidebarHTML = `
-    <div class="exam-sidebar">
-      <div class="exam-sidebar-title"><span>Задания</span><span style="color:var(--green)">0/22</span></div>
-      <div class="exam-nav-grid">${currentTopic.questions.map((q, i) => `<div class="exam-nav-btn" id="nav-btn-${i}" onclick="scrollToQuestion(${i})">${i+1}</div>`).join('')}</div>
-      <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--line);">
-        <button class="btn-icon" onclick="startExam()" style="width:100%; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; padding: 12px; font-size: 14px; margin-bottom:10px; justify-content:center;">Начать экзамен</button>
-        <button class="btn-icon" onclick="finishExam(false)" style="width:100%; background: rgba(248,113,113,.1); color: #fca5a5; border: 1px solid rgba(248,113,113,.4); padding: 12px; font-size: 14px; justify-content:center;">Завершить</button>
-      </div>
-    </div>`;
-
-    let questionsHTML = currentTopic.questions.map((q, i) => questionHTML(currentTopic, q, i)).join('');
-
-    innerContent = `
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
-        ${variantSelector}
-      </div>
-      <div class="exam-layout">
-        ${sidebarHTML}
-        <div class="exam-content">
-          <div style="margin-bottom: 24px; padding: 16px; border-radius: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; font-size: 14px;">
-            <b>⏱ Инструкция:</b> На выполнение работы отводится 180 минут. Ответы к заданиям 1–16 записывайте в виде цифр или чисел. Для заданий с таблицами соответствий заполните все пустые ячейки.
+    if (!examActive) {
+      // ЭКРАН ВЫБОРА ВАРИАНТА
+      innerContent = `
+        <div style="text-align: center; padding: 40px 20px;">
+          <h3 style="margin-bottom: 12px; font-size: 24px;">Выберите вариант для начала экзамена</h3>
+          <p style="color: var(--muted); margin-bottom: 30px;">После выбора варианта запустится таймер на 180 минут. Увидеть свои ошибки и баллы вы сможете только после завершения.</p>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+            ${section.topics.map((t, idx) => `
+              <button class="btn-icon" onclick="startExam('${t.id}')" style="padding: 20px 40px; font-size: 18px; background: rgba(245, 158, 11, 0.1); border-color: #f59e0b; color: #fcd34d;">
+                ${t.title}
+              </button>
+            `).join('')}
           </div>
-          ${questionsHTML}
         </div>
-      </div>
-    `;
+      `;
+    } else {
+      // ЭКРАН ПРОХОЖДЕНИЯ ЭКЗАМЕНА
+      let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
+      const currentTopic = section.topics.find(t => t.id === activeVariantId) || section.topics[0];
+
+      let sidebarHTML = `
+      <div class="exam-sidebar">
+        <div class="exam-sidebar-title"><span>Задания</span><span style="color:var(--green)">0/22</span></div>
+        <div class="exam-nav-grid">${currentTopic.questions.map((q, i) => `<div class="exam-nav-btn" id="nav-btn-${i}" onclick="scrollToQuestion(${i})">${i+1}</div>`).join('')}</div>
+        <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--line);">
+          <button class="btn-icon" onclick="finishExam(false)" style="width:100%; background: rgba(248,113,113,.15); color: #fca5a5; border: 1px solid rgba(248,113,113,.4); padding: 14px; font-size: 15px; font-weight: bold; justify-content:center;">Завершить экзамен</button>
+        </div>
+      </div>`;
+
+      let questionsHTML = currentTopic.questions.map((q, i) => questionHTML(currentTopic, q, i)).join('');
+
+      innerContent = `
+        <div class="exam-layout">
+          ${sidebarHTML}
+          <div class="exam-content">
+            <div style="margin-bottom: 24px; padding: 16px; border-radius: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; font-size: 14px;">
+              <b>⏱ Внимание:</b> Экзамен идет. Ответы к заданиям 1–16 записывайте в виде цифр или чисел. Для заданий с таблицами соответствий заполните все пустые ячейки. У вас осталось времени: <span id="examTimeLeft">--:--</span>
+            </div>
+            ${questionsHTML}
+          </div>
+        </div>
+      `;
+    }
   } else {
     const theoryHTML = section.topics.map(topicHTML).join('');
     const practiceHTML = section.topics.map(t => `
@@ -1210,6 +1211,7 @@ function questionHTML(topic, q, i){
     optionsHTML = `<div class="options">${q.options.map((o, idx) => {
       let cls = 'opt';
       if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
+      else if (examActive && a && idx === a.chosen) cls += ' selected'; // Подсветка выбора в экзамене
       return `<button class="${cls}" data-opt="${idx}" ${a ? 'disabled' : ''}>${o}</button>`;
     }).join('')}</div>`;
   }
@@ -1220,7 +1222,7 @@ function questionHTML(topic, q, i){
     ${q.chart ? `<div class="chart-wrap">${renderChart(q.chart)}</div>` : ''}
     ${optionsHTML}
     <div class="q-feedback ${a ? '' : 'hidden'}">${a ? feedbackText(q, a) : ''}</div>
-    ${a && !a.correct && q.type !== 'extended' ? `<button class="btn-retry" data-retry="${id}">Сбросить и повторить</button>` : ''}
+    ${a && !a.correct && q.type !== 'extended' && !examActive ? `<button class="btn-retry" data-retry="${id}">Сбросить и повторить</button>` : ''}
   </div>`;
 }
 
@@ -1284,14 +1286,89 @@ document.addEventListener('click', e => {
 });
 
 /* =========================================================
-   УПРАВЛЕНИЕ ЭКЗАМЕНОМ
+   ЛОГИКА ЭКЗАМЕНА
 ========================================================= */
-window.changeExamVariant = function(variantId) {
-  if(!confirm('Сменить вариант?')) return;
+function startExamTimerUI() {
+  const timerEl = document.getElementById('examTimer');
+  timerEl.classList.remove('hidden');
+  document.body.classList.add('exam-mode');
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  
+  examTimerInterval = setInterval(() => {
+    const diff = examEndTime - Date.now();
+    if (diff <= 0) { finishExam(true); return; }
+    const m = Math.floor(diff / 60000), s = Math.floor((diff % 60000) / 1000);
+    const timeStr = `${m}:${s.toString().padStart(2, '0')}`;
+    document.getElementById('timerText').textContent = timeStr;
+    const leftEl = document.getElementById('examTimeLeft');
+    if(leftEl) leftEl.textContent = timeStr;
+  }, 1000);
+}
+
+function stopExamTimer() {
+  clearInterval(examTimerInterval);
+  document.getElementById('examTimer').classList.add('hidden');
+  document.body.classList.remove('exam-mode');
+  localStorage.removeItem('oge_exam_end');
+  examActive = false;
+}
+
+window.startExam = function(variantId) {
+  if (!confirm('Вы уверены? После начала экзамена таймер нельзя будет поставить на паузу, а ошибки вы увидите только в конце.')) return;
+  
   state.shuffled['active_exam_variant'] = variantId;
+  const examTopic = DATA.find(s => s.id === 'oge_exam').topics.find(t => t.id === variantId);
+  
+  examTopic.questions.forEach((q, i) => { delete state.answers[qid(examTopic.id, i)]; });
   saveProgress();
+  
+  examActive = true;
+  examEndTime = Date.now() + EXAM_DURATION;
+  localStorage.setItem('oge_exam_end', examEndTime);
+  
+  // Перерисовываем секцию
   const oldEl = document.getElementById('sec-oge_exam');
-  if(oldEl) { const w = document.createElement('div'); w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); oldEl.replaceWith(w.firstElementChild); }
+  if(oldEl) { 
+    const w = document.createElement('div'); 
+    w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); 
+    oldEl.replaceWith(w.firstElementChild); 
+  }
+  startExamTimerUI();
+  updateStats();
+  showToast('🚀 Экзамен начался! Удачи!');
+};
+
+window.finishExam = function(isTimeUp = false) {
+  stopExamTimer();
+  const examSection = DATA.find(s => s.id === 'oge_exam');
+  let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
+  const examTopic = examSection.topics.find(t => t.id === activeVariantId);
+  
+  let score = 0, maxScore = 0;
+  examTopic.questions.forEach((q, i) => {
+    if (q.type === 'extended') return;
+    maxScore++;
+    const a = state.answers[qid(examTopic.id, i)];
+    if (a && a.correct) score++;
+  });
+  
+  // Перерисовываем, чтобы показать ответы
+  const oldEl = document.getElementById('sec-oge_exam');
+  if(oldEl) { 
+    const w = document.createElement('div'); 
+    w.innerHTML = sectionHTML(examSection); 
+    oldEl.replaceWith(w.firstElementChild); 
+  }
+
+  document.getElementById('examResultBody').innerHTML = `
+    <h3 style="font-size: 24px; color: var(--amber); margin-bottom: 10px;">${isTimeUp ? '⏰ Время вышло!' : '✅ Экзамен завершён!'}</h3>
+    <p style="font-size: 16px; margin-bottom: 20px;">Результат по автоматической части:</p>
+    <div style="font-size: 48px; font-weight: 800; color: var(--cyan); margin-bottom: 20px;">${score} <span style="font-size: 24px; color: var(--muted);">/ ${maxScore}</span></div>
+    <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">Теперь вы можете прокрутить страницу вниз и увидеть свои ошибки. Правильные ответы подсвечены зеленым.</p>
+    <button class="auth-btn" onclick="document.getElementById('examResultModal').classList.add('hidden')">Посмотреть ошибки</button>
+  `;
+  document.getElementById('examResultModal').classList.remove('hidden');
+  
   updateStats();
 };
 
@@ -1300,18 +1377,23 @@ window.scrollToQuestion = function(idx) {
   if(card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); document.querySelectorAll('.exam-nav-btn').forEach(b => b.classList.remove('active')); const btn = document.getElementById(`nav-btn-${idx}`); if(btn) btn.classList.add('active'); }
 };
 
-window.startExam = function() {
-  if (examEndTime && Date.now() < examEndTime) { if(!confirm('Начать заново?')) return; }
+function updateExamNavUI() {
+  if(!examActive) return;
   let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
-  const examTopic = DATA.find(s => s.id === 'oge_exam').topics.find(t => t.id === activeVariantId);
-  examTopic.questions.forEach((q, i) => { delete state.answers[qid(examTopic.id, i)]; });
-  saveProgress();
-  examEndTime = Date.now() + EXAM_DURATION;
-  localStorage.setItem('oge_exam_end', examEndTime);
-  startExamTimerUI();
-  changeExamVariant(activeVariantId);
-  showToast('🚀 Экзамен начался!');
-};
+  const examSection = DATA.find(s => s.id === 'oge_exam');
+  const examTopic = examSection.topics.find(t => t.id === activeVariantId);
+  if(!examTopic) return;
+
+  let answeredCount = 0;
+  examTopic.questions.forEach((q, i) => {
+    const btn = document.getElementById(`nav-btn-${i}`);
+    if(!btn) return;
+    const a = state.answers[qid(examTopic.id, i)];
+    if (a) { btn.classList.add('answered'); answeredCount++; } else btn.classList.remove('answered');
+  });
+  const counterEl = document.querySelector('.exam-sidebar-title span:last-child');
+  if(counterEl) counterEl.textContent = `${answeredCount}/22`;
+}
 
 /* =========================================================
    ОБРАБОТЧИКИ КЛИКОВ
@@ -1488,11 +1570,24 @@ async function enterApp(user, progress) {
   
   if (localStorage.getItem('oge_exam_end')) {
     examEndTime = parseInt(localStorage.getItem('oge_exam_end'));
-    if (Date.now() < examEndTime) { startExamTimerUI(); } else { finishExam(true); }
+    if (Date.now() < examEndTime) { 
+      examActive = true;
+      const oldEl = document.getElementById('sec-oge_exam');
+      if(oldEl) { const w = document.createElement('div'); w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); oldEl.replaceWith(w.firstElementChild); }
+      startExamTimerUI(); 
+    } else { 
+      finishExam(true); 
+    }
   }
 }
 
 (async function init() {
+  // Проверка на сброс пароля
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('reset_token')) {
+    document.getElementById('resetModal').classList.remove('hidden');
+  }
+
   try {
     const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
     if (res.ok) {
