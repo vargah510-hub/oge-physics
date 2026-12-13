@@ -7,6 +7,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const cookieParser = require('cookie-parser');
 const Database = require('better-sqlite3');
+const crypto = require('crypto');
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   console.error('❌ JWT_SECRET отсутствует или короче 32 символов. Задайте в .env');
@@ -16,7 +17,8 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const PORT = process.env.PORT || 3000;
 
-const db = new Database('oge.db');
+const dbPath = process.env.DB_PATH || 'oge.db';
+const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
@@ -26,7 +28,9 @@ db.exec(`
     email TEXT UNIQUE NOT NULL COLLATE NOCASE,
     username TEXT UNIQUE NOT NULL COLLATE NOCASE,
     password_hash TEXT NOT NULL,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    reset_token TEXT,
+    reset_expires INTEGER
   );
   CREATE TABLE IF NOT EXISTS progress (
     user_id INTEGER PRIMARY KEY,
@@ -38,6 +42,10 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_progress_xp ON progress(xp DESC);
 `);
 
+// Безопасное добавление колонок (если база старая)
+try { db.prepare('ALTER TABLE users ADD COLUMN reset_token TEXT').run(); } catch(e) {}
+try { db.prepare('ALTER TABLE users ADD COLUMN reset_expires INTEGER').run(); } catch(e) {}
+
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -46,7 +54,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, max: 10,
+  windowMs: 15 * 60 * 1000, max: 20,
   message: { error: 'Слишком много попыток. Попробуйте через 15 минут.' }
 });
 const apiLimiter = rateLimit({
@@ -135,6 +143,48 @@ app.get('/api/auth/me', authRequired, (req, res) => {
   });
 });
 
+// ВОССТАНОВЛЕНИЕ ПАРОЛЯ
+app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
+  try {
+    const { email } = req.body || {};
+    if (!isValidEmail(email)) return res.status(400).json({ error: 'Некорректный email' });
+    const normalized = email.trim().toLowerCase();
+    const user = db.prepare('SELECT id, username FROM users WHERE email = ?').get(normalized);
+    
+    // Из соображений безопасности всегда говорим "Письмо отправлено", даже если email нет
+    if (user) {
+      const token = crypto.randomBytes(32).toString('hex');
+      const expires = Date.now() + 3600000; // 1 час
+      db.prepare('UPDATE users SET reset_token = ?, reset_expires = ? WHERE id = ?').run(token, expires, user.id);
+      
+      const resetLink = `${req.protocol}://${req.get('host')}/?reset_token=${token}`;
+      
+      // ЗДЕСЬ ДОЛЖЕН БЫТЬ КОД ОТПРАВКИ ПИСЬМА (Nodemailer, SendGrid, Resend и т.д.)
+      // Пока выводим в логи сервера (смотрите Railway -> Deploy Logs)
+      console.log(`\n========================================`);
+      console.log(`🔑 ССЫЛКА ДЛЯ СБРОСА ПАРОЛЯ ДЛЯ ${normalized}:`);
+      console.log(`${resetLink}`);
+      console.log(`========================================\n`);
+    }
+    res.json({ success: true, message: 'Если аккаунт существует, ссылка отправлена.' });
+  } catch (e) { res.status(500).json({ error: 'Ошибка сервера' }); }
+});
+
+app.post('/api/auth/reset-password', authLimiter, async (req, res) => {
+  try {
+    const { token, newPassword } = req.body || {};
+    if (!token || !newPassword || newPassword.length < 8) return res.status(400).json({ error: 'Некорректные данные' });
+    
+    const user = db.prepare('SELECT id FROM users WHERE reset_token = ? AND reset_expires > ?').get(token, Date.now());
+    if (!user) return res.status(400).json({ error: 'Ссылка устарела или неверна' });
+    
+    const hash = await bcrypt.hash(newPassword, 12);
+    db.prepare('UPDATE users SET password_hash = ?, reset_token = NULL, reset_expires = NULL WHERE id = ?').run(hash, user.id);
+    
+    res.json({ success: true });
+  } catch (e) { res.status(500).json({ error: 'Ошибка сервера' }); }
+});
+
 app.post('/api/progress', authRequired, apiLimiter, (req, res) => {
   try {
     const { progress, xp } = req.body || {};
@@ -154,13 +204,7 @@ app.get('/api/leaderboard', apiLimiter, (req, res) => {
     if (token) { try { myUserId = jwt.verify(token, JWT_SECRET).userId; } catch {} }
 
     const rows = db.prepare(`SELECT u.id, u.username, p.xp FROM users u LEFT JOIN progress p ON p.user_id = u.id ORDER BY COALESCE(p.xp, 0) DESC, u.created_at ASC LIMIT ?`).all(limit);
-    
-    const leaderboard = rows.map((row, idx) => ({ 
-      rank: idx + 1, 
-      username: row.username || 'Скрытый', 
-      xp: row.xp || 0, 
-      isMe: row.id === myUserId 
-    }));
+    const leaderboard = rows.map((row, idx) => ({ rank: idx + 1, username: row.username || 'Скрытый', xp: row.xp || 0, isMe: row.id === myUserId }));
     
     let myRank = null;
     if (myUserId) {
@@ -174,6 +218,4 @@ app.get('/api/leaderboard', apiLimiter, (req, res) => {
 
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
-app.listen(PORT, () => {
-  console.log(`🚀 Сервер запущен: http://localhost:${PORT}`);
-});
+app.listen(PORT, () => { console.log(`🚀 Сервер запущен: http://localhost:${PORT}`); });
