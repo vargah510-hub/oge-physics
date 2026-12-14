@@ -15,69 +15,28 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0; font-family:'Segoe UI',Roboto,Arial,sans-serif; color:var(--text);
-  background-color:var(--bg);
-  background-image:
-    radial-gradient(1200px 600px at 8% -10%, rgba(34,211,238,.12), transparent 60%),
-    radial-gradient(900px 500px at 95% 0%, rgba(168,85,247,.12), transparent 60%),
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size:auto,auto,44px 44px,44px 44px;
-  min-height:100vh;
-  display: flex; flex-direction: column;
-}
+body{margin:0; font-family:'Segoe UI',Roboto,Arial,sans-serif; color:var(--text); background-color:var(--bg); background-image:radial-gradient(1200px 600px at 8% -10%, rgba(34,211,238,.12), transparent 60%),radial-gradient(900px 500px at 95% 0%, rgba(168,85,247,.12), transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size:auto,auto,44px 44px,44px 44px; min-height:100vh; display: flex; flex-direction: column; }
 .hidden{display:none !important}
 
-/* Фон с формулами */
 .bg-formulas{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
 .bg-formulas span{position:absolute; font-family:'Courier New',monospace; font-weight:700; color:rgba(34,211,238,.055); user-select:none; white-space:nowrap}
-.bg-formulas span:nth-child(1){top:12%; left:4%;  font-size:72px; transform:rotate(-8deg)}
-.bg-formulas span:nth-child(2){top:30%; right:6%; font-size:96px; color:rgba(168,85,247,.055); transform:rotate(6deg)}
-.bg-formulas span:nth-child(3){top:52%; left:8%;  font-size:60px; transform:rotate(4deg)}
-.bg-formulas span:nth-child(4){top:68%; right:12%;font-size:120px; color:rgba(52,211,153,.05); transform:rotate(-5deg)}
-.bg-formulas span:nth-child(5){top:84%; left:20%; font-size:80px; transform:rotate(3deg)}
-.bg-formulas span:nth-child(6){top:44%; right:30%;font-size:52px; color:rgba(251,191,36,.05)}
+.bg-formulas span:nth-child(1){top:12%; left:4%; font-size:72px; transform:rotate(-8deg)} .bg-formulas span:nth-child(2){top:30%; right:6%; font-size:96px; color:rgba(168,85,247,.055); transform:rotate(6deg)} .bg-formulas span:nth-child(3){top:52%; left:8%; font-size:60px; transform:rotate(4deg)} .bg-formulas span:nth-child(4){top:68%; right:12%;font-size:120px; color:rgba(52,211,153,.05); transform:rotate(-5deg)} .bg-formulas span:nth-child(5){top:84%; left:20%; font-size:80px; transform:rotate(3deg)} .bg-formulas span:nth-child(6){top:44%; right:30%;font-size:52px; color:rgba(251,191,36,.05)}
 
 /* ============= AUTH SCREEN ============= */
-.auth-screen{
-  position:fixed; inset:0; z-index:200;
-  display:flex; align-items:center; justify-content:center;
-  padding:20px;
-  background: radial-gradient(700px 500px at 50% 30%, rgba(34,211,238,.18), transparent 70%), radial-gradient(500px 400px at 80% 80%, rgba(168,85,247,.15), transparent 70%), #050810;
-}
-.auth-box{
-  width:100%; max-width:420px;
-  background:linear-gradient(180deg,#111a2e,#0a1120);
-  border:1px solid var(--line); border-radius:20px;
-  padding:32px 28px; position:relative;
-  box-shadow:0 25px 80px rgba(0,0,0,.7), 0 0 60px rgba(34,211,238,.1);
-}
+.auth-screen{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; background: radial-gradient(700px 500px at 50% 30%, rgba(34,211,238,.18), transparent 70%), radial-gradient(500px 400px at 80% 80%, rgba(168,85,247,.15), transparent 70%), #050810;}
+.auth-box{width:100%; max-width:420px; background:linear-gradient(180deg,#111a2e,#0a1120); border:1px solid var(--line); border-radius:20px; padding:32px 28px; position:relative; box-shadow:0 25px 80px rgba(0,0,0,.7), 0 0 60px rgba(34,211,238,.1);}
 .auth-brand{display:flex; align-items:center; gap:14px; margin-bottom:26px; justify-content:center}
 .auth-brand .atom{font-size:42px}
 .auth-brand-title{font-size:22px; font-weight:800; letter-spacing:.5px}
 .auth-brand-sub{font-size:12px; color:var(--muted); margin-top:2px}
-
 .auth-tabs{display:flex; gap:8px; margin-bottom:22px; padding:5px; background:rgba(255,255,255,.03); border-radius:12px; border:1px solid var(--line)}
 .auth-tab{flex:1; padding:10px; text-align:center; cursor:pointer; border-radius:8px; font-size:14px; font-weight:600; color:var(--muted); transition:.18s; background:none; border:none; font-family:inherit}
 .auth-tab.active{background:linear-gradient(135deg,#22d3ee,#3b82f6); color:#fff}
-
 .auth-field{margin-bottom:14px}
 .auth-field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px; letter-spacing:.4px; font-weight:600}
-.auth-input{
-  width:100%; padding:12px 15px; border-radius:10px;
-  border:1px solid var(--line); background:rgba(255,255,255,.04);
-  color:var(--text); font-size:14px; font-family:inherit; outline:none;
-  transition:.18s;
-}
+.auth-input{width:100%; padding:12px 15px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-size:14px; font-family:inherit; outline:none; transition:.18s;}
 .auth-input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,211,238,.15)}
-.auth-btn{
-  width:100%; padding:13px; border-radius:11px; cursor:pointer;
-  background:linear-gradient(135deg,#22d3ee,#3b82f6); color:#fff;
-  border:none; font-size:15px; font-weight:700; font-family:inherit;
-  margin-top:8px; transition:.18s;
-  box-shadow:0 6px 20px rgba(34,211,238,.35);
-}
+.auth-btn{width:100%; padding:13px; border-radius:11px; cursor:pointer; background:linear-gradient(135deg,#22d3ee,#3b82f6); color:#fff; border:none; font-size:15px; font-weight:700; font-family:inherit; margin-top:8px; transition:.18s; box-shadow:0 6px 20px rgba(34,211,238,.35);}
 .auth-btn:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 8px 26px rgba(34,211,238,.5)}
 .auth-btn:disabled{opacity:.6; cursor:wait}
 .auth-msg{margin-top:12px; padding:10px 14px; border-radius:9px; font-size:13px; line-height:1.5}
@@ -87,44 +46,28 @@ body{
 .link-btn:hover{color:#7dd3fc;}
 
 /* ============= TOPBAR ============= */
-.topbar{
-  position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:14px;
-  padding:12px 22px; flex-wrap:wrap; flex-shrink: 0;
-  background:rgba(7,11,20,.88); backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
+.topbar{position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:14px; padding:12px 22px; flex-wrap:wrap; flex-shrink: 0; background:rgba(7,11,20,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
 .brand{display:flex; align-items:center; gap:10px; min-width:170px}
 .atom{font-size:26px; filter:drop-shadow(0 0 10px rgba(34,211,238,.8)); animation:spin 14s linear infinite; display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .brand-title{font-size:15px; font-weight:700}
 .brand-sub{font-size:10.5px; color:var(--muted)}
-
 .rank-badge{display:flex; align-items:center; gap:10px; padding:6px 14px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); min-width:180px}
 .rank-icon{font-size:22px; filter:drop-shadow(0 0 6px currentColor)}
 .rank-name{font-size:12px; font-weight:800; letter-spacing:.4px}
 .rank-bar{height:5px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.08); margin:3px 0}
 .rank-fill{height:100%; width:0%; border-radius:4px; transition:width .5s ease}
 .rank-next{font-size:10px; color:var(--muted)}
-
 .top-progress{flex:1; min-width:180px; max-width: 400px;}
 .tp-labels{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:5px}
 .tp-labels span:last-child{color:var(--cyan); font-weight:700}
 .bar{height:8px; border-radius:8px; background:rgba(255,255,255,.07); overflow:hidden}
 .bar-fill{height:100%; width:0%; border-radius:8px; transition:width .45s ease; background:linear-gradient(90deg,#22d3ee,#3b82f6,#a855f7); box-shadow:0 0 12px rgba(34,211,238,.7)}
-
 .top-stats{display:flex; gap:8px}
 .stat{text-align:center; padding:5px 12px; border-radius:10px; min-width:56px; background:rgba(34,211,238,.07); border:1px solid rgba(34,211,238,.25)}
 .stat-val{font-size:15px; font-weight:800; color:var(--cyan)}
 .stat-lbl{font-size:9px; color:var(--muted); letter-spacing:.6px; text-transform:uppercase}
-
-.exam-timer-badge {
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 14px; border-radius: 10px;
-  background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.5);
-  color: #fcd34d; font-weight: 800; font-family: 'Courier New', monospace; font-size: 16px;
-  box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
-}
-
+.exam-timer-badge {display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 10px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.5); color: #fcd34d; font-weight: 800; font-family: 'Courier New', monospace; font-size: 16px; box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);}
 .user-menu{display:flex; align-items:center; gap:8px; margin-left:auto;}
 .user-chip{display:flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border-radius:999px; background:rgba(168,85,247,.1); border:1px solid rgba(168,85,247,.35); cursor:pointer; font-family:inherit; color:var(--text); font-size:12.5px; transition:.18s;}
 .user-chip:hover{background:rgba(168,85,247,.2)}
@@ -136,24 +79,13 @@ body{
 
 /* ============= LAYOUT ============= */
 .app-layout { display: flex; flex: 1; width: 100%; max-width: 100%; }
-.sidebar {
-  width: var(--sidebar-width); flex-shrink: 0;
-  background: rgba(7,11,20,.6); border-right: 1px solid var(--line);
-  padding: 24px 20px; position: sticky; top: 65px; height: calc(100vh - 65px);
-  overflow-y: auto; z-index: 10;
-}
+.sidebar { width: var(--sidebar-width); flex-shrink: 0; background: rgba(7,11,20,.6); border-right: 1px solid var(--line); padding: 24px 20px; position: sticky; top: 65px; height: calc(100vh - 65px); overflow-y: auto; z-index: 10;}
 .sidebar-title { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; font-weight: 700; margin-bottom: 16px; padding-left: 10px;}
 .sidebar-nav { display: flex; flex-direction: column; gap: 8px; }
-.nav-pill {
-  display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px;
-  background: transparent; border: 1px solid transparent; color: var(--muted);
-  cursor: pointer; font-size: 14px; font-weight: 600; transition: .18s; font-family: inherit;
-  text-align: left; width: 100%;
-}
+.nav-pill {display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: transparent; border: 1px solid transparent; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 600; transition: .18s; font-family: inherit; text-align: left; width: 100%;}
 .nav-pill:hover { background: rgba(255,255,255,.03); color: var(--text); }
 .nav-pill.active { background: rgba(34,211,238,.1); color: var(--text); border-color: rgba(34,211,238,.3); }
 .nav-pill .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
 main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-width: 1600px; margin: 0 auto; width: 100%; }
 
 /* ============= СЕКЦИИ ============= */
@@ -173,7 +105,6 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 /* ============= ЭКЗАМЕН ============= */
 .exam-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; align-items: start; }
 @media (max-width: 1100px) { .exam-layout { grid-template-columns: 1fr; } .exam-sidebar { position: static !important; margin-bottom: 20px; } }
-
 .exam-sidebar { position: sticky; top: 90px; background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-height: calc(100vh - 110px); overflow-y: auto; }
 .exam-sidebar-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; display: flex; justify-content: space-between; }
 .exam-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px; }
@@ -190,12 +121,7 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .panel{display:none}
 .panel.active{display:block}
 
-/* ИСПРАВЛЕНИЕ БЕЛЫХ КНОПОК ФИЛЬТРОВ */
-.filter{
-  padding:8px 18px; border-radius:999px; font-size:13.5px; cursor:pointer; font-family:inherit;
-  background: rgba(255,255,255,.05) !important; border:1px solid var(--line) !important; 
-  color: var(--text) !important; transition:.18s; display: inline-flex; align-items: center; justify-content: center;
-}
+.filter{padding:8px 18px; border-radius:999px; font-size:13.5px; cursor:pointer; font-family:inherit; background: rgba(255,255,255,.05) !important; border:1px solid var(--line) !important; color: var(--text) !important; transition:.18s; display: inline-flex; align-items: center; justify-content: center;}
 .filter:hover{ background: rgba(255,255,255,.1) !important; border-color: var(--cyan) !important; }
 .filter.active{ background: rgba(34,211,238,.15) !important; border-color: var(--cyan) !important; color: #a5f3fc !important; font-weight: 600; }
 
@@ -215,7 +141,6 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .btn-read{margin-top:16px; padding:10px 20px; border-radius:9px; cursor:pointer; font-size:14px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.45); color:#a5f3fc; font-family:inherit}
 .btn-read.done{background:rgba(52,211,153,.14); border-color:rgba(52,211,153,.55); color:#a7f3d0; cursor:default}
 
-/* Карточки заданий */
 .q{border:1px solid var(--line); border-radius:14px; padding:24px; margin-bottom:20px; background:rgba(255,255,255,.022); transition: border-color .2s;}
 .q.solved{border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.05)}
 .q-head{display: flex; align-items: center; justify-content: space-between; margin-bottom:16px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 12px;}
@@ -226,14 +151,12 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .q-text{font-size:16px; line-height:1.65; margin-bottom:20px; color:#e8eefb}
 .chart-wrap{margin:0 0 20px; padding:14px; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:12px; overflow-x:auto; display:flex; justify-content:center}
 .chart-svg{max-width:100%; height:auto; display:block}
-
 .options{display:grid; gap:12px}
 .opt{display:block; width:100%; text-align:left; padding:16px 20px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text); cursor:pointer; font-size:15px; font-family:inherit; line-height:1.5; transition:.16s}
 .opt:hover:not(:disabled){background:rgba(34,211,238,.1); border-color:var(--cyan); transform:translateX(4px)}
 .opt:disabled{cursor:default}
 .opt.correct{background:rgba(52,211,153,.16); border-color:var(--green); color:#a7f3d0; font-weight:600}
 .opt.wrong{background:rgba(248,113,113,.16); border-color:var(--red); color:#fecaca}
-
 .prob-row{display:flex; gap:14px; flex-wrap:wrap}
 .prob-input{flex:1; min-width:180px; padding:14px 18px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-size:16px; font-family:inherit; outline:none; transition:.18s;}
 .prob-input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,211,238,.15)}
@@ -241,28 +164,21 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .prob-check{padding:14px 28px; border-radius:12px; cursor:pointer; border:1px solid var(--cyan); background:rgba(34,211,238,.15); color:#fff; font-size:15px; font-weight:600; font-family:inherit; transition:.18s;}
 .prob-check:hover:not(:disabled) { background:rgba(34,211,238,.25); }
-
-/* Таблицы соответствий */
 .match-table { width: 100%; max-width: 450px; border-collapse: collapse; margin: 20px 0; }
 .match-table th, .match-table td { border: 1px solid var(--line); padding: 12px 16px; text-align: center; font-size: 15px; }
 .match-table th { background: rgba(255,255,255,.03); color: var(--muted); font-weight: normal; }
 .match-table input { width: 80px; padding: 10px; background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 8px; color: #fff; text-align: center; font-size: 16px; font-weight: bold; outline: none; transition: .18s; }
 .match-table input:focus { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(245,158,11,.2); }
 .match-choices { font-size: 15px; color: #c3cfe2; line-height: 2; padding-left: 10px; margin-bottom: 20px; }
-
 .ext-input{width: 100%; min-height: 140px; padding: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font-family: inherit; font-size: 15px; resize: vertical; margin-bottom: 14px; outline: none;}
 .ext-input:focus{ border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.15); }
-
 .q-feedback{margin-top:16px; font-size:15px; line-height:1.6; padding:16px 20px; border-radius:12px}
 .fb-ok{background:rgba(52,211,153,.1); border-left:4px solid var(--green); color:#bbf7d0}
 .fb-no{background:rgba(248,113,113,.1); border-left:4px solid var(--red); color:#fecaca}
-
-/* Скрываем правильные ответы во время экзамена */
 .exam-mode .q-feedback { display: none !important; }
 .exam-mode .opt.correct, .exam-mode .opt.wrong { background:rgba(255,255,255,.03); border-color:var(--line); color:var(--text); }
 .exam-mode .opt.selected { background:rgba(245, 158, 11, 0.2); border-color: #f59e0b; font-weight: 600; }
 .exam-mode .btn-retry { display: none !important; }
-
 .btn-retry{margin-top:12px; padding:10px 20px; border-radius:10px; cursor:pointer; font-size:13px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.45); color:#fcd34d; font-family:inherit}
 
 /* ============= МОДАЛКИ ============= */
@@ -272,7 +188,6 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 .modal-head h2{margin:0; font-size:20px}
 .modal-close{width:36px; height:36px; border-radius:9px; cursor:pointer; background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.35); color:#fca5a5; font-size:18px; font-family:inherit; transition:.18s;}
 .modal-body{padding:24px}
-
 .toast{position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(120px); background:linear-gradient(135deg,#1a2540,#0f172a); border:1px solid var(--cyan); padding:14px 26px; border-radius:14px; font-size:14px; font-weight:700; color:#fff; box-shadow:0 10px 40px rgba(34,211,238,.45); opacity:0; transition:all .4s; z-index:1000; pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0); opacity:1}
 
@@ -339,39 +254,47 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
         <input type="password" id="authPassword" class="auth-input" placeholder="Минимум 8 символов" required minlength="8" autocomplete="current-password">
       </div>
       <button type="submit" class="auth-btn" id="authSubmit">Войти</button>
-      <button type="button" class="link-btn hidden" id="btnForgotPassword" onclick="showForgotModal()">Забыли пароль?</button>
+      <button type="button" class="link-btn" id="btnForgotPassword">Забыли пароль?</button>
       <div class="auth-msg hidden" id="authMsg"></div>
       <button type="button" class="btn-icon" style="width: 100%; margin-top: 16px; background: transparent;" onclick="closeAuthScreen()">Продолжить как гость</button>
     </form>
   </div>
 </div>
 
-<!-- МОДАЛКА ВОССТАНОВЛЕНИЯ ПАРОЛЯ (Запрос email) -->
-<div class="modal-overlay hidden" id="forgotModal">
-  <div class="modal" style="max-width: 420px;">
-    <div class="modal-head"><h2>Восстановление пароля</h2><button class="modal-close" data-close="forgotModal">×</button></div>
-    <div class="modal-body">
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Введите свой email, и мы отправим ссылку для сброса пароля.</p>
-      <div class="auth-field">
-        <input type="email" id="forgotEmail" class="auth-input" placeholder="you@example.com">
+<!-- ОТДЕЛЬНАЯ СТРАНИЦА: ВОССТАНОВЛЕНИЕ ПАРОЛЯ (Ввод email) -->
+<div class="auth-screen hidden" id="forgotPasswordPage">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <span class="atom">🔑</span>
+      <div>
+        <div class="auth-brand-title">Восстановление</div>
+        <div class="auth-brand-sub">Введите свой Email</div>
       </div>
-      <button class="auth-btn" onclick="submitForgot()" id="btnSubmitForgot">Отправить ссылку</button>
-      <button class="link-btn" style="margin-top:16px;" onclick="document.getElementById('forgotModal').classList.add('hidden')">Отмена</button>
     </div>
+    <div class="auth-field">
+      <label for="forgotEmail">Email</label>
+      <input type="email" id="forgotEmail" class="auth-input" placeholder="you@example.com">
+    </div>
+    <button class="auth-btn" onclick="submitForgot()" id="btnSubmitForgot">Отправить ссылку</button>
+    <button class="link-btn" onclick="showAuthScreen('login')">Вернуться к входу</button>
   </div>
 </div>
 
-<!-- МОДАЛКА СБРОСА ПАРОЛЯ (Ввод нового) -->
-<div class="modal-overlay hidden" id="resetModal">
-  <div class="modal" style="max-width: 420px;">
-    <div class="modal-head"><h2>Новый пароль</h2><button class="modal-close" data-close="resetModal">×</button></div>
-    <div class="modal-body">
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Придумайте новый надежный пароль.</p>
-      <div class="auth-field">
-        <input type="password" id="resetNewPassword" class="auth-input" placeholder="Минимум 8 символов">
+<!-- ОТДЕЛЬНАЯ СТРАНИЦА: СБРОС ПАРОЛЯ (Ввод нового) -->
+<div class="auth-screen hidden" id="resetPasswordPage">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <span class="atom">🔒</span>
+      <div>
+        <div class="auth-brand-title">Новый пароль</div>
+        <div class="auth-brand-sub">Придумайте надежный пароль</div>
       </div>
-      <button class="auth-btn" onclick="submitReset()" id="btnSubmitReset">Сменить пароль</button>
     </div>
+    <div class="auth-field">
+      <label for="resetNewPassword">Новый пароль</label>
+      <input type="password" id="resetNewPassword" class="auth-input" placeholder="Минимум 8 символов">
+    </div>
+    <button class="auth-btn" onclick="submitReset()" id="btnSubmitReset">Сменить пароль</button>
   </div>
 </div>
 
@@ -501,7 +424,7 @@ main { flex: 1; padding: 24px 32px 60px; position: relative; z-index: 5; max-wid
 <div class="toast" id="toast"></div>
 <script>
 /* =========================================================
-   КОНСТАНТЫ
+   КОНСТАНТЫ И ЗВАНИЯ
 ========================================================= */
 const LEVELS = ['Уровень 1 · базовый','Уровень 2 · средний','Уровень 3 · повышенный'];
 const XP_BY_LEVEL = [15, 25, 40];
@@ -523,71 +446,321 @@ const MAGIC_TITLES = [
 const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 /* =========================================================
-   ГЕНЕРАЦИЯ 5 ВАРИАНТОВ ОГЭ (ФИПИ)
+   БАЗА ЗАДАНИЙ (ПОЛНОСТЬЮ БЕЗ СОКРАЩЕНИЙ)
 ========================================================= */
+const DATA = [
+  { 
+    id:'mech', num:1, icon:'⚙️', color:'#22d3ee', 
+    title:'Механические явления', 
+    subtitle:'Кинематика · динамика · статика · энергия · импульс · колебания',
+    topics:[
+      { 
+        id:'kin', title:'Кинематика', 
+        theory:`<p><b>Движение</b> — изменение положения тела. <b>Путь</b> <span class="f">S</span> — длина траектории. Скорость: <span class="f">v = S/t</span>. Ускорение: <span class="f">a = (v−v₀)/t</span>. Равноускоренное: <span class="f">v = v₀ + at</span>, <span class="f">S = v₀t + at²/2</span>. Свободное падение: <span class="f">v = gt</span>, <span class="f">h = gt²/2</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Автомобиль проехал 120 м за 6 с. Средняя скорость?', options:['20 м/с','720 м/с','0,05 м/с','12 м/с'], correct:0, explain:'v = 120/6 = 20 м/с.' },
+          { level:2, type:'choice', q:'Тело движется с ускорением 2 м/с², v₀ = 3 м/с. Скорость через 4 с?', options:['5 м/с','8 м/с','11 м/с','14 м/с'], correct:2, explain:'v = 3+2·4 = 11 м/с.' },
+          { level:3, type:'choice', q:'Тело падает 3 с. Путь? (g=10)', options:['15 м','30 м','45 м','90 м'], correct:2, explain:'h = 10·9/2 = 45 м.' },
+          { level:2, type:'choice', q:'График v(t): разгон 3 с до 6 м/с, потом равномерно до 6 с. Путь за 6 с?', chart:{ type:'line', title:'v(t)', xLabel:'t, с', yLabel:'v, м/с', series:[{color:'#22d3ee', points:[{x:0,y:0},{x:3,y:6},{x:6,y:6}]}] }, options:['18 м','27 м','36 м','54 м'], correct:1, explain:'Разгон: 0,5·3·6=9 м. Равномерное: 3·6=18 м. Всего 27 м.' }
+        ]
+      },
+      { 
+        id:'dyn', title:'Динамика', 
+        theory:`<p><b>Второй закон Ньютона:</b> <span class="f">F = ma</span>. Сила тяжести <span class="f">Fт = mg</span>, сила упругости <span class="f">Fупр = kx</span>, трение <span class="f">Fтр = μN</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Второй закон Ньютона?', options:['F = m·a','F = m·g·h','p = m·v','A = F·S'], correct:0, explain:'F = ma.' },
+          { level:2, type:'choice', q:'m=2 кг, F=10 Н. Ускорение?', options:['20 м/с²','5 м/с²','0,2 м/с²','12 м/с²'], correct:1, explain:'a = 10/2 = 5 м/с².' },
+          { level:3, type:'choice', q:'Силы 8 Н и 6 Н в противоположные стороны, m=2 кг. Равнодействующая и ускорение?', options:['2 Н; 1 м/с²','14 Н; 7 м/с²','2 Н; 4 м/с²','14 Н; 3 м/с²'], correct:0, explain:'F=2 Н, a=1 м/с².' }
+        ]
+      },
+      { 
+        id:'stat', title:'Статика и гидростатика', 
+        theory:`<p>Давление <span class="f">p = F/S</span>. Момент силы <span class="f">M = Fl</span>. Архимедова сила <span class="f">FА = ρж·g·V</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'F=100 Н, S=2 м². Давление?', options:['200 Па','50 Па','0,02 Па','20 Па'], correct:1, explain:'p = 100/2 = 50 Па.' },
+          { level:2, type:'choice', q:'FА для V=0,002 м³ в воде? (ρ=1000, g=10)', options:['2 Н','20 Н','200 Н','0,2 Н'], correct:1, explain:'FА = 20 Н.' },
+          { level:3, type:'choice', q:'Плечо 0,4 м, сила 30 Н. Сила на плече 0,6 м?', options:['45 Н','20 Н','30 Н','18 Н'], correct:1, explain:'F = 30·0,4/0,6 = 20 Н.' },
+          { level:2, type:'choice', q:'На диаграмме FА от объёма. FА для V=0,003 м³?', chart:{ type:'bar', title:'FА (вода)', labels:['0,001','0,002','0,003','0,004'], values:[10,20,30,40], unit:' Н', color:'#22d3ee' }, options:['10 Н','20 Н','30 Н','40 Н'], correct:2, explain:'FА = 1000·10·0,003 = 30 Н.' }
+        ]
+      },
+      { 
+        id:'work', title:'Работа, мощность, энергия', 
+        theory:`<p><span class="f">A = FS</span>. <span class="f">N = A/t</span>. <span class="f">Eк = mv²/2</span>. <span class="f">Eп = mgh</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'F=10 Н, S=5 м. Работа?', options:['2 Дж','15 Дж','50 Дж','0,5 Дж'], correct:2, explain:'A = 50 Дж.' },
+          { level:2, type:'choice', q:'m=2 кг, v=3 м/с. Eк?', options:['3 Дж','6 Дж','9 Дж','18 Дж'], correct:2, explain:'Eк = 9 Дж.' },
+          { level:3, type:'choice', q:'h=5 м, m=2 кг. Скорость у земли? (g=10)', options:['5 м/с','10 м/с','20 м/с','50 м/с'], correct:1, explain:'v = √(2gh) = 10 м/с.' }
+        ]
+      },
+      { 
+        id:'imp', title:'Импульс', 
+        theory:`<p><span class="f">p = mv</span>. <span class="f">F·Δt = Δp</span>. Закон сохранения импульса.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'m=3 кг, v=4 м/с. Импульс?', options:['12 кг·м/с','0,75','7','48'], correct:0, explain:'p = 12.' },
+          { level:2, type:'choice', q:'F=20 Н, t=0,5 с. Импульс силы?', options:['40','10','0,025','4'], correct:1, explain:'F·Δt = 10.' },
+          { level:3, type:'choice', q:'Тележка 2 кг · 3 м/с + неподвижная 4 кг. Скорость после сцепки?', options:['1 м/с','1,5','2','3'], correct:0, explain:'v = 1 м/с.' }
+        ]
+      },
+      { 
+        id:'osc', title:'Колебания и волны', 
+        theory:`<p><span class="f">T = t/N</span>, <span class="f">ν = 1/T</span>. Звук — механическая волна (~340 м/с).</p>`,
+        questions:[
+          { level:1, type:'choice', q:'T=0,5 с. Частота?', options:['0,5 Гц','2 Гц','5 Гц','0,2 Гц'], correct:1, explain:'ν = 2 Гц.' },
+          { level:2, type:'choice', q:'20 колебаний за 10 с. Период?', options:['0,5 с','2 с','10 с','200 с'], correct:0, explain:'T = 0,5 с.' },
+          { level:3, type:'choice', q:'Механическая волна?', options:['свет','радио','звук','рентген'], correct:2, explain:'Звук.' }
+        ]
+      }
+    ]
+  },
+  { 
+    id:'therm', num:2, icon:'🔥', color:'#fb923c', 
+    title:'Тепловые явления', 
+    subtitle:'Термодинамика · теплопередача · тепловые машины',
+    topics:[
+      { 
+        id:'thermbase', title:'Основы термодинамики', 
+        theory:`<p>Температура — мера средней кинетической энергии. Внутренняя энергия меняется работой или теплопередачей.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Температура — мера…', options:['средней кинетической энергии','массы','объёма','плотности'], correct:0, explain:'Кинетической энергии.' },
+          { level:2, type:'choice', q:'Способы изменения внутренней энергии?', options:['только тепло','только работа','работа и тепло','масса'], correct:2, explain:'Двумя способами.' },
+          { level:3, type:'choice', q:'Внутренняя энергия зависит от…', options:['только T','T и агрегатного состояния','массы','объёма'], correct:1, explain:'T и состояния.' }
+        ]
+      },
+      { 
+        id:'heat', title:'Теплопередача', 
+        theory:`<p><span class="f">Q = cmΔt</span>, <span class="f">Q = λm</span>, <span class="f">Q = qm</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Формула нагревания?', options:['Q=cmΔt','Q=λm','Q=qm','Q=I²Rt'], correct:0, explain:'Q=cmΔt.' },
+          { level:2, type:'choice', q:'Плавление 2 кг льда? (λ=3,4·10⁵)', options:['1,7·10⁵','3,4·10⁵','6,8·10⁵','8,4·10³'], correct:2, explain:'6,8·10⁵ Дж.' },
+          { level:3, type:'choice', q:'Нагрев 2 кг воды на 10 °C? (c=4200)', options:['8,4 кДж','42 кДж','84 кДж','420 кДж'], correct:2, explain:'84 кДж.' },
+          { level:2, type:'choice', q:'На диаграмме теплоёмкости. У какого вещества наибольшая?', chart:{ type:'bar', title:'c, Дж/(кг·°C)', labels:['Вода','Лёд','Железо','Медь'], values:[4200,2100,460,380], color:'#fb923c' }, options:['Вода','Лёд','Железо','Медь'], correct:0, explain:'Вода — 4200.' }
+        ]
+      },
+      { 
+        id:'machines', title:'Тепловые машины', 
+        theory:`<p>КПД: <span class="f">η = Aполезн/Qзатр · 100%</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Формула КПД?', options:['η=A/Q·100%','η=Q/A·100%','η=At','η=cmΔt'], correct:0, explain:'η=A/Q.' },
+          { level:2, type:'choice', q:'1000 Дж получил, 300 Дж сделал. КПД?', options:['70%','30%','300%','3%'], correct:1, explain:'30%.' },
+          { level:3, type:'choice', q:'КПД 40%, A=200 Дж. Q?', options:['80','300','500','800'], correct:2, explain:'500 Дж.' }
+        ]
+      }
+    ]
+  },
+  { 
+    id:'em', num:3, icon:'⚡', color:'#a855f7', 
+    title:'Электромагнитные явления', 
+    subtitle:'Электростатика · ток · магнетизм · индукция · оптика',
+    topics:[
+      { 
+        id:'stat_el', title:'Электростатика', 
+        theory:`<p>Закон Кулона: <span class="f">F = kq₁q₂/r²</span>. Поле: <span class="f">F = qE</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Заряд в…', options:['А','Кл','В','Ом'], correct:1, explain:'Кл.' },
+          { level:2, type:'choice', q:'r увеличили в 2 раза. F?', options:['×2','÷2','×4','÷4'], correct:3, explain:'÷4.' },
+          { level:3, type:'choice', q:'q=2·10⁻⁶ Кл, E=5·10³ В/м. F?', options:['10⁻² Н','10⁻³','2,5·10⁹','4·10⁻³'], correct:0, explain:'F = 10⁻² Н.' }
+        ]
+      },
+      { 
+        id:'current', title:'Постоянный ток', 
+        theory:`<p><span class="f">I = U/R</span>, <span class="f">P = UI</span>, <span class="f">Q = I²Rt</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Закон Ома?', options:['I=U/R','I=R/U','U=I/R','R=IU'], correct:0, explain:'I=U/R.' },
+          { level:2, type:'choice', q:'U=12 В, R=4 Ом. I?', options:['48 А','3 А','0,33 А','8 А'], correct:1, explain:'3 А.' },
+          { level:3, type:'choice', q:'6 Ом и 3 Ом параллельно. R?', options:['9','2','4,5','18'], correct:1, explain:'2 Ом.' },
+          { level:3, type:'choice', q:'ВАХ двух резисторов. R₁ (фиолетовый)?', chart:{ type:'line', title:'ВАХ', xLabel:'U, В', yLabel:'I, А', series:[ {color:'#a855f7', points:[{x:0,y:0},{x:2,y:1},{x:4,y:2},{x:6,y:3}]}, {color:'#f472b6', points:[{x:0,y:0},{x:2,y:0.5},{x:4,y:1},{x:6,y:1.5}]} ]}, options:['1 Ом','2 Ом','3 Ом','4 Ом'], correct:1, explain:'U=4, I=2 → R=2 Ом.' }
+        ]
+      },
+      { 
+        id:'magn', title:'Магнитные явления', 
+        theory:`<p>FА = BIl·sinα. FЛор = qvB·sinα. Правило левой руки.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Магнитное поле создаётся…', options:['неподвижными зарядами','током','магнитами и светом','гравитацией'], correct:1, explain:'Током.' },
+          { level:2, type:'choice', q:'Формула силы Ампера?', options:['F=ma','F=BIl·sinα','F=qE','F=kx'], correct:1, explain:'F=BIl·sinα.' },
+          { level:3, type:'choice', q:'Что определяет правило левой руки?', options:['силу Ампера','поток','ток','заряд'], correct:0, explain:'Силу Ампера.' }
+        ]
+      },
+      { 
+        id:'induct', title:'Электромагнитная индукция', 
+        theory:`<p>Фарадей. <span class="f">ε = −ΔΦ/Δt</span>. <span class="f">U₁/U₂ = N₁/N₂</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Кто открыл индукцию?', options:['Ньютон','Фарадей','Ом','Кулон'], correct:1, explain:'Фарадей.' },
+          { level:2, type:'choice', q:'ЭДС индукции пропорциональна…', options:['потоку','скорости изменения потока','току','сопротивлению'], correct:1, explain:'Скорости изменения.' },
+          { level:3, type:'choice', q:'U₁=220, N₁=1100, N₂=100. U₂?', options:['2200','20','110','22'], correct:1, explain:'20 В.' }
+        ]
+      },
+      { 
+        id:'waves', title:'Электромагнитные волны', 
+        theory:`<p>Шкала: радио → ИК → свет → УФ → рентген → гамма. <span class="f">c = 3·10⁸ м/с</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Скорость света?', options:['3·10⁵','3·10⁸','340','3·10⁶'], correct:1, explain:'3·10⁸.' },
+          { level:2, type:'choice', q:'Наибольшая частота?', options:['радио','ИК','свет','гамма'], correct:3, explain:'Гамма.' },
+          { level:3, type:'choice', q:'λ=3 м. ν?', options:['10⁸ Гц','10⁹','9·10⁸','10⁻⁸'], correct:0, explain:'10⁸ Гц.' }
+        ]
+      },
+      { 
+        id:'optics', title:'Оптика', 
+        theory:`<p>Отражение: α=β. Преломление: sinα/sinβ = n. <span class="f">D = 1/F</span>. Формула линзы.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Угол падения 30°. Отражение?', options:['15°','30°','60°','90°'], correct:1, explain:'30°.' },
+          { level:2, type:'choice', q:'D при F=0,5 м?', options:['0,5','2','5','50'], correct:1, explain:'2 дптр.' },
+          { level:3, type:'choice', q:'d=0,6, F=0,2. f?', options:['0,3','0,15','0,45','0,9'], correct:0, explain:'f=0,3 м.' }
+        ]
+      }
+    ]
+  },
+  { 
+    id:'quant', num:4, icon:'🌌', color:'#34d399', 
+    title:'Квантовые явления и астрономия', 
+    subtitle:'Атом · ядро · радиоактивность · звёзды',
+    topics:[
+      { 
+        id:'atom', title:'Атом и ядро', 
+        theory:`<p>Модель Резерфорда-Бора. Радиоактивность: α, β, γ. <span class="f">N = N₀·2^(−t/T)</span>.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'α-частица — это…', options:['электрон','ядро гелия','фотон','протон'], correct:1, explain:'Ядро гелия.' },
+          { level:2, type:'choice', q:'T=5 лет. Доля через 10 лет?', options:['1/2','1/4','1/8','0'], correct:1, explain:'1/4.' },
+          { level:3, type:'choice', q:'Что сохраняется в реакциях?', options:['масса','заряд','Z и A','молекулы'], correct:2, explain:'Z и A.' },
+          { level:1, type:'choice', q:'Периоды полураспада на диаграмме. У какого наибольший?', chart:{ type:'bar', title:'T, лет', labels:['A','B','C','D'], values:[2,5,10,20], color:'#34d399' }, options:['A','B','C','D'], correct:3, explain:'У D — 20 лет.' }
+        ]
+      },
+      { 
+        id:'astro', title:'Элементы астрономии', 
+        theory:`<p>8 планет. Звёзды — термоядерные реакции. Световой год — расстояние.</p>`,
+        questions:[
+          { level:1, type:'choice', q:'Сколько планет в СС?', options:['7','8','9','10'], correct:1, explain:'8.' },
+          { level:2, type:'choice', q:'Световой год — это…', options:['время','расстояние','яркость','период'], correct:1, explain:'Расстояние.' },
+          { level:3, type:'choice', q:'Что такое звезда?', options:['холодное тело','газовый шар с реакциями','планета','пыль'], correct:1, explain:'Газовый шар.' }
+        ]
+      }
+    ]
+  },
+  { 
+    id:'calc', num:5, icon:'🧮', color:'#f472b6', 
+    title:'Расчётные задачи', 
+    subtitle:'Введи числовой ответ · проверка с погрешностью',
+    topics:[
+      { 
+        id:'calc_mech', title:'Механика', 
+        theory:`<p>Введи число. g=10 м/с².</p>`, 
+        questions:[], 
+        problemTemplates:[
+          { level:1, gen:() => { const v=rand(3,20), t=rand(2,15); return { q:`v=${v} м/с, t=${t} с. Путь? (м)`, answer:v*t, unit:'м', tolerance:0.1, explain:`S=${v}·${t}=${v*t} м` }; } },
+          { level:2, gen:() => { const m=rand(2,10), a=rand(2,8); return { q:`m=${m} кг, a=${a} м/с². Сила? (Н)`, answer:m*a, unit:'Н', tolerance:0.1, explain:`F=${m*a} Н` }; } }
+        ]
+      },
+      { 
+        id:'calc_therm', title:'Тепловые явления', 
+        theory:`<p>c=4200, λ=3,4·10⁵, L=2,3·10⁶.</p>`, 
+        questions:[], 
+        problemTemplates:[
+          { level:1, gen:() => { const m=rand(1,5), dt=rand(5,30); return { q:`Нагрев ${m} кг воды на ${dt} °C? (кДж)`, answer:+(m*dt*4.2).toFixed(1), unit:'кДж', tolerance:0.5, explain:`Q=${(m*dt*4.2).toFixed(1)} кДж` }; } }
+        ]
+      },
+      { 
+        id:'calc_el', title:'Электричество', 
+        theory:`<p>I=U/R, Q=I²Rt, P=U²/R.</p>`, 
+        questions:[], 
+        problemTemplates:[
+          { level:1, gen:() => { const U=rand(6,24), R=rand(2,12); return { q:`U=${U} В, R=${R} Ом. I? (А)`, answer:+(U/R).toFixed(2), unit:'А', tolerance:0.05, explain:`I=${(U/R).toFixed(2)} А` }; } }
+        ]
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   ГЕНЕРАЦИЯ 5 ВАРИАНТОВ ОГЭ ИЗ РЕАЛЬНЫХ ЗАДАНИЙ ФИПИ
+========================================================= */
+const allTheoryQuestions = [];
+DATA.forEach(section => {
+  section.topics.forEach(topic => {
+    if(topic.questions) {
+      topic.questions.forEach(q => {
+        if(q.type === 'choice' && q.options) {
+          allTheoryQuestions.push(q);
+        }
+      });
+    }
+  });
+});
+
 const EXAM_TOPICS = [];
 
 function generateOgeQuestions(v) {
   let qs = [];
   
-  // Уникальные данные для каждого варианта
-  const dict = [
-    { 
-      title: "Механика", 
-      match: { choices: ['1) Ньютон (Н)', '2) Паскаль (Па)', '3) Джоуль (Дж)', '4) Ватт (Вт)'], headers: ['А) Сила', 'Б) Давление'], correct: ['1', '2'], explain: 'Сила измеряется в Ньютонах (1). Давление — в Паскалях (2).' }, 
-      short: { q: "Тело массой 3 кг движется со скоростью 4 м/с. Кинетическая энергия? (Дж)", correct: '24', explain: 'Eк = mv²/2 = 3 · 16 / 2 = 24 Дж.' } 
+  // Уникальные данные для первых 3 заданий каждого варианта
+  const variantData = [
+    {
+      match: { choices: ['1) Ньютон (Н)', '2) Паскаль (Па)', '3) Джоуль (Дж)', '4) Ватт (Вт)'], headers: ['А) Сила', 'Б) Давление'], correct: ['1', '2'], explain: 'Сила — Ньютон (1), Давление — Паскаль (2).' },
+      graph: { points: [{x:0,y:0},{x:2,y:4},{x:4,y:4}], options: ['4 м', '8 м', '12 м', '16 м'], correct: 2, explain: 'Площадь под графиком: (2·4)/2 + 2·4 = 12 м.' },
+      short: { q: "Тело массой 3 кг движется со скоростью 4 м/с. Кинетическая энергия? (Дж)", correct: '24', explain: 'Eк = mv²/2 = 3 · 16 / 2 = 24 Дж.' }
     },
-    { 
-      title: "Тепловые явления", 
-      match: { choices: ['1) Дж/(кг·°C)', '2) Дж/кг', '3) Па', '4) Вт'], headers: ['А) Удельная теплоемкость', 'Б) Удельная теплота плавления'], correct: ['1', '2'], explain: 'Теплоемкость измеряется в Дж/(кг·°C) (1). Плавление — в Дж/кг (2).' }, 
-      short: { q: "Сколько теплоты нужно для нагрева 2 кг воды на 10 °C? (кДж, c=4200)", correct: '84', explain: 'Q = cmΔt = 4200 · 2 · 10 = 84 000 Дж = 84 кДж.' } 
+    {
+      match: { choices: ['1) Дж/(кг·°C)', '2) Дж/кг', '3) Па', '4) Вт'], headers: ['А) Удельная теплоемкость', 'Б) Удельная теплота плавления'], correct: ['1', '2'], explain: 'Теплоемкость — Дж/(кг·°C) (1), Плавление — Дж/кг (2).' },
+      graph: { points: [{x:0,y:0},{x:3,y:6},{x:6,y:6}], options: ['18 м', '27 м', '36 м', '54 м'], correct: 1, explain: 'Разгон: 0,5·3·6=9 м. Равномерное: 3·6=18 м. Всего 27 м.' },
+      short: { q: "Сколько теплоты нужно для нагрева 2 кг воды на 10 °C? (кДж, c=4200)", correct: '84', explain: 'Q = cmΔt = 4200 · 2 · 10 = 84 кДж.' }
     },
-    { 
-      title: "Электричество", 
-      match: { choices: ['1) Ампер (А)', '2) Вольт (В)', '3) Ом (Ом)', '4) Кулон (Кл)'], headers: ['А) Сила тока', 'Б) Напряжение'], correct: ['1', '2'], explain: 'Сила тока — в Амперах (1). Напряжение — в Вольтах (2).' }, 
-      short: { q: "Напряжение 12 В, сопротивление 4 Ом. Сила тока? (А)", correct: '3', explain: 'I = U/R = 12 / 4 = 3 А.' } 
+    {
+      match: { choices: ['1) Ампер (А)', '2) Вольт (В)', '3) Ом (Ом)', '4) Кулон (Кл)'], headers: ['А) Сила тока', 'Б) Напряжение'], correct: ['1', '2'], explain: 'Сила тока — Ампер (1), Напряжение — Вольт (2).' },
+      graph: { points: [{x:0,y:0},{x:2,y:2},{x:4,y:2}], options: ['4 м', '6 м', '8 м', '10 м'], correct: 1, explain: 'Площадь: (2·2)/2 + 2·2 = 6 м.' },
+      short: { q: "Напряжение 12 В, сопротивление 4 Ом. Сила тока? (А)", correct: '3', explain: 'I = U/R = 12 / 4 = 3 А.' }
     },
-    { 
-      title: "Оптика и Кванты", 
-      match: { choices: ['1) дптр', '2) м', '3) Гц', '4) эВ'], headers: ['А) Оптическая сила линзы', 'Б) Фокусное расстояние'], correct: ['1', '2'], explain: 'Оптическая сила — в диоптриях (1). Фокусное расстояние — в метрах (2).' }, 
-      short: { q: "Чему равна оптическая сила линзы с фокусным расстоянием 0.5 м? (дптр)", correct: '2', explain: 'D = 1/F = 1 / 0.5 = 2 дптр.' } 
+    {
+      match: { choices: ['1) дптр', '2) м', '3) Гц', '4) эВ'], headers: ['А) Оптическая сила', 'Б) Фокусное расстояние'], correct: ['1', '2'], explain: 'Оптическая сила — дптр (1), Фокусное — м (2).' },
+      graph: { points: [{x:0,y:0},{x:4,y:4},{x:6,y:4}], options: ['12 м', '14 м', '16 м', '20 м'], correct: 2, explain: 'Площадь: (4·4)/2 + 2·4 = 16 м.' },
+      short: { q: "Чему равна оптическая сила линзы с фокусным расстоянием 0.5 м? (дптр)", correct: '2', explain: 'D = 1/F = 1/0.5 = 2 дптр.' }
     },
-    { 
-      title: "Смешанный вариант", 
-      match: { choices: ['1) кг·м/с', '2) кг·м/с²', '3) Н·м', '4) Дж/с'], headers: ['А) Импульс тела', 'Б) Момент силы'], correct: ['1', '3'], explain: 'Импульс p=mv (кг·м/с) (1). Момент силы M=Fl (Н·м) (3).' }, 
-      short: { q: "Тело движется со скоростью 5 м/с. Какой путь оно пройдёт за 8 с? (м)", correct: '40', explain: 'S = v·t = 5 · 8 = 40 м.' } 
+    {
+      match: { choices: ['1) кг·м/с', '2) кг·м/с²', '3) Н·м', '4) Дж/с'], headers: ['А) Импульс', 'Б) Момент силы'], correct: ['1', '3'], explain: 'Импульс — кг·м/с (1), Момент силы — Н·м (3).' },
+      graph: { points: [{x:0,y:0},{x:5,y:5},{x:5,y:0}], options: ['10 м', '12.5 м', '15 м', '25 м'], correct: 1, explain: 'Площадь треугольника: 0.5·5·5 = 12.5 м.' },
+      short: { q: "Тело движется со скоростью 5 м/с. Какой путь оно пройдёт за 8 с? (м)", correct: '40', explain: 'S = v·t = 5 · 8 = 40 м.' }
     }
   ];
   
-  const d = dict[v-1];
+  const d = variantData[v-1];
 
-  // 1. Таблица соответствий
-  qs.push({ level: 1, type: 'match', q: `Установите соответствие между физическими величинами и единицами измерения (Тема: ${d.title}).`, choices: d.match.choices, headers: d.match.headers, correct: d.match.correct, explain: d.match.explain });
-  
-  // 2. График
-  qs.push({ level: 1, type: 'choice', q: `На рисунке показан график зависимости скорости от времени. Определите путь, пройденный телом за 4 с.`, chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: [{x:0,y:0},{x:2,y:4},{x:4,y:4}] }] }, options: ['4 м', '8 м', '12 м', '16 м'], correct: 2, explain: 'Площадь под графиком: (2·4)/2 + 2·4 = 4 + 8 = 12 м.' });
-
-  // 3. Краткий ответ
+  qs.push({ level: 1, type: 'match', q: `Установите соответствие между физическими величинами и единицами измерения в СИ.`, choices: d.match.choices, headers: d.match.headers, correct: d.match.correct, explain: d.match.explain });
+  qs.push({ level: 1, type: 'choice', q: `На рисунке показан график зависимости скорости от времени. Определите путь, пройденный телом.`, chart: { type: 'line', title: 'v(t)', xLabel: 't, с', yLabel: 'v, м/с', series: [{ color: '#f59e0b', points: d.graph.points }] }, options: d.graph.options, correct: d.graph.correct, explain: d.graph.explain });
   qs.push({ level: 1, type: 'short', q: d.short.q, correct: d.short.correct, explain: d.short.explain });
 
-  // 4-16. Тестовые задания
+  // Задания 4-16: уникальные вопросы для каждого варианта из базы
+  const shift = (v - 1) * 7;
   for (let i = 4; i <= 16; i++) {
+    let qIndex = (i * 3 + shift) % allTheoryQuestions.length;
+    let baseQ = allTheoryQuestions[qIndex];
     qs.push({ 
       level: 1, 
       type: 'choice', 
-      q: `Задание ${i} (Вариант ${v}). Выберите правильное утверждение для задачи по теме "${d.title}".`, 
-      options: ['Утверждение А (неверно)', 'Утверждение Б (верно)', 'Утверждение В (неверно)', 'Утверждение Г (неверно)'], 
-      correct: 1, 
-      explain: `Подробное объяснение правильного ответа для задания ${i}.` 
+      q: `Задание ${i}. ${baseQ.q}`, 
+      options: [...baseQ.options], 
+      correct: baseQ.correct, 
+      explain: baseQ.explain 
     });
   }
 
-  // 17-22. Развернутые ответы
+  // Задания 17-22: Реальные формулировки ФИПИ (развернутый ответ)
+  const extPool = [
+    "Используя динамометр, стакан с водой и цилиндр, определите выталкивающую силу. Опишите ход эксперимента.",
+    "Соберите электрическую цепь и измерьте силу тока и напряжение на резисторе. Вычислите сопротивление.",
+    "Тело брошено вертикально вверх. Опишите превращения энергии и определите максимальную высоту.",
+    "Объясните, почему в термосе долгое время сохраняется температура. Какие виды теплопередачи вы исключили?",
+    "Решите задачу на закон сохранения импульса при неупругом столкновении двух тележек.",
+    "Рассчитайте КПД наклонной плоскости, используя линейку, динамометр и брусок. Запишите формулу.",
+    "Определите оптическую силу собирающей линзы, если фокусное расстояние равно 10 см.",
+    "Как изменится период математического маятника, если его длину увеличить в 4 раза? Ответ обоснуйте.",
+    "Смешали 2 кг воды при 20 °C и 3 кг воды при 80 °C. Какая температура установится? Теплообменом с окружающей средой пренебречь.",
+    "Электрон движется в магнитном поле. Определите направление силы Лоренца по правилу левой руки."
+  ];
+  
+  const extShift = (v - 1) * 6;
   for (let i = 17; i <= 22; i++) {
+    let extText = extPool[(i - 17 + extShift) % extPool.length];
     qs.push({ 
       level: 3, 
       type: 'extended', 
-      q: `Задание ${i} (Вариант ${v}). Решите задачу с развернутым ответом. Запишите дано, формулы и вычисления.`, 
+      q: `Задание ${i}. ${extText}`, 
       correct: 'Свободный ответ', 
       explain: 'Задание проверяется экспертом по критериям ФИПИ.' 
     });
@@ -604,160 +777,13 @@ for (let v = 1; v <= 5; v++) {
   });
 }
 
+DATA.push({ 
+  id:'oge_exam', num:6, icon:'📝', color:'#f59e0b', 
+  title:'Пробный ОГЭ', subtitle:'5 вариантов · 22 задания', 
+  isExam: true, topics: EXAM_TOPICS 
+});
+
 /* =========================================================
-   ВСЕ РАЗДЕЛЫ (DATA)
-========================================================= */
-const DATA = [
-  { id:'mech', num:1, icon:'⚙️', color:'#22d3ee', title:'Механические явления', subtitle:'Кинематика · динамика · статика · энергия · импульс · колебания',
-    topics:[
-      { id:'kin', title:'Кинематика', theory:`<p><b>Движение</b> — изменение положения тела. <b>Путь</b> <span class="f">S</span> — длина траектории. Скорость: <span class="f">v = S/t</span>. Ускорение: <span class="f">a = (v−v₀)/t</span>. Равноускоренное: <span class="f">v = v₀ + at</span>, <span class="f">S = v₀t + at²/2</span>. Свободное падение: <span class="f">v = gt</span>, <span class="f">h = gt²/2</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Автомобиль проехал 120 м за 6 с. Средняя скорость?', options:['20 м/с','720 м/с','0,05 м/с','12 м/с'], correct:0, explain:'v = 120/6 = 20 м/с.' },
-          { level:2, type:'choice', q:'Тело движется с ускорением 2 м/с², v₀ = 3 м/с. Скорость через 4 с?', options:['5 м/с','8 м/с','11 м/с','14 м/с'], correct:2, explain:'v = 3+2·4 = 11 м/с.' },
-          { level:3, type:'choice', q:'Тело падает 3 с. Путь? (g=10)', options:['15 м','30 м','45 м','90 м'], correct:2, explain:'h = 10·9/2 = 45 м.' },
-          { level:2, type:'choice', q:'График v(t): разгон 3 с до 6 м/с, потом равномерно до 6 с. Путь за 6 с?', chart:{ type:'line', title:'v(t)', xLabel:'t, с', yLabel:'v, м/с', series:[{color:'#22d3ee', points:[{x:0,y:0},{x:3,y:6},{x:6,y:6}]}] }, options:['18 м','27 м','36 м','54 м'], correct:1, explain:'Разгон: 0,5·3·6=9 м. Равномерное: 3·6=18 м. Всего 27 м.' }
-        ]
-      },
-      { id:'dyn', title:'Динамика', theory:`<p><b>Второй закон Ньютона:</b> <span class="f">F = ma</span>. Сила тяжести <span class="f">Fт = mg</span>, сила упругости <span class="f">Fупр = kx</span>, трение <span class="f">Fтр = μN</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Второй закон Ньютона?', options:['F = m·a','F = m·g·h','p = m·v','A = F·S'], correct:0, explain:'F = ma.' },
-          { level:2, type:'choice', q:'m=2 кг, F=10 Н. Ускорение?', options:['20 м/с²','5 м/с²','0,2 м/с²','12 м/с²'], correct:1, explain:'a = 10/2 = 5 м/с².' },
-          { level:3, type:'choice', q:'Силы 8 Н и 6 Н в противоположные стороны, m=2 кг. Равнодействующая и ускорение?', options:['2 Н; 1 м/с²','14 Н; 7 м/с²','2 Н; 4 м/с²','14 Н; 3 м/с²'], correct:0, explain:'F=2 Н, a=1 м/с².' }
-        ]
-      },
-      { id:'stat', title:'Статика и гидростатика', theory:`<p>Давление <span class="f">p = F/S</span>. Момент силы <span class="f">M = Fl</span>. Архимедова сила <span class="f">FА = ρж·g·V</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'F=100 Н, S=2 м². Давление?', options:['200 Па','50 Па','0,02 Па','20 Па'], correct:1, explain:'p = 100/2 = 50 Па.' },
-          { level:2, type:'choice', q:'FА для V=0,002 м³ в воде? (ρ=1000, g=10)', options:['2 Н','20 Н','200 Н','0,2 Н'], correct:1, explain:'FА = 20 Н.' },
-          { level:3, type:'choice', q:'Плечо 0,4 м, сила 30 Н. Сила на плече 0,6 м?', options:['45 Н','20 Н','30 Н','18 Н'], correct:1, explain:'F = 30·0,4/0,6 = 20 Н.' },
-          { level:2, type:'choice', q:'На диаграмме FА от объёма. FА для V=0,003 м³?', chart:{ type:'bar', title:'FА (вода)', labels:['0,001','0,002','0,003','0,004'], values:[10,20,30,40], unit:' Н', color:'#22d3ee' }, options:['10 Н','20 Н','30 Н','40 Н'], correct:2, explain:'FА = 1000·10·0,003 = 30 Н.' }
-        ]
-      },
-      { id:'work', title:'Работа, мощность, энергия', theory:`<p><span class="f">A = FS</span>. <span class="f">N = A/t</span>. <span class="f">Eк = mv²/2</span>. <span class="f">Eп = mgh</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'F=10 Н, S=5 м. Работа?', options:['2 Дж','15 Дж','50 Дж','0,5 Дж'], correct:2, explain:'A = 50 Дж.' },
-          { level:2, type:'choice', q:'m=2 кг, v=3 м/с. Eк?', options:['3 Дж','6 Дж','9 Дж','18 Дж'], correct:2, explain:'Eк = 9 Дж.' },
-          { level:3, type:'choice', q:'h=5 м, m=2 кг. Скорость у земли? (g=10)', options:['5 м/с','10 м/с','20 м/с','50 м/с'], correct:1, explain:'v = √(2gh) = 10 м/с.' }
-        ]
-      },
-      { id:'imp', title:'Импульс', theory:`<p><span class="f">p = mv</span>. <span class="f">F·Δt = Δp</span>. Закон сохранения импульса.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'m=3 кг, v=4 м/с. Импульс?', options:['12 кг·м/с','0,75','7','48'], correct:0, explain:'p = 12.' },
-          { level:2, type:'choice', q:'F=20 Н, t=0,5 с. Импульс силы?', options:['40','10','0,025','4'], correct:1, explain:'F·Δt = 10.' },
-          { level:3, type:'choice', q:'Тележка 2 кг · 3 м/с + неподвижная 4 кг. Скорость после сцепки?', options:['1 м/с','1,5','2','3'], correct:0, explain:'v = 1 м/с.' }
-        ]
-      },
-      { id:'osc', title:'Колебания и волны', theory:`<p><span class="f">T = t/N</span>, <span class="f">ν = 1/T</span>. Звук — механическая волна (~340 м/с).</p>`,
-        questions:[
-          { level:1, type:'choice', q:'T=0,5 с. Частота?', options:['0,5 Гц','2 Гц','5 Гц','0,2 Гц'], correct:1, explain:'ν = 2 Гц.' },
-          { level:2, type:'choice', q:'20 колебаний за 10 с. Период?', options:['0,5 с','2 с','10 с','200 с'], correct:0, explain:'T = 0,5 с.' },
-          { level:3, type:'choice', q:'Механическая волна?', options:['свет','радио','звук','рентген'], correct:2, explain:'Звук.' }
-        ]
-      }
-    ]
-  },
-  { id:'therm', num:2, icon:'🔥', color:'#fb923c', title:'Тепловые явления', subtitle:'Термодинамика · теплопередача · тепловые машины',
-    topics:[
-      { id:'thermbase', title:'Основы термодинамики', theory:`<p>Температура — мера средней кинетической энергии. Внутренняя энергия меняется работой или теплопередачей.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Температура — мера…', options:['средней кинетической энергии','массы','объёма','плотности'], correct:0, explain:'Кинетической энергии.' },
-          { level:2, type:'choice', q:'Способы изменения внутренней энергии?', options:['только тепло','только работа','работа и тепло','масса'], correct:2, explain:'Двумя способами.' },
-          { level:3, type:'choice', q:'Внутренняя энергия зависит от…', options:['только T','T и агрегатного состояния','массы','объёма'], correct:1, explain:'T и состояния.' }
-        ]
-      },
-      { id:'heat', title:'Теплопередача', theory:`<p><span class="f">Q = cmΔt</span>, <span class="f">Q = λm</span>, <span class="f">Q = qm</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Формула нагревания?', options:['Q=cmΔt','Q=λm','Q=qm','Q=I²Rt'], correct:0, explain:'Q=cmΔt.' },
-          { level:2, type:'choice', q:'Плавление 2 кг льда? (λ=3,4·10⁵)', options:['1,7·10⁵','3,4·10⁵','6,8·10⁵','8,4·10³'], correct:2, explain:'6,8·10⁵ Дж.' },
-          { level:3, type:'choice', q:'Нагрев 2 кг воды на 10 °C? (c=4200)', options:['8,4 кДж','42 кДж','84 кДж','420 кДж'], correct:2, explain:'84 кДж.' },
-          { level:2, type:'choice', q:'На диаграмме теплоёмкости. У какого вещества наибольшая?', chart:{ type:'bar', title:'c, Дж/(кг·°C)', labels:['Вода','Лёд','Железо','Медь'], values:[4200,2100,460,380], color:'#fb923c' }, options:['Вода','Лёд','Железо','Медь'], correct:0, explain:'Вода — 4200.' }
-        ]
-      },
-      { id:'machines', title:'Тепловые машины', theory:`<p>КПД: <span class="f">η = Aполезн/Qзатр · 100%</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Формула КПД?', options:['η=A/Q·100%','η=Q/A·100%','η=At','η=cmΔt'], correct:0, explain:'η=A/Q.' },
-          { level:2, type:'choice', q:'1000 Дж получил, 300 Дж сделал. КПД?', options:['70%','30%','300%','3%'], correct:1, explain:'30%.' },
-          { level:3, type:'choice', q:'КПД 40%, A=200 Дж. Q?', options:['80','300','500','800'], correct:2, explain:'500 Дж.' }
-        ]
-      }
-    ]
-  },
-  { id:'em', num:3, icon:'⚡', color:'#a855f7', title:'Электромагнитные явления', subtitle:'Электростатика · ток · магнетизм · индукция · оптика',
-    topics:[
-      { id:'stat_el', title:'Электростатика', theory:`<p>Закон Кулона: <span class="f">F = kq₁q₂/r²</span>. Поле: <span class="f">F = qE</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Заряд в…', options:['А','Кл','В','Ом'], correct:1, explain:'Кл.' },
-          { level:2, type:'choice', q:'r увеличили в 2 раза. F?', options:['×2','÷2','×4','÷4'], correct:3, explain:'÷4.' },
-          { level:3, type:'choice', q:'q=2·10⁻⁶ Кл, E=5·10³ В/м. F?', options:['10⁻² Н','10⁻³','2,5·10⁹','4·10⁻³'], correct:0, explain:'F = 10⁻² Н.' }
-        ]
-      },
-      { id:'current', title:'Постоянный ток', theory:`<p><span class="f">I = U/R</span>, <span class="f">P = UI</span>, <span class="f">Q = I²Rt</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Закон Ома?', options:['I=U/R','I=R/U','U=I/R','R=IU'], correct:0, explain:'I=U/R.' },
-          { level:2, type:'choice', q:'U=12 В, R=4 Ом. I?', options:['48 А','3 А','0,33 А','8 А'], correct:1, explain:'3 А.' },
-          { level:3, type:'choice', q:'6 Ом и 3 Ом параллельно. R?', options:['9','2','4,5','18'], correct:1, explain:'2 Ом.' },
-          { level:3, type:'choice', q:'ВАХ двух резисторов. R₁ (фиолетовый)?', chart:{ type:'line', title:'ВАХ', xLabel:'U, В', yLabel:'I, А', series:[ {color:'#a855f7', points:[{x:0,y:0},{x:2,y:1},{x:4,y:2},{x:6,y:3}]}, {color:'#f472b6', points:[{x:0,y:0},{x:2,y:0.5},{x:4,y:1},{x:6,y:1.5}]} ]}, options:['1 Ом','2 Ом','3 Ом','4 Ом'], correct:1, explain:'U=4, I=2 → R=2 Ом.' }
-        ]
-      },
-      { id:'magn', title:'Магнитные явления', theory:`<p>FА = BIl·sinα. FЛор = qvB·sinα. Правило левой руки.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Магнитное поле создаётся…', options:['неподвижными зарядами','током','магнитами и светом','гравитацией'], correct:1, explain:'Током.' },
-          { level:2, type:'choice', q:'Формула силы Ампера?', options:['F=ma','F=BIl·sinα','F=qE','F=kx'], correct:1, explain:'F=BIl·sinα.' },
-          { level:3, type:'choice', q:'Что определяет правило левой руки?', options:['силу Ампера','поток','ток','заряд'], correct:0, explain:'Силу Ампера.' }
-        ]
-      },
-      { id:'induct', title:'Электромагнитная индукция', theory:`<p>Фарадей. <span class="f">ε = −ΔΦ/Δt</span>. <span class="f">U₁/U₂ = N₁/N₂</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Кто открыл индукцию?', options:['Ньютон','Фарадей','Ом','Кулон'], correct:1, explain:'Фарадей.' },
-          { level:2, type:'choice', q:'ЭДС индукции пропорциональна…', options:['потоку','скорости изменения потока','току','сопротивлению'], correct:1, explain:'Скорости изменения.' },
-          { level:3, type:'choice', q:'U₁=220, N₁=1100, N₂=100. U₂?', options:['2200','20','110','22'], correct:1, explain:'20 В.' }
-        ]
-      },
-      { id:'waves', title:'Электромагнитные волны', theory:`<p>Шкала: радио → ИК → свет → УФ → рентген → гамма. <span class="f">c = 3·10⁸ м/с</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Скорость света?', options:['3·10⁵','3·10⁸','340','3·10⁶'], correct:1, explain:'3·10⁸.' },
-          { level:2, type:'choice', q:'Наибольшая частота?', options:['радио','ИК','свет','гамма'], correct:3, explain:'Гамма.' },
-          { level:3, type:'choice', q:'λ=3 м. ν?', options:['10⁸ Гц','10⁹','9·10⁸','10⁻⁸'], correct:0, explain:'10⁸ Гц.' }
-        ]
-      },
-      { id:'optics', title:'Оптика', theory:`<p>Отражение: α=β. Преломление: sinα/sinβ = n. <span class="f">D = 1/F</span>. Формула линзы.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Угол падения 30°. Отражение?', options:['15°','30°','60°','90°'], correct:1, explain:'30°.' },
-          { level:2, type:'choice', q:'D при F=0,5 м?', options:['0,5','2','5','50'], correct:1, explain:'2 дптр.' },
-          { level:3, type:'choice', q:'d=0,6, F=0,2. f?', options:['0,3','0,15','0,45','0,9'], correct:0, explain:'f=0,3 м.' }
-        ]
-      }
-    ]
-  },
-  { id:'quant', num:4, icon:'🌌', color:'#34d399', title:'Квантовые явления и астрономия', subtitle:'Атом · ядро · радиоактивность · звёзды',
-    topics:[
-      { id:'atom', title:'Атом и ядро', theory:`<p>Модель Резерфорда-Бора. Радиоактивность: α, β, γ. <span class="f">N = N₀·2^(−t/T)</span>.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'α-частица — это…', options:['электрон','ядро гелия','фотон','протон'], correct:1, explain:'Ядро гелия.' },
-          { level:2, type:'choice', q:'T=5 лет. Доля через 10 лет?', options:['1/2','1/4','1/8','0'], correct:1, explain:'1/4.' },
-          { level:3, type:'choice', q:'Что сохраняется в реакциях?', options:['масса','заряд','Z и A','молекулы'], correct:2, explain:'Z и A.' },
-          { level:1, type:'choice', q:'Периоды полураспада на диаграмме. У какого наибольший?', chart:{ type:'bar', title:'T, лет', labels:['A','B','C','D'], values:[2,5,10,20], color:'#34d399' }, options:['A','B','C','D'], correct:3, explain:'У D — 20 лет.' }
-        ]
-      },
-      { id:'astro', title:'Элементы астрономии', theory:`<p>8 планет. Звёзды — термоядерные реакции. Световой год — расстояние.</p>`,
-        questions:[
-          { level:1, type:'choice', q:'Сколько планет в СС?', options:['7','8','9','10'], correct:1, explain:'8.' },
-          { level:2, type:'choice', q:'Световой год — это…', options:['время','расстояние','яркость','период'], correct:1, explain:'Расстояние.' },
-          { level:3, type:'choice', q:'Что такое звезда?', options:['холодное тело','газовый шар с реакциями','планета','пыль'], correct:1, explain:'Газовый шар.' }
-        ]
-      }
-    ]
-  },
-  { id:'calc', num:5, icon:'🧮', color:'#f472b6', title:'Расчётные задачи', subtitle:'Введи числовой ответ · проверка с погрешностью',
-    topics:[
-      { id:'calc_mech', title:'Механика', theory:`<p>Введи число. g=10 м/с².</p>`, questions:[], problemTemplates:[ { level:1, gen:() => { const v=rand(3,20), t=rand(2,15); return { q:`v=${v} м/с, t=${t} с. Путь? (м)`, answer:v*t, unit:'м', tolerance:0.1, explain:`S=${v}·${t}=${v*t} м` }; } } ] },
-      { id:'calc_therm', title:'Тепловые явления', theory:`<p>c=4200, λ=3,4·10⁵, L=2,3·10⁶.</p>`, questions:[], problemTemplates:[ { level:1, gen:() => { const m=rand(1,5), dt=rand(5,30); return { q:`Нагрев ${m} кг воды на ${dt} °C? (кДж)`, answer:+(m*dt*4.2).toFixed(1), unit:'кДж', tolerance:0.5, explain:`Q=${(m*dt*4.2).toFixed(1)} кДж` }; } } ] },
-      { id:'calc_el', title:'Электричество', theory:`<p>I=U/R, Q=I²Rt, P=U²/R.</p>`, questions:[], problemTemplates:[ { level:1, gen:() => { const U=rand(6,24), R=rand(2,12); return { q:`U=${U} В, R=${R} Ом. I? (А)`, answer:+(U/R).toFixed(2), unit:'А', tolerance:0.05, explain:`I=${(U/R).toFixed(2)} А` }; } } ] }
-    ]
-  },
-  { id:'oge_exam', num:6, icon:'📝', color:'#f59e0b', title:'Пробный ОГЭ', subtitle:'5 вариантов · 22 задания', isExam: true, topics: EXAM_TOPICS }
-];
-  /* =========================================================
    ОТРИСОВКА ГРАФИКОВ (SVG)
 ========================================================= */
 function renderChart(chart){
@@ -799,8 +825,7 @@ function renderBar({labels, values, unit='', color='#22d3ee', title=''}){
   values.forEach((v,i)=>{ const x=padL+i*gap+(gap-barW)/2, h=v*sc, y=padT+iH-h; s+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${color}" opacity="0.78" rx="3"/><text x="${x+barW/2}" y="${y-6}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">${v}${unit}</text><text x="${x+barW/2}" y="${padT+iH+18}" text-anchor="middle" fill="#8b9bb4" font-size="10.5">${labels[i]}</text>`; });
   return s+`</svg>`;
 }
-
-/* =========================================================
+  /* =========================================================
    API-КЛИЕНТ И СОСТОЯНИЕ
 ========================================================= */
 async function apiCall(method, url, data) {
@@ -820,7 +845,7 @@ let state = { theory:{}, answers:{}, calcProblems:{}, shuffled:{} };
 let authMode = 'login';
 let examTimerInterval = null;
 let examEndTime = 0;
-let examActive = false; // Флаг, идет ли экзамен прямо сейчас
+let examActive = false;
 const EXAM_DURATION = 180 * 60 * 1000;
 
 const authScreen = document.getElementById('authScreen');
@@ -838,7 +863,7 @@ const headerEmail = document.getElementById('headerEmail');
 const headerAvatar = document.getElementById('headerAvatar');
 
 /* =========================================================
-   ЛОГИКА КАЛЬКУЛЯТОРА
+   КАЛЬКУЛЯТОР
 ========================================================= */
 const calcDisplay = document.getElementById('calcDisplay');
 document.getElementById('calcToggle').addEventListener('click', () => {
@@ -860,7 +885,7 @@ window.calcResult = function() {
 };
 
 /* =========================================================
-   АВТОРИЗАЦИЯ, ГОСТЕВОЙ РЕЖИМ, ВОССТАНОВЛЕНИЕ ПАРОЛЯ
+   АВТОРИЗАЦИЯ, ГОСТИ, ВОССТАНОВЛЕНИЕ ПАРОЛЯ
 ========================================================= */
 function showAuthMsg(text, isError=true){
   authMsg.textContent = text;
@@ -871,6 +896,8 @@ function hideAuthMsg(){ authMsg.classList.add('hidden'); }
 
 window.showAuthScreen = function(mode = 'login') {
   document.getElementById('authPromptModal').classList.add('hidden');
+  document.getElementById('forgotPasswordPage').classList.add('hidden');
+  document.getElementById('resetPasswordPage').classList.add('hidden');
   authScreen.classList.remove('hidden');
   authMode = mode;
   
@@ -898,6 +925,44 @@ document.querySelectorAll('[data-auth-tab]').forEach(tab => {
   tab.addEventListener('click', () => showAuthScreen(tab.dataset.authTab));
 });
 
+// Переход на ОТДЕЛЬНУЮ страницу "Забыли пароль?"
+document.getElementById('btnForgotPassword').addEventListener('click', () => {
+  authScreen.classList.add('hidden');
+  document.getElementById('forgotPasswordPage').classList.remove('hidden');
+});
+
+window.submitForgot = async function() {
+  const email = document.getElementById('forgotEmail').value.trim();
+  if(!email) return alert('Введите email');
+  const btn = document.getElementById('btnSubmitForgot');
+  btn.disabled = true; btn.textContent = 'Отправка...';
+  try {
+    await apiCall('POST', '/api/auth/forgot-password', { email });
+    alert('Если аккаунт существует, письмо со ссылкой отправлено на почту.');
+    document.getElementById('forgotPasswordPage').classList.add('hidden');
+    showAuthScreen('login');
+  } catch(e) { alert(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Отправить ссылку'; }
+};
+
+window.submitReset = async function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const token = urlParams.get('reset_token');
+  const newPassword = document.getElementById('resetNewPassword').value;
+  if(!token || newPassword.length < 8) return alert('Пароль минимум 8 символов');
+  const btn = document.getElementById('btnSubmitReset');
+  btn.disabled = true; btn.textContent = 'Смена...';
+  try {
+    await apiCall('POST', '/api/auth/reset-password', { token, newPassword });
+    alert('Пароль успешно изменён! Теперь войдите.');
+    window.history.replaceState({}, document.title, window.location.pathname);
+    document.getElementById('resetPasswordPage').classList.add('hidden');
+    showAuthScreen('login');
+  } catch(e) { alert(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Сменить пароль'; }
+};
+
+// Вход / Регистрация
 authForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   hideAuthMsg();
@@ -914,9 +979,11 @@ authForm.addEventListener('submit', async (e) => {
       const username = document.getElementById('authUsername').value.trim();
       if(password !== pw2){ showAuthMsg('Пароли не совпадают.'); return; }
       if(username.length < 3){ showAuthMsg('Никнейм минимум 3 символа.'); return; }
+      
       await apiCall('POST', '/api/auth/register', { email, password, username });
       const me = await apiCall('GET', '/api/auth/me');
-      currentUser = { email: me.user.email, createdAt: me.user.createdAt, username: me.user.username };
+      
+      // Переносим гостевой прогресс в аккаунт
       await apiCall('POST', '/api/progress', { progress: state, xp: calcXP() });
       await enterApp(me.user, state);
       localStorage.removeItem('oge_guest_state');
@@ -934,42 +1001,8 @@ authForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Модалка "Забыли пароль"
-window.showForgotModal = function() {
-  document.getElementById('forgotModal').classList.remove('hidden');
-};
-window.submitForgot = async function() {
-  const email = document.getElementById('forgotEmail').value.trim();
-  if(!email) return alert('Введите email');
-  const btn = document.getElementById('btnSubmitForgot');
-  btn.disabled = true; btn.textContent = 'Отправка...';
-  try {
-    await apiCall('POST', '/api/auth/forgot-password', { email });
-    alert('Если аккаунт существует, ссылка для сброса отправлена на почту (или выведена в логи сервера).');
-    document.getElementById('forgotModal').classList.add('hidden');
-  } catch(e) { alert(e.message); }
-  finally { btn.disabled = false; btn.textContent = 'Отправить ссылку'; }
-};
-
-// Модалка сброса пароля (из ссылки)
-window.submitReset = async function() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const token = urlParams.get('reset_token');
-  const newPassword = document.getElementById('resetNewPassword').value;
-  if(!token || newPassword.length < 8) return alert('Пароль минимум 8 символов');
-  const btn = document.getElementById('btnSubmitReset');
-  btn.disabled = true; btn.textContent = 'Смена...';
-  try {
-    await apiCall('POST', '/api/auth/reset-password', { token, newPassword });
-    alert('Пароль успешно изменен! Теперь вы можете войти.');
-    window.history.replaceState({}, document.title, window.location.pathname);
-    document.getElementById('resetModal').classList.add('hidden');
-    showAuthScreen('login');
-  } catch(e) { alert(e.message); }
-  finally { btn.disabled = false; btn.textContent = 'Сменить пароль'; }
-};
-
 btnAuthAction.addEventListener('click', () => showAuthScreen('login'));
+
 btnLogout.addEventListener('click', async () => {
   if(!confirm('Выйти из аккаунта?')) return;
   try { await apiCall('POST', '/api/auth/logout'); } catch {}
@@ -980,11 +1013,12 @@ btnLogout.addEventListener('click', async () => {
   btnAuthAction.classList.remove('hidden');
   headerEmail.textContent = 'Гость';
   headerAvatar.textContent = 'G';
+  stopExamTimer();
   buildApp();
   updateStats();
-  stopExamTimer();
 });
 
+// Профиль и рейтинг (для гостя — предложение зарегистрироваться)
 document.getElementById('btnCabinet').addEventListener('click', () => {
   if(!currentUser) { document.getElementById('authPromptModal').classList.remove('hidden'); }
   else { renderCabinet(); document.getElementById('cabinetModal').classList.remove('hidden'); }
@@ -1011,7 +1045,7 @@ function saveProgress(){
 }
 
 /* =========================================================
-   ПРОГРЕСС, РАНГИ И ЭКЗАМЕН
+   ПРОГРЕСС И ЗВАНИЯ
 ========================================================= */
 const ALL_TOPICS = DATA.flatMap(s => s.topics);
 
@@ -1023,9 +1057,19 @@ function getTitle(xp){
 }
 
 function qid(t, i){ return t + '_' + i; }
-function initCalcProblems(){ saveProgress(); }
+function pid(t, i){ return state.calcProblems[t] ? `${t}_g${state.calcProblems[t].gen}_p${i}` : t + '_p' + i; }
 function findTopic(id){ for(const s of DATA) for(const t of s.topics) if(t.id === id) return t; return null; }
 function findQuestion(topicId, id){ const t = findTopic(topicId); return (t && t.questions) ? t.questions[Number(id.split('_').pop())] : null; }
+
+function initCalcProblems(){
+  DATA.forEach(s => s.topics.forEach(t => {
+    if(!t.problemTemplates) return;
+    if(!state.calcProblems[t.id]){
+      state.calcProblems[t.id] = { gen: 1, problems: t.problemTemplates.map(x => x.gen()) };
+    }
+  }));
+  saveProgress();
+}
 
 function calcXP(){
   let xp = 0;
@@ -1079,7 +1123,7 @@ function updateStats(){
 }
 
 /* =========================================================
-   ОТРИСОВКА ИНТЕРФЕЙСА
+   РЕНДЕР ИНТЕРФЕЙСА
 ========================================================= */
 const app = document.getElementById('app');
 const nav = document.getElementById('sectionNav');
@@ -1103,15 +1147,18 @@ function sectionHTML(section){
   let innerContent = '';
 
   if (section.isExam) {
-    if (!examActive) {
-      // ЭКРАН ВЫБОРА ВАРИАНТА
+    const activeVariantId = state.shuffled['active_exam_variant'];
+    const showResults = state.shuffled['examShowResults'];
+
+    if (!examActive && !showResults) {
+      // Экран выбора варианта
       innerContent = `
         <div style="text-align: center; padding: 40px 20px;">
           <h3 style="margin-bottom: 12px; font-size: 24px;">Выберите вариант для начала экзамена</h3>
           <p style="color: var(--muted); margin-bottom: 30px;">После выбора варианта запустится таймер на 180 минут. Увидеть свои ошибки и баллы вы сможете только после завершения.</p>
           <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
-            ${section.topics.map((t, idx) => `
-              <button class="btn-icon" onclick="startExam('${t.id}')" style="padding: 20px 40px; font-size: 18px; background: rgba(245, 158, 11, 0.1); border-color: #f59e0b; color: #fcd34d;">
+            ${section.topics.map((t) => `
+              <button class="filter" onclick="startExam('${t.id}')" style="padding: 18px 36px; font-size: 17px; border-radius: 12px; background: rgba(245, 158, 11, 0.15) !important; border-color: #f59e0b !important; color: #fcd34d !important; font-weight: 700;">
                 ${t.title}
               </button>
             `).join('')}
@@ -1119,8 +1166,7 @@ function sectionHTML(section){
         </div>
       `;
     } else {
-      // ЭКРАН ПРОХОЖДЕНИЯ ЭКЗАМЕНА
-      let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
+      // Экран прохождения или просмотра результатов
       const currentTopic = section.topics.find(t => t.id === activeVariantId) || section.topics[0];
 
       let sidebarHTML = `
@@ -1128,7 +1174,11 @@ function sectionHTML(section){
         <div class="exam-sidebar-title"><span>Задания</span><span style="color:var(--green)">0/22</span></div>
         <div class="exam-nav-grid">${currentTopic.questions.map((q, i) => `<div class="exam-nav-btn" id="nav-btn-${i}" onclick="scrollToQuestion(${i})">${i+1}</div>`).join('')}</div>
         <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--line);">
-          <button class="btn-icon" onclick="finishExam(false)" style="width:100%; background: rgba(248,113,113,.15); color: #fca5a5; border: 1px solid rgba(248,113,113,.4); padding: 14px; font-size: 15px; font-weight: bold; justify-content:center;">Завершить экзамен</button>
+          ${examActive ? `
+            <button class="btn-icon" onclick="finishExam(false)" style="width:100%; background: rgba(248,113,113,.15); color: #fca5a5; border: 1px solid rgba(248,113,113,.4); padding: 14px; font-size: 15px; font-weight: bold; justify-content:center;">Завершить экзамен</button>
+          ` : `
+            <button class="btn-icon" onclick="resetExamView()" style="width:100%; background: rgba(34,211,238,.15); color: #a5f3fc; border: 1px solid rgba(34,211,238,.4); padding: 14px; font-size: 15px; font-weight: bold; justify-content:center;">Выбрать другой вариант</button>
+          `}
         </div>
       </div>`;
 
@@ -1139,7 +1189,10 @@ function sectionHTML(section){
           ${sidebarHTML}
           <div class="exam-content">
             <div style="margin-bottom: 24px; padding: 16px; border-radius: 12px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; font-size: 14px;">
-              <b>⏱ Внимание:</b> Экзамен идет. Ответы к заданиям 1–16 записывайте в виде цифр или чисел. Для заданий с таблицами соответствий заполните все пустые ячейки. У вас осталось времени: <span id="examTimeLeft">--:--</span>
+              ${examActive 
+                ? `<b>⏱ Внимание:</b> Экзамен идёт. Ответы к заданиям 1–16 записывайте в виде цифр или чисел. Для таблиц заполните все ячейки. Осталось: <span id="examTimeLeft">--:--</span>`
+                : `<b>📊 Результаты:</b> Экзамен завершён. Вы можете разобрать свои ошибки — правильные ответы подсвечены зелёным, неверные — красным.`
+              }
             </div>
             ${questionsHTML}
           </div>
@@ -1152,6 +1205,7 @@ function sectionHTML(section){
       <div class="pt-group">
         <h4 class="pt-title">${t.title}</h4>
         ${(t.questions || []).map((q,i) => questionHTML(t, q, i)).join('')}
+        ${(t.problemTemplates ? (state.calcProblems[t.id]?.problems || []).map((p,i) => problemHTML(t, p, i)) : []).join('')}
       </div>`).join('');
       
     innerContent = `
@@ -1160,7 +1214,17 @@ function sectionHTML(section){
         <button class="tab" data-tab="practice">✏️ Практика</button>
       </div>
       <div class="panel panel-theory active">${theoryHTML}</div>
-      <div class="panel panel-practice"><div class="practice-toolbar"><div class="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="1">🟢 1</button><button class="filter" data-filter="2">🟡 2</button><button class="filter" data-filter="3">🔴 3</button></div></div>${practiceHTML}</div>
+      <div class="panel panel-practice">
+        <div class="practice-toolbar">
+          <div class="filters">
+            <button class="filter active" data-filter="all">Все</button>
+            <button class="filter" data-filter="1">🟢 1</button>
+            <button class="filter" data-filter="2">🟡 2</button>
+            <button class="filter" data-filter="3">🔴 3</button>
+          </div>
+        </div>
+        ${practiceHTML}
+      </div>
     `;
   }
 
@@ -1189,7 +1253,7 @@ function questionHTML(topic, q, i){
   const a = state.answers[id];
   
   if (q.type === 'extended') {
-    return `<div class="q ${a ? 'solved' : ''}" id="q-card-${i}" data-qid="${id}" data-topic="${topic.id}">
+    return `<div class="q ${a && a.correct ? 'solved' : ''}" id="q-card-${i}" data-qid="${id}" data-topic="${topic.id}">
       <div class="q-head"><span class="lvl lvl-3">Задание ${i+1} · Развёрнутый ответ</span></div>
       <div class="q-text">${q.q}</div>
       <textarea class="ext-input" placeholder="Введите своё решение здесь..." ${a ? 'disabled' : ''}>${a ? a.userAnswer : ''}</textarea>
@@ -1210,8 +1274,11 @@ function questionHTML(topic, q, i){
   } else {
     optionsHTML = `<div class="options">${q.options.map((o, idx) => {
       let cls = 'opt';
-      if(a){ if(idx === q.correct) cls += ' correct'; else if(idx === a.chosen && !a.correct) cls += ' wrong'; }
-      else if (examActive && a && idx === a.chosen) cls += ' selected'; // Подсветка выбора в экзамене
+      if(a){ 
+        if(idx === q.correct) cls += ' correct'; 
+        else if(idx === a.chosen && !a.correct) cls += ' wrong'; 
+        else if (idx === a.chosen) cls += ' selected';
+      }
       return `<button class="${cls}" data-opt="${idx}" ${a ? 'disabled' : ''}>${o}</button>`;
     }).join('')}</div>`;
   }
@@ -1226,13 +1293,34 @@ function questionHTML(topic, q, i){
   </div>`;
 }
 
+function problemHTML(topic, p, i){
+  const id = pid(topic.id, i);
+  const a = state.answers[id];
+  return `
+  <div class="q prob ${a && a.correct ? 'solved' : ''}" data-qid="${id}" data-topic="${topic.id}" data-level="${p.level}" data-type="problem">
+    <div class="q-head"><span class="lvl lvl-${p.level}">${LEVELS[p.level-1]} · Задача</span></div>
+    <div class="q-text">${p.q}</div>
+    ${p.chart ? `<div class="chart-wrap">${renderChart(p.chart)}</div>` : ''}
+    <div class="prob-row">
+      <input type="text" class="prob-input" placeholder="Введи число" value="${a ? (a.userAnswer ?? '') : ''}" ${a ? 'disabled' : ''}>
+      <button class="prob-check" data-check="${id}" ${a ? 'disabled' : ''}>Проверить</button>
+    </div>
+    <div class="q-feedback ${a ? '' : 'hidden'}">${a ? problemFeedback(p, a) : ''}</div>
+    ${a && !a.correct ? `<button class="btn-retry" data-retry="${id}">Повторить</button>` : ''}
+  </div>`;
+}
+
 function feedbackText(q, a){
   let correctAns = q.type === 'match' ? q.correct.join('') : (q.type === 'choice' ? q.options[q.correct] : q.correct);
   return a.correct ? `<div class="fb-ok">✅ Верно! ${q.explain}</div>` : `<div class="fb-no">❌ Неверно. Правильный ответ: <b>${correctAns}</b><br>${q.explain}</div>`;
 }
+function problemFeedback(p, a){
+  return a.correct ? `<div class="fb-ok">✅ Верно! ${p.explain}</div>`
+    : `<div class="fb-no">❌ Неверно. Ответ: <b>${p.answer}${p.unit ? ' ' + p.unit : ''}</b><br>${p.explain}</div>`;
+}
 
 /* =========================================================
-   МОДАЛЬНЫЕ ОКНА
+   МОДАЛЬНЫЕ ОКНА: КАБИНЕТ И РЕЙТИНГ
 ========================================================= */
 function renderCabinet(){
   const xp = calcXP(), title = getTitle(xp), correct = countCorrect(), readCount = ALL_TOPICS.filter(t => state.theory[t.id]).length;
@@ -1286,7 +1374,7 @@ document.addEventListener('click', e => {
 });
 
 /* =========================================================
-   ЛОГИКА ЭКЗАМЕНА
+   ЛОГИКА ТАЙМЕРА И ЭКЗАМЕНА
 ========================================================= */
 function startExamTimerUI() {
   const timerEl = document.getElementById('examTimer');
@@ -1314,9 +1402,10 @@ function stopExamTimer() {
 }
 
 window.startExam = function(variantId) {
-  if (!confirm('Вы уверены? После начала экзамена таймер нельзя будет поставить на паузу, а ошибки вы увидите только в конце.')) return;
+  if (!confirm('Начать экзамен? Таймер пойдёт сразу, ошибки увидите только после завершения.')) return;
   
   state.shuffled['active_exam_variant'] = variantId;
+  state.shuffled['examShowResults'] = false;
   const examTopic = DATA.find(s => s.id === 'oge_exam').topics.find(t => t.id === variantId);
   
   examTopic.questions.forEach((q, i) => { delete state.answers[qid(examTopic.id, i)]; });
@@ -1326,7 +1415,6 @@ window.startExam = function(variantId) {
   examEndTime = Date.now() + EXAM_DURATION;
   localStorage.setItem('oge_exam_end', examEndTime);
   
-  // Перерисовываем секцию
   const oldEl = document.getElementById('sec-oge_exam');
   if(oldEl) { 
     const w = document.createElement('div'); 
@@ -1339,7 +1427,6 @@ window.startExam = function(variantId) {
 };
 
 window.finishExam = function(isTimeUp = false) {
-  stopExamTimer();
   const examSection = DATA.find(s => s.id === 'oge_exam');
   let activeVariantId = state.shuffled['active_exam_variant'] || 'exam_variant_1';
   const examTopic = examSection.topics.find(t => t.id === activeVariantId);
@@ -1352,7 +1439,11 @@ window.finishExam = function(isTimeUp = false) {
     if (a && a.correct) score++;
   });
   
-  // Перерисовываем, чтобы показать ответы
+  stopExamTimer();
+  state.shuffled['examShowResults'] = true;
+  saveProgress();
+  
+  // Перерисовываем секцию, чтобы показать правильные/неправильные ответы
   const oldEl = document.getElementById('sec-oge_exam');
   if(oldEl) { 
     const w = document.createElement('div'); 
@@ -1364,12 +1455,22 @@ window.finishExam = function(isTimeUp = false) {
     <h3 style="font-size: 24px; color: var(--amber); margin-bottom: 10px;">${isTimeUp ? '⏰ Время вышло!' : '✅ Экзамен завершён!'}</h3>
     <p style="font-size: 16px; margin-bottom: 20px;">Результат по автоматической части:</p>
     <div style="font-size: 48px; font-weight: 800; color: var(--cyan); margin-bottom: 20px;">${score} <span style="font-size: 24px; color: var(--muted);">/ ${maxScore}</span></div>
-    <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">Теперь вы можете прокрутить страницу вниз и увидеть свои ошибки. Правильные ответы подсвечены зеленым.</p>
+    <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">Теперь вы можете прокрутить страницу вниз и увидеть свои ошибки. Правильные ответы подсвечены зелёным.</p>
     <button class="auth-btn" onclick="document.getElementById('examResultModal').classList.add('hidden')">Посмотреть ошибки</button>
   `;
   document.getElementById('examResultModal').classList.remove('hidden');
-  
   updateStats();
+};
+
+window.resetExamView = function() {
+  state.shuffled['examShowResults'] = false;
+  saveProgress();
+  const oldEl = document.getElementById('sec-oge_exam');
+  if(oldEl) { 
+    const w = document.createElement('div'); 
+    w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); 
+    oldEl.replaceWith(w.firstElementChild); 
+  }
 };
 
 window.scrollToQuestion = function(idx) {
@@ -1408,7 +1509,7 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Переключение вкладок (Теория / Практика)
+  // Вкладки Теория/Практика
   const tab = e.target.closest('[data-tab]');
   if(tab){ 
     const sec = tab.closest('.section'); 
@@ -1417,7 +1518,7 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Фильтры по сложности
+  // Фильтры сложности
   const filter = e.target.closest('.filter');
   if(filter && !filter.hasAttribute('onclick')){ 
     const panel = filter.closest('.panel'); 
@@ -1446,7 +1547,7 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Проверка ответов (Выбор варианта)
+  // Ответ на вопрос (выбор варианта)
   const checkChoice = e.target.closest('.opt');
   if(checkChoice && !checkChoice.disabled){ 
     const card = checkChoice.closest('.q'); 
@@ -1461,7 +1562,7 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Проверка краткого ответа (Число)
+  // Краткий ответ (число)
   const checkShortBtn = e.target.closest('[data-check-short]');
   if(checkShortBtn && !checkShortBtn.disabled){ 
     const card = checkShortBtn.closest('.q'); 
@@ -1480,7 +1581,7 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Проверка таблицы соответствий
+  // Таблица соответствий
   const checkMatchBtn = e.target.closest('[data-check-match]');
   if(checkMatchBtn && !checkMatchBtn.disabled){ 
     const card = checkMatchBtn.closest('.q'); 
@@ -1497,7 +1598,7 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Сохранение развернутого ответа
+  // Развёрнутый ответ
   const checkExtBtn = e.target.closest('[data-check-ext]');
   if(checkExtBtn && !checkExtBtn.disabled){ 
     const card = checkExtBtn.closest('.q'); 
@@ -1513,14 +1614,47 @@ document.addEventListener('click', e => {
     return; 
   }
 
-  // Кнопка "Повторить"
+  // Задачи из раздела calc
+  const checkProbBtn = e.target.closest('[data-check]');
+  if(checkProbBtn && !checkProbBtn.disabled){
+    const card = checkProbBtn.closest('.q');
+    const id = card.dataset.qid;
+    if(state.answers[id]) return;
+    const topic = findTopic(card.dataset.topic);
+    const idx = Number(id.slice(id.lastIndexOf('_p') + 2));
+    const p = state.calcProblems[card.dataset.topic]?.problems[idx];
+    if(!p) return;
+    const input = card.querySelector('.prob-input');
+    const raw = input.value.trim().replace(',', '.');
+    const num = parseFloat(raw);
+    if(raw === '' || isNaN(num)){
+      input.classList.add('prob-input-error');
+      setTimeout(() => input.classList.remove('prob-input-error'), 700);
+      return;
+    }
+    const correct = Math.abs(num - p.answer) <= (p.tolerance ?? 0.1);
+    state.answers[id] = { userAnswer: raw, correct, level: p.level, isCalc: true };
+    saveProgress();
+    card.outerHTML = problemHTML(topic, p, idx);
+    updateStats();
+    return;
+  }
+
+  // Повторить
   const retry = e.target.closest('[data-retry]');
   if(retry){ 
     const qEl = retry.closest('.q'); 
     delete state.answers[qEl.dataset.qid]; 
     saveProgress(); 
-    const q = findQuestion(qEl.dataset.topic, qEl.dataset.qid); 
-    qEl.outerHTML = questionHTML(findTopic(qEl.dataset.topic), q, Number(qEl.dataset.qid.split('_').pop())); 
+    if (qEl.dataset.type === 'problem') {
+      const topic = findTopic(qEl.dataset.topic);
+      const idx = Number(qEl.dataset.qid.slice(qEl.dataset.qid.lastIndexOf('_p') + 2));
+      const p = state.calcProblems[qEl.dataset.topic]?.problems[idx];
+      qEl.outerHTML = problemHTML(topic, p, idx);
+    } else {
+      const q = findQuestion(qEl.dataset.topic, qEl.dataset.qid); 
+      qEl.outerHTML = questionHTML(findTopic(qEl.dataset.topic), q, Number(qEl.dataset.qid.split('_').pop())); 
+    }
     updateStats(); 
     return; 
   }
@@ -1573,7 +1707,11 @@ async function enterApp(user, progress) {
     if (Date.now() < examEndTime) { 
       examActive = true;
       const oldEl = document.getElementById('sec-oge_exam');
-      if(oldEl) { const w = document.createElement('div'); w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); oldEl.replaceWith(w.firstElementChild); }
+      if(oldEl) { 
+        const w = document.createElement('div'); 
+        w.innerHTML = sectionHTML(DATA.find(s => s.id === 'oge_exam')); 
+        oldEl.replaceWith(w.firstElementChild); 
+      }
       startExamTimerUI(); 
     } else { 
       finishExam(true); 
@@ -1582,10 +1720,10 @@ async function enterApp(user, progress) {
 }
 
 (async function init() {
-  // Проверка на сброс пароля
+  // Проверяем, не пришёл ли пользователь по ссылке сброса пароля
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('reset_token')) {
-    document.getElementById('resetModal').classList.remove('hidden');
+    document.getElementById('resetPasswordPage').classList.remove('hidden');
   }
 
   try {
